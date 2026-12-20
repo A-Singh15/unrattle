@@ -1646,6 +1646,14 @@ body:not(.home) #landing,
   max-width: 570px;
   padding-bottom: 20px;
 }
+.end a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.end a:hover {
+  color: #d4d2ca;
+}
 .end small {
   color: #b0aea5;
 }
