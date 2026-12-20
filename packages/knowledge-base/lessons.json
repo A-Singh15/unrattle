@@ -321,5 +321,145 @@
         ]
       ]
     }
+  },
+  {
+    "id": "10_boundary_clamp",
+    "title": "Test a boundary value",
+    "summary": "Clamp an out-of-range percentage at 100.",
+    "body": "A function can look right on normal input while failing at the boundary. The demo passes `42`, which already fits inside 0–100. The three `ensures` clauses together require returning the smaller of `value` and `100`.\n\nFix `clamp_percent` so any reading above `100` returns `100`. Keep the signature, contracts and `main`, then inspect the failing boundary `101` with Trace.",
+    "hint": "Compare `value` against `100`. When `value > 100`, return `100`; otherwise return `value`. Test `100`, `101` and `65535`.",
+    "starter": "#[total]\npub fn clamp_percent(value: u16) -> u16\n    ensures { result ≤ 100 }\n    ensures { result ≤ value }\n    ensures { (result ≡ value) ⊎ (result ≡ 100) }\n{\n    value\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = clamp_percent(42);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn clamp_percent(value: u16) -> u16\n    ensures { result ≤ 100 }\n    ensures { result ≤ value }\n    ensures { (result ≡ value) ⊎ (result ≡ 100) }\n{\n    if value > 100 { 100 } else { value }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = clamp_percent(42);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "42",
+    "challenge": {
+      "name": "clamp_percent",
+      "header": [
+        "value"
+      ],
+      "cases": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          99,
+          99
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          101,
+          100
+        ],
+        [
+          65535,
+          100
+        ]
+      ]
+    }
+  },
+  {
+    "id": "11_safe_divide",
+    "title": "Guard a division",
+    "summary": "Split work evenly with a nonzero divisor contract.",
+    "body": "Integer division fails if the divisor is zero, so `requires { nodes > 0 }` shifts that proof obligation onto the caller. The two `ensures` clauses guarantee the quotient is exact and the leftover work is smaller than `nodes`.\n\nRepair `share_load` so it divides `tasks` across `nodes`. The starter uses subtraction, which looks plausible only for tiny examples. Keep the signature, contracts and `main`.",
+    "hint": "Use integer division (`tasks / nodes`). Because `nodes > 0` is already in `requires`, dividing by `nodes` is safe for every allowed call.",
+    "starter": "#[total]\npub fn share_load(tasks: u16, nodes: u16) -> u16\n    requires { nodes > 0 }\n    ensures { result * nodes ≤ tasks }\n    ensures { tasks - result * nodes < nodes }\n{\n    tasks - nodes\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = share_load(25, 4);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn share_load(tasks: u16, nodes: u16) -> u16\n    requires { nodes > 0 }\n    ensures { result * nodes ≤ tasks }\n    ensures { tasks - result * nodes < nodes }\n{\n    tasks / nodes\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = share_load(25, 4);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "6",
+    "challenge": {
+      "name": "share_load",
+      "header": [
+        "tasks",
+        "nodes"
+      ],
+      "cases": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          4,
+          1
+        ],
+        [
+          25,
+          4,
+          6
+        ],
+        [
+          100,
+          10,
+          10
+        ],
+        [
+          65535,
+          1,
+          65535
+        ]
+      ]
+    }
+  },
+  {
+    "id": "12_reserve_budget",
+    "title": "Keep a safety reserve",
+    "summary": "Subtract a reserve only when capacity allows it.",
+    "body": "Systems code often sets aside headroom before handing out capacity. Here `spendable` must return `0` when the pool cannot cover the reserve, and `budget - reserve` otherwise.\n\nFix `spendable` so it never underflows an unsigned integer. Keep the function header, contracts and `main`, then trace both branches: `spendable(500, 120)` and `spendable(80, 120)`.",
+    "hint": "Check `if budget > reserve { budget - reserve } else { 0 }`. Try the exact tie where `budget` equals `reserve`.",
+    "starter": "#[total]\npub fn spendable(budget: u16, reserve: u16) -> u16\n    ensures { result ≤ budget }\n    ensures { (budget ≤ reserve) ⊎ (result + reserve ≡ budget) }\n{\n    if budget < reserve { reserve - budget } else { 0 }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = spendable(500, 120);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn spendable(budget: u16, reserve: u16) -> u16\n    ensures { result ≤ budget }\n    ensures { (budget ≤ reserve) ⊎ (result + reserve ≡ budget) }\n{\n    if budget > reserve { budget - reserve } else { 0 }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = spendable(500, 120);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "380",
+    "challenge": {
+      "name": "spendable",
+      "header": [
+        "budget",
+        "reserve"
+      ],
+      "cases": [
+        [
+          500,
+          120,
+          380
+        ],
+        [
+          120,
+          120,
+          0
+        ],
+        [
+          80,
+          120,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          65535,
+          1,
+          65534
+        ],
+        [
+          100,
+          0,
+          100
+        ]
+      ]
+    }
   }
 ]

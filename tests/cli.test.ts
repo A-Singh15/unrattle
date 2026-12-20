@@ -93,28 +93,51 @@ test('preview returns output and diagnostics, and missing Bazel never triggers i
   assert.match(failure.stderr, /help.*255/)
 })
 
-test('learn retains repairs between sessions and grades all nine exercises', (t) => {
+test('learn retains repairs between sessions and grades all exercises', (t) => {
   const { root, invoke } = installation(t)
   const directory = join(root, '.unrattle/exercises')
   const start = invoke(['learn', '--check'], root, '', 1)
   assert.match(start.stdout, /01_hello_world\.rt:3:/)
-  assert.equal(readdirSync(directory).length, 9)
+  assert.equal(readdirSync(directory).length, lessons.length)
   const first = invoke(['learn'], root, 'h\n3 println!("Hello, Rattle!");\nq\n')
   assert.match(first.stdout, /opening parenthesis/)
-  assert.match(first.stdout, /1\/9 complete/)
+  assert.match(first.stdout, new RegExp(`1/${lessons.length} complete`))
   const rest = invoke(['learn'], root, '3 let count: u8 = 255;\n\n11 let answer: u8 = next(254);\n\n')
   assert.match(rest.stdout, /02_byte_limits\.rt:3:/)
   assert.match(rest.stdout, /03_contracts\.rt:11:/)
-  assert.match(rest.stdout, /3\/9 complete/)
+  assert.match(rest.stdout, new RegExp(`3/${lessons.length} complete`))
   assert.match(invoke(['learn', '--list']).stdout, /Dispatch the next run/)
   assert.match(invoke(['learn', '9', '--check'], root, '', 1).stdout, /dispatch\(2, 8\)/)
+  assert.match(invoke(['learn', '10', '--check'], root, '', 1).stdout, /clamp_percent\(101\)/)
   assert.match(invoke(['learn', '4'], root, 't\nq\n').stdout, /Execution trace/)
   for (const lesson of lessons.slice(3)) writeFileSync(join(directory, lesson.id + '.rt'), lesson.solution)
-  assert.match(invoke(['learn', '--check']).stdout, /All 9 exercises complete/)
+  assert.match(invoke(['learn', '--check']).stdout, new RegExp(`All ${lessons.length} exercises complete`))
   // Matching stdout alone must not replace the requested contract.
   writeFileSync(join(directory, '03_contracts.rt'), '#[unconfined]\nfn main() { println!("255"); }')
   const rejected = invoke(['learn', '3', '--check'], root, '', 1)
   assert.match(rejected.stdout, /Keep the original program/)
+})
+
+test('intent and compose commands work offline with live preview demos', (t) => {
+  const { root, invoke } = installation(t)
+  const intent = invoke(['intent', 'I want to cap a percentage at 100', '--demo'])
+  assert.match(intent.stdout, /Cap or clamp/)
+  assert.match(intent.stdout, /Live demo/)
+  assert.match(intent.stdout, /100/)
+  const intentJson = JSON.parse(
+    invoke(['intent', 'divide tasks across nodes without crashing', '--demo', '--json']).stdout,
+  )
+  assert.equal(intentJson.matches[0].id, 'safe-divide')
+  assert.equal(intentJson.demo.ok, true)
+  const presets = invoke(['compose', '--list'])
+  assert.match(presets.stdout, /clamp/)
+  assert.match(presets.stdout, /batches/)
+  const out = join(root, 'gen/clamp.rt')
+  const composed = invoke(['compose', 'clamp', '--name', 'cap_pct', '--type', 'u16', '--max', '100', '--demo', '--write', out])
+  assert.match(composed.stdout, /pub fn cap_pct/)
+  assert.match(composed.stderr, /Preview checks passed/)
+  assert.match(composed.stderr, /Demo output:/)
+  assert.ok(existsSync(out))
 })
 
 test('ask cites its local sources, reads current code and refuses unconfigured generation', (t) => {

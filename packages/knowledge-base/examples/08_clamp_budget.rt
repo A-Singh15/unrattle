@@ -1,0 +1,23 @@
+// Cap an input value at a safe upper limit without losing valid readings.
+#[total]
+pub fn clamp_percent(value: u16) -> u16
+    ensures { result ≤ 100 }
+    ensures { result ≤ value }
+    ensures { (result ≡ value) ⊎ (result ≡ 100) }
+{
+    if value > 100 { 100 } else { value }
+}
+
+#[unconfined]
+fn main() {
+    let reading: u16 = 135;
+    println!("Clamped {}% -> {}%", reading, clamp_percent(reading));
+}
+
+#[test]
+fn clamp_boundaries() {
+    assert_eq!(clamp_percent(0), 0);
+    assert_eq!(clamp_percent(100), 100);
+    assert_eq!(clamp_percent(101), 100);
+    assert_eq!(clamp_percent(65535), 100);
+}

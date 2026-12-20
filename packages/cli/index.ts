@@ -4,9 +4,10 @@ import { parseArgs } from 'node:util'
 import { projectFiles, type Template } from '../core/templates.ts'
 import { native } from '../core/native.ts'
 import { preview } from '../core/preview.ts'
-import { ask } from '../agent/index.ts'
+import { ask, adviseIntent, composeRattle, COMPOSE_PRESETS, formatIntentReport } from '../agent/index.ts'
+import type { ComposePresetId, ScalarType } from '../agent/advisor.ts'
 import { serveMcp } from '../agent/mcp.ts'
-import { chapters, examples, references } from '../knowledge-base/index.ts'
+import { chapters, examples, lessons, references } from '../knowledge-base/index.ts'
 import { practiceCommand } from './practice.ts'
 import { learn } from './learn.ts'
 import { web } from './web.ts'
@@ -14,15 +15,18 @@ import { clean, entry, nativeHelp, diagnostics, green, red, yellow, dim, bold } 
 import pkg from '../../package.json' with { type: 'json' }
 
 function help() {
-  console.log(bold('Unrattle') + '  ' + pkg.version + '   ·   Tools for learning Rattle\n')
+  console.log(bold('Unrattle') + '  ' + pkg.version + '   ·   Learning workbench & CLI for Anthropic’s Rattle\n')
+  console.log(dim('Maintained by AaronS (A-Singh15) · Language & reference by Anthropic (anthropics/rattle)\n'))
   console.log(
     [
       '  init <name> [--template basic|verified-lib|cli-app]',
+      '  intent "<goal>" [--demo]   Match a plain-English goal to Rattle constructs',
+      '  compose [preset] [--demo]  Generate contract-bearing Rattle without syntax',
       '  guide [chapter]            Explore the Rattle handbook and upstream links',
       '  docs <keywords>            Search Anthropic’s Rattle documentation index',
       '  examples                   List runnable projects and their prerequisites',
       '  example <number> <name>    Create a project from a worked example',
-      '  learn [1-9] [--check]      Solve nine exercises in .unrattle/exercises',
+      `  learn [1-${lessons.length}] [--check]     Solve ${lessons.length} exercises in .unrattle/exercises`,
       '  learn --list               Show all exercises and local progress',
       '  trace [--json] [--check]   Step through sample calls and checks',
       '  table <helper> <file.csv>  Evaluate typed input rows and print CSV',
@@ -43,6 +47,109 @@ function help() {
       '\nPreview samples concrete inputs only. Native builds require a trusted x86-64 Linux Rattle installation.',
     ),
   )
+}
+
+function intentCommand(args: string[]) {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      demo: { type: 'boolean', default: false },
+      json: { type: 'boolean', default: false },
+      limit: { type: 'string', default: '3' },
+    },
+  })
+  const query = positionals.join(' ').trim()
+  if (!query)
+    throw Error(
+      'Usage: unrattle intent "<what you want to do>" [--demo] [--json]\nExample: unrattle intent "I want to cap a percentage at 100" --demo',
+    )
+  const limit = Number(values.limit)
+  const report = adviseIntent(query, Number.isInteger(limit) ? limit : 3)
+  if (values.json) {
+    const first = report.matches[0]
+    const demoResult =
+      values.demo && first?.previewable ? preview(first.code, 'run') : undefined
+    console.log(JSON.stringify({ mode: 'offline-intent', ...report, demo: demoResult }, null, 2))
+    return
+  }
+  console.log(bold('Unrattle  /  Intent Advisor') + dim('   Offline NLP · no API key needed\n'))
+  console.log(clean(formatIntentReport(report)))
+  const top = report.matches[0]
+  if (top) {
+    console.log('\n' + bold('Suggested Rattle code') + dim('  (' + (top.previewable ? 'preview + native' : 'native Rattle pattern') + ')'))
+    console.log(clean(top.code.trimEnd()))
+    if (values.demo) {
+      if (top.previewable) {
+        const res = preview(top.code, 'run')
+        console.log('\n' + bold('Live demo') + dim('  · concrete sample only · no formal proof'))
+        if (res.ok) console.log(green('✓ ') + clean(res.output.trimEnd()) + dim(` (${res.checks} checks)`))
+        else console.log(red('✗ ') + clean(res.diagnostics[0]?.message ?? 'Preview failed.'))
+      } else {
+        console.log('\n' + yellow('· ') + 'This pattern requires native Rattle (x86-64 Linux). Explore: ' + top.cliCommand)
+      }
+    }
+  }
+}
+
+function composeCommand(args: string[]) {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      list: { type: 'boolean', default: false },
+      name: { type: 'string' },
+      type: { type: 'string' },
+      limit: { type: 'string' },
+      max: { type: 'string' },
+      sample: { type: 'string' },
+      write: { type: 'string' },
+      demo: { type: 'boolean', default: false },
+      json: { type: 'boolean', default: false },
+    },
+  })
+  const preset = positionals[0] as ComposePresetId | undefined
+  if (values.list || !preset) {
+    console.log(bold('Unrattle  /  No-Code Composer') + dim('   Generate contract-bearing Rattle without memorizing syntax\n'))
+    for (const p of COMPOSE_PRESETS) {
+      console.log('  ' + bold(p.id.padEnd(10)) + ' ' + p.label + dim(' — ' + p.plainGoal))
+    }
+    console.log(
+      '\nExample:\n  unrattle compose clamp --name clamp_percent --type u16 --max 100 --demo\n  unrattle compose batches --limit 8 --write src/main.rt',
+    )
+    return
+  }
+  const rawLimit = values.limit ?? values.max
+  const composed = composeRattle({
+    preset,
+    name: values.name,
+    type: values.type as ScalarType | undefined,
+    limit: rawLimit !== undefined ? Number(rawLimit) : undefined,
+    sample: values.sample !== undefined ? Number(values.sample) : undefined,
+  })
+  if (values.write) {
+    const target = resolve(values.write)
+    mkdirSync(dirname(target), { recursive: true })
+    writeFileSync(target, composed.code, 'utf8')
+    console.error(green('✓ Wrote ') + values.write)
+  }
+  const check = preview(composed.code, 'check')
+  const run = values.demo ? preview(composed.code, 'run') : undefined
+  if (values.json) {
+    console.log(JSON.stringify({ ...composed, previewCheck: check, demo: run }, null, 2))
+    return
+  }
+  console.log(clean(composed.code.trimEnd()))
+  console.error('\n' + dim(composed.description))
+  console.error(
+    (check.ok ? green('✓ Preview checks passed') : red('✗ Preview check failed')) +
+      dim(` (${check.checks} sample checks · no formal proof)`),
+  )
+  if (run) {
+    if (run.ok) console.error(bold('Demo output: ') + clean(run.output.trimEnd()))
+    else console.error(red('Demo failed: ') + clean(run.diagnostics[0]?.message ?? ''))
+  }
+  if (!check.ok) process.exitCode = 1
 }
 
 function init(args: string[], example?: (typeof examples)[number]) {
@@ -183,6 +290,8 @@ async function main([cmd, ...args]: string[]) {
     return init([args[1]], example)
   }
   if (cmd === 'init') return init(args)
+  if (cmd === 'intent' || cmd === 'what' || cmd === 'plan') return intentCommand(args)
+  if (cmd === 'compose') return composeCommand(args)
   if (cmd === 'trace' || cmd === 'table') return practiceCommand(cmd, args)
   if (cmd === 'learn') return learn(args)
   if (cmd === 'doctor') return doctor()

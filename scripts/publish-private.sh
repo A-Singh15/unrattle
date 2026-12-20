@@ -26,7 +26,7 @@ else
     exit 1
 fi
 export GH_HOST=github.com
-gh repo create "$repo" --private --description 'Unrattle · Free developer toolkit and interactive lessons for Rattle'
+gh repo create "$repo" --private --description 'Unrattle · Free learning platform, NLP intent advisor, no-code builder & CLI for Anthropic’s Rattle (maintained by AaronS / A-Singh15)'
 actual=$(gh repo view "$repo" --json visibility --jq .visibility)
 if [ "$actual" != PRIVATE ]; then echo 'Private visibility was not confirmed. Nothing was pushed.' >&2; exit 1; fi
 url="https://github.com/$repo.git"

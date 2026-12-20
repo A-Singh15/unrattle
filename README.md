@@ -1,6 +1,10 @@
 # Unrattle
 
-Unrattle is a free, independent learning environment and project toolkit for [Anthropic’s Rattle](https://github.com/anthropics/rattle). Learn the language, edit programs in a browser, scaffold a crate, and automate checks from your terminal. The editor, lessons, documentation index, local tutor and command-line tools work offline after installation. No account is required.
+Unrattle is a free, independent learning platform, interactive playground, no-code builder, and CLI toolkit for **[Anthropic’s Rattle](https://github.com/anthropics/rattle)** programming language—maintained by **AaronS (`A-Singh15`)**.
+
+> **Attribution:** Rattle, AnTT, the compiler, and all linked upstream reference documentation are created by **Anthropic** (pinned at commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`). Unrattle is an independent project by **AaronS (`A-Singh15`)** focused on hands-on learning, plain-English tooling, Claude Code workflows, and project scaffolding.
+
+Learn the language, ask what construct fits your goal in plain English, compose contract-bearing `.rt` programs without memorizing syntax, edit code in a browser, scaffold a crate, and automate checks from your terminal. The editor, lessons, intent advisor, composer, documentation index, local tutor, and command-line tools work offline after installation. No account is required.
 
 ## Start in the browser
 
@@ -13,8 +17,10 @@ Try the introduction, arithmetic and contracts before advancing to a percentage 
 Use Node.js 22.18 or later and npm. From the folder containing the npm archive, run the following.
 
 ```sh
-npm install -g ./unrattle-0.2.0.tgz
+npm install -g ./unrattle-0.3.0.tgz
 unrattle --help
+unrattle intent "I want to cap a percentage at 100" --demo
+unrattle compose clamp --name clamp_percent --type u16 --max 100 --demo
 unrattle guide 1
 unrattle learn
 unrattle web
@@ -41,13 +47,15 @@ Expect `Hello, Rattle!`. Now change an assertion in `src/main.rt` and check agai
 | `unrattle init demo --template basic` | Start a binary with a greeting, a small contract and a test. |
 | `unrattle init counter --template verified-lib` | Create a library, increment contract, boundary tests and default AnTT tactic. |
 | `unrattle init greet --template cli-app` | Build a native command-line greeting. Use `unrattle run -- Ada` inside its directory. |
-| `unrattle guide` or `unrattle guide 7` | Browse the course or read a complete chapter. |
+| `unrattle intent "<goal>" [--demo] [--json]` | Map a plain-English goal ("I want to...") to Rattle constructs, proof tips, Claude Code advice, and runnable code. |
+| `unrattle compose [preset] [--demo] [--write]` | Generate contract-bearing `.rt` code without memorizing syntax (clamp, batches, divide, add, subtract, min, max, within). |
+| `unrattle guide` or `unrattle guide 10` | Browse the 11-chapter course (including AnTT tactics, Claude Code workflows, and no-code building). |
 | `unrattle learn 2` | Resume an exercise in `.unrattle/exercises`. Edit the file and press Enter, or type a line number and replacement text. Type h for a hint, t for a trace and q to quit. |
-| `unrattle learn --check` | Return a failing exit code until all nine exercises pass. |
-| `unrattle learn --list` | Prepare the nine exercise files and show your progress. |
+| `unrattle learn --check` | Return a failing exit code until all 12 exercises pass. |
+| `unrattle learn --list` | Prepare the 12 exercise files and show your progress. |
 | `unrattle trace` | Follow sample calls, branches, bindings and checks. Add `--check` for tests or `--json` for structured results. |
 | `unrattle table batches jobs.csv` | Evaluate a scalar helper on 1–256 CSV rows, keeping diagnostics separate from standard output. |
-| `unrattle examples` | List seven working examples with the runtime each one needs. |
+| `unrattle examples` | List nine working examples with the runtime each one needs. |
 | `unrattle example 06 rack` | Create a new binary project from the rack power example. Existing directories are preserved. |
 | `unrattle docs borrow` | Find pinned Anthropic references matching your keywords. |
 | `unrattle doctor` | Check the runtime, host and toolchain paths. |

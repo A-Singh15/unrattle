@@ -2095,3 +2095,124 @@ pre {
     padding-inline: 9px;
   }
 }
+.builder-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.builder-tabs .pill {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--oat);
+}
+.builder-tabs .pill.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+#intent-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px 14px;
+  font: 14px/1.4 Inter, sans-serif;
+  margin-bottom: 12px;
+}
+.builder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.builder-chips .pill {
+  border: 1px solid var(--line);
+  background: var(--oat);
+  font-size: 12px;
+  padding: 0 12px;
+  height: 28px;
+}
+.intent-card {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 8px;
+}
+.intent-card h3 {
+  margin: 4px 0 8px !important;
+}
+.construct-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.construct-chips code {
+  background: var(--deep);
+  color: #30302e;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font: 12px/1.5 var(--mono);
+}
+.intent-card .actions a.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding: 0 14px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: #30302e;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 16px;
+}
+.builder-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.builder-grid input,
+.builder-grid select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--strong);
+  background: var(--paper);
+  color: var(--ink);
+  font: 13.5px Inter, sans-serif;
+}
+#b-error {
+  color: #9e2a2b;
+  font-size: 13px;
+  min-height: 0;
+  margin-bottom: 10px !important;
+}
+#b-error:empty {
+  display: none;
+}
+.launch {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .builder-grid {
+    grid-template-columns: 1fr;
+  }
+}

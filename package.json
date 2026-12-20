@@ -1,7 +1,13 @@
 {
   "name": "unrattle",
-  "version": "0.2.0",
-  "description": "An offline learning workbench and Bazel companion for the Rattle research language",
+  "version": "0.3.0",
+  "description": "Free learning workbench, NLP intent advisor, no-code composer, and CLI for Anthropic's Rattle research language (maintained by AaronS / A-Singh15)",
+  "author": "AaronS (A-Singh15)",
+  "homepage": "https://github.com/A-Singh15/unrattle",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/A-Singh15/unrattle.git"
+  },
   "type": "module",
   "license": "UNLICENSED",
   "engines": {

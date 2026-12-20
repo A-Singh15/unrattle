@@ -39,7 +39,7 @@ async function check() {
       const archive = page.waitForEvent('download')
       await page.click('#get-cli')
       const pkg = await archive
-      assert.equal(pkg.suggestedFilename(), 'unrattle-0.2.0.tgz')
+      assert.equal(pkg.suggestedFilename(), 'unrattle-0.3.0.tgz')
       assert.deepEqual(
         readFileSync(await pkg.path()),
         readFileSync(join(__dirname, '../release', pkg.suggestedFilename())),
@@ -85,10 +85,10 @@ async function check() {
     await page.keyboard.insertText('#[unconfined]\nfn main() {\n    println!("Hello, Rattle!");\n}\n')
     await page.click('#run')
     await page.waitForSelector('#log .notice')
-    assert.match(await page.innerText('#progress'), /1 \/ 9/)
+    assert.match(await page.innerText('#progress'), new RegExp(`1 \\/ ${lessons.length}`))
     await page.reload()
     await page.waitForSelector('#log .notice')
-    assert.match(await page.innerText('#progress'), /1 \/ 9/)
+    assert.match(await page.innerText('#progress'), new RegExp(`1 \\/ ${lessons.length}`))
     await page.click('#curriculum')
     const saveProgress = page.waitForEvent('download')
     await page.click('#save-progress')
@@ -104,7 +104,7 @@ async function check() {
     await upload(backup)
     await page.click('#restore-progress')
     await page.waitForSelector('#log .notice')
-    assert.match(await page.innerText('#progress'), /1 \/ 9/)
+    assert.match(await page.innerText('#progress'), new RegExp(`1 \\/ ${lessons.length}`))
     await page.click('#curriculum')
     await page.click('#practice-8')
     await page.waitForSelector('#log .notice')
@@ -119,7 +119,7 @@ async function check() {
     await page.keyboard.insertText(lessons[8].solution)
     await page.click('#run')
     await page.waitForSelector('#advance')
-    assert.match(await page.innerText('#progress'), /2 \/ 9/)
+    assert.match(await page.innerText('#progress'), new RegExp(`2 \\/ ${lessons.length}`))
     assert.match(await page.innerText('#log'), /7 input cases passed/)
     await page.click('#download')
     await page.fill('#project-name', '../escape')

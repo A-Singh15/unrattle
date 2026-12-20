@@ -1,6 +1,7 @@
 import { once } from 'node:events'
 import { preview, trace } from '../core/preview.ts'
 import { search, references } from '../knowledge-base/index.ts'
+import { adviseIntent } from './advisor.ts'
 import { verify } from './verify.ts'
 import pkg from '../../package.json' with { type: 'json' }
 
@@ -46,6 +47,12 @@ export const tools = [
     32768,
   ),
   tool(
+    'rattle_intent',
+    'Map a plain-English goal ("I want to...") to recommended Rattle constructs, proof notes, Claude Code tips, and runnable code.',
+    'query',
+    2048,
+  ),
+  tool(
     'rattle_verify',
     'Check a single .rt program including fn main() with the configured isolated proof build. Requires UNRATTLE_VERIFY.',
     'code',
@@ -84,6 +91,7 @@ async function call(id: Id, params: unknown) {
   try {
     if (def.name === 'rattle_references') return payload(id, references(value).slice(0, 8))
     if (def.name === 'rattle_search') return payload(id, search(value, 3))
+    if (def.name === 'rattle_intent') return payload(id, { mode: 'offline-intent', ...adviseIntent(value, 3) })
     if (def.name === 'rattle_preview' || def.name === 'rattle_trace') {
       const example = def.name === 'rattle_trace' ? trace(value) : preview(value)
       return payload(id, { mode: 'sample only', ...example }, !example.ok)

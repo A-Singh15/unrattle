@@ -1,4 +1,5 @@
 import { home } from './home.ts'
+import { openBuilder } from './builder.ts'
 import { guide } from '../agent/guide.ts'
 import type { Assessment } from '../core/lessons.ts'
 import type { Request } from './worker.ts'
@@ -347,7 +348,7 @@ const send = $<HTMLButtonElement>('#ask button')
 function startChat() {
   const options = exercise()
     ? ['Give me a hint', 'Explain this code']
-    : ['Explain this code', 'How do contracts work?']
+    : ['Explain this code', 'How do contracts work?', 'I want to cap a percentage at 100']
   chat.innerHTML =
     '<p class="welcome">I can explain your code, help you fix errors, or walk you through a Rattle concept.</p><div class="suggestions">' +
     options.map((p) => '<button>' + p + icon('out') + '</button>').join('') +
@@ -375,6 +376,13 @@ function reply(message: string) {
     b.innerHTML = icon('book') + esc(ref.title) + icon('out')
     b.onclick = () => article(ref)
     turn.append(b)
+  }
+  if (/want to|wanna|how do i|cap|clamp|divide|builder|compose/i.test(prompt)) {
+    const open = document.createElement('button')
+    open.className = 'citation'
+    open.innerHTML = icon('bulb') + 'Open in No-Code Builder' + icon('out')
+    open.onclick = () => launchBuilder('intent', prompt)
+    turn.append(open)
   }
   chat.append(turn)
   question.value = ''
@@ -405,9 +413,23 @@ button('keys').onclick = () =>
       mod +
       ' + /</kbd> Toggle a line comment</p><p><kbd>Tab</kbd> Indent code</p><p><kbd>Esc then Tab</kbd> Move focus out of the editor</p><p><kbd>Enter</kbd> Send a guide question</p><p><kbd>Shift + Enter</kbd> Add a line in a question</p>',
   )
+const launchBuilder = (mode: 'intent' | 'compose' = 'intent', initialQuery = '') =>
+  openBuilder(
+    (code) => {
+      state.drafts.scratch = code
+      load('scratch')
+      execute(true)
+    },
+    mode,
+    'clamp',
+    initialQuery,
+  )
+button('builder').onclick = () => launchBuilder('intent')
 const enter = home(
   () => button('guide').click(),
   () => article(entries.find((e) => e.id === 'rattle-in-depth')!),
+  () => launchBuilder('compose'),
+  () => article(entries.find((e) => e.id === 'rattle-tips-and-claude-code')!),
 )
 select(state.selected)
 load(state.active, true)

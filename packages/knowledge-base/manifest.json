@@ -558,5 +558,152 @@
     "difficulty": "advanced",
     "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
     "preview": false
+  },
+  {
+    "id": "rattle-tips-and-claude-code",
+    "title": "Tips, AnTT tactics, and Claude Code",
+    "path": "rattle-tips-and-claude-code.md",
+    "concepts": [
+      "tactics",
+      "Claude Code",
+      "prompting",
+      "inference",
+      "dialect",
+      "idioms"
+    ],
+    "keywords": [
+      "tips",
+      "tricks",
+      "tactic",
+      "omega",
+      "grind",
+      "simp",
+      "rw",
+      "cc",
+      "claude",
+      "agent",
+      "prompt",
+      "inference",
+      "tokens",
+      "cache",
+      "AGENTS",
+      "SKILL",
+      "const_eval",
+      "dialect",
+      "linear",
+      "always",
+      "compose",
+      "intent",
+      "mcp"
+    ],
+    "difficulty": "intermediate",
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md",
+    "preview": false
+  },
+  {
+    "id": "guide-10",
+    "title": "Tips, tactics, and Claude Code",
+    "path": "guide/10-tips-and-claude-code.md",
+    "concepts": [
+      "tactics",
+      "Claude Code",
+      "AI workflows"
+    ],
+    "keywords": [
+      "tips",
+      "tactics",
+      "omega",
+      "grind",
+      "claude",
+      "code",
+      "prompt",
+      "inference",
+      "mcp",
+      "skill",
+      "agents"
+    ],
+    "difficulty": "intermediate",
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md",
+    "preview": false
+  },
+  {
+    "id": "guide-11",
+    "title": "Build without writing syntax",
+    "path": "guide/11-no-code-builder.md",
+    "concepts": [
+      "natural language",
+      "no-code",
+      "composer",
+      "intent"
+    ],
+    "keywords": [
+      "intent",
+      "compose",
+      "nlp",
+      "plain",
+      "english",
+      "builder",
+      "no-code",
+      "beginner",
+      "demo",
+      "generator"
+    ],
+    "difficulty": "beginner",
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md",
+    "preview": false
+  },
+  {
+    "id": "08_clamp_budget",
+    "title": "Cap a reading at a safe limit",
+    "path": "examples/08_clamp_budget.rt",
+    "concepts": [
+      "clamping",
+      "boundary checks",
+      "postconditions"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "clamp",
+      "cap",
+      "limit",
+      "percent",
+      "percentage",
+      "max",
+      "boundary",
+      "saturate",
+      "u16",
+      "ensures",
+      "test"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
+    "preview": true
+  },
+  {
+    "id": "09_quota_window",
+    "title": "Share work across active nodes",
+    "path": "examples/09_quota_window.rt",
+    "concepts": [
+      "safe division",
+      "nonzero divisor",
+      "quotient contract"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "divide",
+      "division",
+      "nonzero",
+      "zero",
+      "nodes",
+      "tasks",
+      "quota",
+      "share",
+      "load",
+      "requires",
+      "ensures",
+      "u16",
+      "test"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#operators-need-proofs",
+    "preview": true
   }
 ]
