@@ -85,6 +85,7 @@ type Handlers = {
   quiz: string[]
   save: () => void
   backup: () => void
+  certificate: () => void
 }
 
 export function library(actions: Handlers) {
@@ -271,7 +272,12 @@ export function library(actions: Handlers) {
               '</button>',
           )
           .join('') +
-        '<div class="actions"><button id="start" class="secondary">Open learning guide ' +
+        '<div class="actions"><button id="open-cert" class="secondary">' +
+        (actions.completed().length >= lessons.length && actions.quiz.length >= chapters.length
+          ? 'Claim certificate '
+          : 'Course certificate ') +
+        icon('arrow') +
+        '</button><button id="start" class="secondary">Open learning guide ' +
         icon('arrow') +
         '</button></div><h3>Take your progress with you</h3><p>Back up quiz results, completed exercises and saved code drafts in one local file.</p><button class="secondary" id="save-progress">Back up</button> <button class="secondary" id="open-progress">Restore</button><input id="backup" type="file" accept=".json" hidden><p id="backup-error" role="alert"></p>',
     )
@@ -283,6 +289,7 @@ export function library(actions: Handlers) {
           actions.lesson(i)
         }),
     )
+    button('open-cert').onclick = actions.certificate
     button('start').onclick = () => course()
   }
 
@@ -347,7 +354,7 @@ export function library(actions: Handlers) {
         '</p></div><div class="actions">' +
         link +
         '<button class="primary" id="continue">' +
-        (i === chapters.length - 1 ? 'Back to playground' : 'Next chapter') +
+        (i === chapters.length - 1 ? 'View certificate' : 'Next chapter') +
         icon('arrow') +
         '</button></div></article></div>',
       true,
@@ -377,10 +384,7 @@ export function library(actions: Handlers) {
     if (i === 5) button('projects').onclick = exampleList
     button('continue').onclick = () => {
       if (i < chapters.length - 1) course(i + 1)
-      else {
-        dialog.close()
-        button('playground').click()
-      }
+      else actions.certificate()
     }
   }
   button('guide').onclick = () => {
