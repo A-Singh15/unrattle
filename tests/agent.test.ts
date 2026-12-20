@@ -19,6 +19,10 @@ test('offline help uses each current exercise, real diagnoses and the local refe
     assert.match(help, pattern)
     assert.ok(help.includes(lessons[i].id))
   }
+  const explanation = await ask('Explain this code', lessons[3].solution)
+  assert.match(explanation, /larger\(3, 8\)/)
+  assert.match(explanation, /Condition true/)
+  assert.match(explanation, /larger → 8/)
   assert.match(guide('Explain the contract', lessons[2].solution), /n < 255/)
   assert.match(guide('What went wrong?', '', 'Missing semicolon'), /Missing semicolon/)
   assert.match(guide('Planet X teleportation'), /couldn’t match/)
@@ -70,6 +74,7 @@ test('MCP lifecycle, discovery, docs, diagnostics and malformed arguments', asyn
   assert.match(await tool('rattle_search', { query: 'ensures' }), /github.com/)
   assert.match(await tool('rattle_preview', { code: lessons[0].solution }), /Hello, Rattle!/)
   assert.match(await tool('rattle_preview', { code: lessons[1].starter }), /"isError":true/)
+  assert.match(await tool('rattle_trace', { code: lessons[2].starter }), /requires failed/)
   assert.match(await tool('rattle_verify', { code: 1 }), /-32602/)
   assert.match(await tool('rattle_search', { query: 'help', other: 1 }), /-32602/)
 })
@@ -160,6 +165,7 @@ test('stdio rejects oversized lines, recovers at boundaries and keeps stdout cle
     'rattle_preview',
     'rattle_references',
     'rattle_search',
+    'rattle_trace',
     'rattle_verify',
   ])
   assert.deepEqual(replies[3].result, {})

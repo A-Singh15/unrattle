@@ -1867,3 +1867,231 @@ pre {
 .home .quick:not(:disabled):hover {
   background: var(--strong);
 }
+/* Execution trace, CSV inputs and project files */
+#progress b {
+  width: clamp(6px, 0.62vw, 11px);
+  height: 5px;
+}
+#progress {
+  gap: 3px;
+}
+#progress span {
+  white-space: nowrap;
+}
+.response {
+  white-space: pre-line;
+}
+.output-tools,
+.step-head,
+.table-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.output-tools .pill {
+  font-size: 12px;
+  padding: 0 10px;
+}
+.output-tools .pill:disabled {
+  color: var(--muted);
+  opacity: 0.62;
+}
+.output-tools .pill[aria-expanded='true'] {
+  background: var(--deep);
+  color: var(--ink);
+}
+#file-menu {
+  padding: 4px;
+  margin-left: -4px;
+}
+#file-menu svg:last-child {
+  width: 13px;
+}
+#editor .cm-scroller .traced-line {
+  background: var(--deep);
+  border-left: 2px solid var(--ink);
+  padding-left: 5px;
+}
+#steps {
+  flex: none;
+  max-height: min(45%, 270px);
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  padding: 14px 24px 18px;
+  background: var(--oat);
+}
+.step-head {
+  margin-bottom: 14px;
+}
+.step-head button {
+  width: 28px;
+  height: 28px;
+}
+.step-head #step-next,
+.step-head #step-back {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+#step-range {
+  flex: 1;
+  min-width: 36px;
+  margin: 0 10px;
+  accent-color: var(--slate);
+  cursor: pointer;
+}
+#step-count {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+#step-detail {
+  font: 14px/1.6 var(--mono);
+  margin: 6px 0 10px;
+  overflow-wrap: anywhere;
+}
+#step-locals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+#step-locals code {
+  background: var(--deep);
+  color: var(--slate);
+  font-size: 12px;
+  padding: 4px 7px;
+}
+#advance,
+#save-csv {
+  font-size: 13px;
+  font-weight: 550;
+  margin-top: 9px;
+  padding: 4px 8px;
+  background: var(--deep);
+}
+.fields {
+  display: grid;
+  gap: 16px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.fields label {
+  display: grid;
+  gap: 7px;
+  font-weight: 550;
+  font-size: 13px;
+  min-width: 0;
+}
+.fields select,
+.fields input,
+.fields textarea {
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--oat);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: 13px/1.6 var(--mono);
+}
+.fields textarea {
+  resize: vertical;
+  min-height: 80px;
+  max-height: 36vh;
+}
+.fields small,
+#import-error,
+#file-error {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#dialog-body .fields p,
+.fields .actions {
+  margin: 0;
+}
+#dialog-body #import-error:not(:empty),
+#results:not(:empty) {
+  margin: 20px 0 0;
+  overflow-wrap: anywhere;
+}
+.table-heading {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#save-csv {
+  margin: 0;
+}
+#results .table {
+  max-height: 230px;
+}
+#results table {
+  width: 100%;
+  font: 13px/1.5 var(--mono);
+}
+#results th {
+  text-align: left;
+  background: var(--oat);
+  padding: 9px 10px;
+  position: sticky;
+  top: 0;
+}
+#results td {
+  padding: 7px 10px;
+  font-weight: 400;
+}
+#results td:last-child {
+  background: var(--oat);
+}
+#reopen {
+  margin-left: 6px;
+}
+@media (min-width: 941px) and (max-width: 1150px) {
+  .output-tools {
+    gap: 4px;
+  }
+  .output-tools .pill {
+    padding: 0 8px;
+  }
+  #progress b {
+    width: 6px;
+  }
+}
+@media (max-width: 740px) {
+  #steps {
+    padding: 12px 15px;
+  }
+  #step-range {
+    margin: 0 4px;
+  }
+  .step-head button {
+    height: 34px;
+    width: 34px;
+  }
+  .fields .actions {
+    gap: 8px;
+  }
+  .fields .actions button {
+    padding: 0 10px;
+  }
+  #progress b {
+    width: 8px;
+  }
+}
+@media (max-width: 380px) {
+  #file-menu {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #file-menu svg:first-child {
+    display: none;
+  }
+  .output-tools {
+    gap: 4px;
+  }
+  .output-tools .pill {
+    padding-inline: 9px;
+  }
+}

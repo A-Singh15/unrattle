@@ -4,7 +4,7 @@ Unrattle is a free, independent learning environment and project toolkit for [An
 
 ## Start in the browser
 
-Open the standalone release HTML in a modern browser, or open `dist/index.html` from the release ZIP. Select **Start learning** for nine chapters with quizzes. Choose **Playground** for the three-pane editor. **Load into editor** opens the broken exercise, separate from the editable demo. Fix it and press **Run** to earn progress. Drafts are saved per exercise and example in browser storage when available. Download important edits as `main.rt`. The editor does not send your code to a server.
+Open the standalone release HTML in a modern browser, or open `dist/index.html` from the release ZIP. Select **Start learning** for nine chapters with quizzes. Choose **Playground** for the three-pane editor. **Load into editor** opens the broken exercise, separate from the editable demo. Fix it and press **Run** to earn progress. Drafts are saved per exercise and example in browser storage when available. Use the file menu to download code or an entire project. Choose **Lessons → Back up** to carry saved drafts and progress between browsers. Restore asks before replacing the current session. The editor does not send your code to a server.
 
 Try the introduction, arithmetic and contracts before advancing to a percentage invariant, server rack estimate or job batching. The web guide reads the editor and sample diagnostics. **Reference** searches 379 upstream Markdown documents by title, path or heading. Follow a result to read its complete source on GitHub.
 
@@ -13,7 +13,7 @@ Try the introduction, arithmetic and contracts before advancing to a percentage 
 Use Node.js 22.18 or later and npm. From the folder containing the npm archive, run the following.
 
 ```sh
-npm install -g ./unrattle-0.1.0.tgz
+npm install -g ./unrattle-0.2.0.tgz
 unrattle --help
 unrattle guide 1
 unrattle learn
@@ -42,15 +42,27 @@ Expect `Hello, Rattle!`. Now change an assertion in `src/main.rt` and check agai
 | `unrattle init counter --template verified-lib` | Create a library, increment contract, boundary tests and default AnTT tactic. |
 | `unrattle init greet --template cli-app` | Build a native command-line greeting. Use `unrattle run -- Ada` inside its directory. |
 | `unrattle guide` or `unrattle guide 7` | Browse the course or read a complete chapter. |
-| `unrattle learn 2` | Resume an exercise in `.unrattle/exercises`. Edit the file and press Enter, or type a line number and replacement text. Type h for a hint and q to quit. |
-| `unrattle learn --check` | Return a failing exit code until all three targeted repairs pass. |
+| `unrattle learn 2` | Resume an exercise in `.unrattle/exercises`. Edit the file and press Enter, or type a line number and replacement text. Type h for a hint, t for a trace and q to quit. |
+| `unrattle learn --check` | Return a failing exit code until all nine exercises pass. |
+| `unrattle learn --list` | Prepare the nine exercise files and show your progress. |
+| `unrattle trace` | Follow sample calls, branches, bindings and checks. Add `--check` for tests or `--json` for structured results. |
+| `unrattle table batches jobs.csv` | Evaluate a scalar helper on 1–256 CSV rows, keeping diagnostics separate from standard output. |
 | `unrattle examples` | List seven working examples with the runtime each one needs. |
 | `unrattle example 06 rack` | Create a new binary project from the rack power example. Existing directories are preserved. |
 | `unrattle docs borrow` | Find pinned Anthropic references matching your keywords. |
 | `unrattle doctor` | Check the runtime, host and toolchain paths. |
 | `unrattle check`, `unrattle test`, `unrattle run` | Invoke a trusted native Bazel build, test or program. |
 | `unrattle ask "Explain the contract"` | Ask a local question about the current entry file and practice diagnostics. |
-| `unrattle mcp` | Serve documentation, example execution and an optional isolated verifier over stdio. |
+| `unrattle mcp` | Serve documentation, preview runs, execution traces and an optional isolated verifier over stdio. |
+
+## Try a complete workflow
+
+1. Open **Lessons → Dispatch the next run**. The demo prints eight. A second input catches a mistake when there are fewer jobs than workers.
+2. Choose **Trace** to inspect the failing call. Follow the highlighted source line and local values. Fix the helper and press **Run** to check all seven input cases.
+3. Choose **Data** and run the sample rows. Try your own counts, then save the results as CSV. This tool accepts integers and booleans, with unquoted parameter names in the header.
+4. Choose **main.rt → Download ZIP**. Unzip the project, open its folder and run `unrattle check --preview`, `unrattle trace --check` and `unrattle table dispatch inputs.csv`. You can open edited .rt files back in the scratchpad.
+
+The browser and CLI use the same teaching interpreter. The first three exercises focus on a single local repair. The next six accept different implementations that preserve the given declaration, contracts, proof steps and driver and pass the supplied cases. Exercises and quizzes record learning milestones. Check your current code again after editing.
 
 ## Practice and native verification
 
@@ -98,6 +110,12 @@ npm start
 Use `npm run release` to generate an installable npm package, a standalone web app with a CLI download, and the Markdown handbook in `release/`. The optional browser test uses Playwright. Install it in a development environment with `npm install --no-save --package-lock=false playwright`, run `npx playwright install chromium` and then `npm run test:browser`. Supply `CHROME_BIN` to select a compatible existing browser. The test uses only the local build.
 
 The [technical analysis](packages/knowledge-base/rattle-in-depth.md) follows the software from source through MIR to the verified backend. To refresh the index, use `node scripts/index-upstream.mjs --checkout /path/to/anthropics/rattle`. To reproduce the corpus counts, use `python3 scripts/analyze-source.py /path/to/rattle.tar.gz` with the [pinned source archive](https://codeload.github.com/anthropics/rattle/tar.gz/3237c1496bb7566637d2bacf51c67d8c984d4e56). The indexed metadata and original learning material ship with Unrattle. Upstream source code remains in Anthropic’s repository.
+
+### Publishing privately
+
+Use `sh scripts/source-release.sh` on a clean main checkout with Git, tar, zip and unzip to recreate the source ZIP with its offline app, npm archive, workbook and Git bundle.
+
+From the extracted source release or a clean Git checkout, run `sh scripts/publish-private.sh` with Git and GitHub CLI installed. The script signs you in when needed, creates a new private repository named unrattle under your authenticated personal account, checks visibility before pushing and verifies the remote commit. It stops if creation fails. It never changes an existing repository. The bundled Git history contains source code, while built downloads are distributed separately.
 
 ### Validation scope
 

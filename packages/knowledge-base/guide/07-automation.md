@@ -51,6 +51,25 @@ With chapter 06 complete, run `sh check.sh --native` on your trusted Linux host.
 
 Change the call to `double(126)`. The contract still permits the input, but the output comparison should report 252 and exit with status 1. Check the status immediately with `echo $?`. Restore 127 and rerun. Why would a proof of `double` alone miss this regression?
 
+## Trace a failing run
+
+From the demo directory, replay the sample with these commands.
+
+```sh
+unrattle trace
+unrattle trace --check --json > trace.json
+```
+
+Read a trace from top to bottom. Each call gets its own set of names. A branch shows which side the sample used. A binding records a local value. A check records an assertion or a sampled contract. The return line sends a value back to the caller. Parentheses in `()` stand for the unit value.
+
+Use `--check` to include test functions. JSON includes the output or diagnostics, an array of frames, eligible helper signatures and a truncation flag. The teaching runner records up to 200 steps and displays up to 12 local values per step. It preserves a final failure even when earlier steps have filled the trace.
+
+Try exercise 6 with `unrattle learn 6`. Find out why the original subtraction fails. Type `t` to follow the call, then fix it. In the browser, select Trace to move backward or forward through the same events.
+
+## Export the repaired program
+
+In the editor, select the filename or the download icon. Save a single .rt file or use Download ZIP to create a project. Exercises 4–9 add a boundary test and an input table to the program export. An export preserves a broken draft too. Unzip it and run `unrattle check --preview` before relying on its output. The file menu also lets you open one local source file in a separate scratchpad.
+
 ## Official references
 
 - [How Bazel invokes the Rattle compiler](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md)

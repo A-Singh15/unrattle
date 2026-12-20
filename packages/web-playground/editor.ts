@@ -1,12 +1,14 @@
 import {
   EditorView,
+  Decoration,
+  type DecorationSet,
   keymap,
   lineNumbers,
   highlightActiveLine,
   highlightActiveLineGutter,
   drawSelection,
 } from '@codemirror/view'
-import { EditorState } from '@codemirror/state'
+import { EditorState, StateEffect, StateField } from '@codemirror/state'
 import { defaultKeymap, historyKeymap, history, indentWithTab } from '@codemirror/commands'
 import {
   StreamLanguage,
@@ -57,7 +59,25 @@ const colors = HighlightStyle.define([
 ])
 
 export function createEditor(parent: HTMLElement, doc: string, onEdit: () => void, run: () => void) {
+  const traceLine = StateEffect.define<number>()
+  const traced = StateField.define<DecorationSet>({
+    create: () => Decoration.none,
+    update(value, tr) {
+      if (tr.docChanged) return Decoration.none
+      for (const effect of tr.effects)
+        if (effect.is(traceLine)) {
+          return effect.value
+            ? Decoration.set([
+                Decoration.line({ class: 'traced-line' }).range(tr.state.doc.line(effect.value).from),
+              ])
+            : Decoration.none
+        }
+      return value
+    },
+    provide: (field) => EditorView.decorations.from(field),
+  })
   const extensions = [
+    traced,
     rattle,
     syntaxHighlighting(colors),
     history(),
@@ -111,6 +131,14 @@ export function createEditor(parent: HTMLElement, doc: string, onEdit: () => voi
           scrollIntoView: true,
         })
       view.focus()
+    },
+    highlight: (line: number) => {
+      if (!line) {
+        if (view.state.field(traced).size) view.dispatch({ effects: traceLine.of(0) })
+        return
+      }
+      const l = view.state.doc.line(Math.min(line, view.state.doc.lines))
+      view.dispatch({ effects: [traceLine.of(l.number), EditorView.scrollIntoView(l.from, { y: 'center' })] })
     },
     mark: (errors: Diagnostic[]) => {
       view.dispatch(

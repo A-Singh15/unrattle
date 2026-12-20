@@ -1,5 +1,3 @@
-import { isAbsolute } from 'node:path'
-
 export type Template = 'basic' | 'verified-lib' | 'cli-app'
 
 export interface ProjectConfig {
@@ -69,13 +67,9 @@ fn greets_a_reader() {
 }
 
 /** Files relative to a fresh directory. No filesystem writes or compiler dependency. */
-export function projectFiles(
-  name: string,
-  template: Template,
-  rattleRoot?: string,
-): Record<string, string> {
+export function projectFiles(name: string, template: Template, rattleRoot?: string): Record<string, string> {
   if (!Object.hasOwn(sources, template)) throw new Error('Unknown project template.')
-  if (rattleRoot && (!isAbsolute(rattleRoot) || /[\x00-\x1f]/.test(rattleRoot))) {
+  if (rattleRoot && (!/^(?:\/|[A-Za-z]:[\\/]|\\\\)/.test(rattleRoot) || /[\x00-\x1f]/.test(rattleRoot))) {
     throw new Error('Set RATTLE_ROOT to the absolute path of the upstream rattle/ directory.')
   }
 
@@ -117,8 +111,7 @@ rattle_test(
     '.gitignore': '/bazel-*\n/user.bazelrc\n/.unrattle/\n',
     [config.entry]: sources[template],
     'proofs/Lib.antt': 'pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic\n',
-    'specs/README.md':
-      'Add AnTT definitions in `Lib.antt` and refer to them as `specs.name` in contracts.\n',
+    'specs/README.md': 'Add AnTT definitions in `Lib.antt` and refer to them as `specs.name` in contracts.\n',
     'README.md': `# ${name}
 
 Edit \`${config.entry}\` to change the crate or its inline tests.

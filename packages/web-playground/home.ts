@@ -104,13 +104,13 @@ export function home(guide: () => void, technical: () => void) {
     [
       '02',
       'Try the playground',
-      'Fix three small programs with hints, live feedback and a guide that reads your code.',
+      'Solve nine coding exercises. Step through each call and see exactly where a contract fails.',
       'Open playground',
     ],
     [
       '03',
       'Build a project',
-      'Estimate rack power, batch test jobs or start a library with contracts and tests.',
+      'Run a helper on CSV data, plan a queue and download your work as a project ZIP.',
       'Browse examples',
     ],
   ]
@@ -158,16 +158,15 @@ export function home(guide: () => void, technical: () => void) {
         <details><summary>Can I use it on my Mac?</summary><p>Yes. Learn, edit, scaffold projects and run supported examples on macOS. For native Rattle proofs, use the x86-64 Linux toolchain described in chapter 6.</p></details>
         <details><summary>Does the playground verify my code?</summary><p>The playground checks types and evaluates examples on specific inputs. Proving a contract for every permitted input requires a proof-enabled native build.</p></details>
         <details><summary>Is this an Anthropic product?</summary><p>Unrattle is an independent toolkit. Its guides and examples link to Anthropic’s original Rattle repository.</p></details>
-        <small>Unrattle v0.1.0 · Free developer tools</small>
+        <small>Unrattle v0.2.0 · Free developer tools</small>
       </div>
     </div></section>`
   const matrix = $('.matrix')
   const symbols = '  .:+=%xX*@#'
   matrix.textContent = Array.from({ length: 58 }, (_, y) =>
-    Array.from(
-      { length: 240 },
-      (_, x) => symbols[Math.floor((Math.sin(x * 6.73 + y * 6.12) + 1) * 6)],
-    ).join(''),
+    Array.from({ length: 240 }, (_, x) => symbols[Math.floor((Math.sin(x * 6.73 + y * 6.12) + 1) * 6)]).join(
+      '',
+    ),
   ).join('\n')
   const refresh = motion()
   function screen(home: boolean) {

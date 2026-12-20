@@ -33,7 +33,7 @@
   <aside class="lesson pane">
     <div class="bar">
       <button class="heading" id="curriculum"><i data-icon="book"></i>Lessons<i data-icon="down"></i></button>
-      <button id="progress" title="View course progress" aria-label="View course progress"><span></span><b></b><b></b><b></b></button>
+      <button id="progress" title="View course progress" aria-label="View course progress"><span></span></button>
     </div>
     <div class="reading scroll">
       <div class="plate" aria-hidden="true"></div>
@@ -49,15 +49,25 @@
   </aside>
   <section class="code pane" aria-label="Rattle editor">
     <div class="bar">
-      <div class="file"><i data-icon="file"></i>main.rt</div>
+      <button class="file" id="file-menu" title="Project files"><i data-icon="file"></i><span>main.rt</span><i data-icon="down"></i></button>
       <div class="tools">
         <button id="reset" title="Restore original code" aria-label="Restore original code"><i data-icon="reset"></i></button>
         <button id="copy" title="Copy code" aria-label="Copy code"><i data-icon="copy"></i></button>
-        <button id="download" title="Download main.rt" aria-label="Download main.rt"><i data-icon="download"></i></button>
+        <button id="download" title="Save source or project ZIP" aria-label="Save source or project ZIP"><i data-icon="download"></i></button>
         <button id="run" class="primary"><i data-icon="play"></i>Run<kbd>⌘ ↵</kbd></button>
       </div>
     </div>
     <div id="editor"></div>
+    <section id="steps" aria-label="Execution trace" hidden>
+      <div class="step-head">
+        <span class="kicker" id="step-count"></span>
+        <input type="range" min="0" max="1" value="0" id="step-range" aria-label="Trace step">
+        <button id="step-back" title="Previous step" aria-label="Previous step"><i data-icon="left"></i></button>
+        <button id="step-next" title="Next step" aria-label="Next step"><i data-icon="right"></i></button>
+        <button id="exit-steps" title="Close trace" aria-label="Close trace"><i data-icon="x"></i></button>
+      </div>
+      <div aria-live="polite"><div class="kicker" id="step-meta"></div><div id="step-detail"></div><div id="step-locals"></div></div>
+    </section>
     <div class="code-foot">
       <div class="symbols" aria-label="Insert AnTT symbols"><span>AnTT</span></div>
       <span id="cursor">Ln 1, Col 1</span>
@@ -67,7 +77,9 @@
     <section id="console" aria-label="Program output">
       <div class="bar">
         <h2 class="heading"><i data-icon="square"></i>Output</h2>
-        <button id="clear" title="Clear output" aria-label="Clear output"><i data-icon="trash"></i></button>
+        <div class="output-tools"><button id="trace" class="pill" disabled aria-expanded="false" aria-controls="steps" title="Step through this run">Trace</button>
+        <button id="data" class="pill" disabled>Data</button>
+        <button id="clear" title="Clear output" aria-label="Clear output"><i data-icon="trash"></i></button></div>
       </div>
       <div class="scroll" id="log" role="status" aria-live="polite"></div>
     </section>
@@ -88,7 +100,7 @@
   <button id="mode"><i data-icon="monitor"></i>Local preview<i data-icon="info"></i></button>
   <span id="save"></span>
   <button id="keys"><i data-icon="keys"></i>Keyboard shortcuts</button>
-  <span class="version">Unrattle v0.1.0</span>
+  <span class="version">Unrattle v0.2.0</span>
 </footer>
 <dialog aria-labelledby="dialog-title">
   <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div>

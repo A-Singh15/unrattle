@@ -23,6 +23,7 @@ export interface Lesson {
   starter: string
   solution: string
   expected: string
+  challenge?: { name: string; header: string[]; cases: number[][] }
 }
 
 export const lessons: Lesson[] = lessonData
@@ -64,9 +65,7 @@ export function search(query: string, limit = 4): Entry[] {
 export const chapters = entries
   .filter((e) => e.path.startsWith('guide/'))
   .sort((a, b) => a.id.localeCompare(b.id))
-export const examples = entries
-  .filter((e) => e.path.endsWith('.rt'))
-  .sort((a, b) => a.id.localeCompare(b.id))
+export const examples = entries.filter((e) => e.path.endsWith('.rt')).sort((a, b) => a.id.localeCompare(b.id))
 
 import catalog from './upstream.json' with { type: 'json' }
 export { catalog }

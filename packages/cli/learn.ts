@@ -3,6 +3,7 @@ import { createInterface } from 'node:readline'
 import { lessons } from '../knowledge-base/index.ts'
 import { preview } from '../core/preview.ts'
 import { assess } from '../core/lessons.ts'
+import { printTrace, printFrames } from './practice.ts'
 import { green, yellow, bold, dim, diagnostics, clean } from './terminal.ts'
 
 function ensureDirectory(path: string) {
@@ -40,10 +41,7 @@ function setup() {
         if (!result.ok) console.log('\n' + diagnostics(path, result.diagnostics))
         else
           console.log(
-            '\n' +
-              clean(result.output.trimEnd()) +
-              '\n' +
-              (passed ? green('✓ ' + message) : yellow(message)),
+            '\n' + clean(result.output.trimEnd()) + '\n' + (passed ? green('✓ ' + message) : yellow(message)),
           )
       }
       return passed
@@ -53,19 +51,37 @@ function setup() {
 }
 
 export async function learn(args: string[]) {
+  const count = lessons.length
+  const valid = (s: string) => /^[1-9]\d*$/.test(s) && Number(s) <= count
+  if (args.length === 1 && args[0] === '--list') {
+    for (const [i, t] of setup().entries())
+      console.log(
+        (t.evaluate() ? green('✓') : '·') +
+          ' ' +
+          String(i + 1).padStart(2, '0') +
+          '  ' +
+          t.lesson.title +
+          '  ' +
+          dim(t.lesson.summary),
+      )
+    return
+  }
   const check = args.includes('--check')
   const rest = args.filter((a) => a !== '--check')
-  if (rest.length > 1 || (rest.length && !/^[123]$/.test(rest[0])))
-    throw Error('Usage: unrattle learn [1|2|3] [--check]')
+  if (rest.length > 1 || (rest.length && !valid(rest[0])))
+    throw Error('Usage: unrattle learn [1-' + count + '] [--check] or unrattle learn --list')
   const tasks = setup()
   const pending = () => tasks.findIndex((t) => !t.evaluate())
   let index = rest[0] ? Number(rest[0]) - 1 : pending()
   console.log(bold('Unrattle  /  Practice') + dim('    Local examples · no formal proof'))
   const done = () =>
-    console.log(green('✓ All three exercises complete. Try unrattle init counter --template verified-lib'))
+    console.log(
+      green('✓ All ' + count + ' exercises complete. Try unrattle init counter --template verified-lib'),
+    )
   if (index < 0) return done()
   if (check) {
     if (!tasks[index].evaluate(true)) process.exitCode = 1
+    if (!rest.length) console.log(dim(tasks.filter((t) => t.evaluate()).length + '/' + count + ' complete'))
     return
   }
   const rl = createInterface({
@@ -75,11 +91,13 @@ export async function learn(args: string[]) {
   })
   function show() {
     const passed = tasks[index].evaluate(true)
-    console.log(dim('\n' + tasks.filter((t) => t.evaluate()).length + '/3 complete'))
+    console.log(dim('\n' + tasks.filter((t) => t.evaluate()).length + '/' + count + ' complete'))
     console.log(
       passed
         ? 'Enter  next    q  quit'
-        : 'Edit the file and press Enter, or type a line number and its replacement.\nh  hint    1–3  switch lesson    q  quit',
+        : 'Edit the file and press Enter, or type a line number and its replacement.\nh  hint    t  trace    1–' +
+            count +
+            '  switch lesson    q  quit',
     )
     rl.setPrompt('› ')
     rl.prompt()
@@ -95,7 +113,15 @@ export async function learn(args: string[]) {
         rl.prompt()
         continue
       }
-      if (/^[123]$/.test(key)) index = Number(key) - 1
+      if (key === 't' || key === 'trace') {
+        const source = task.read()
+        const { failureTrace } = assess(task.lesson, source, preview(source))
+        if (failureTrace) printFrames(failureTrace)
+        else printTrace(task.path, source)
+        rl.prompt()
+        continue
+      }
+      if (valid(key)) index = Number(key) - 1
       else if (!key || key === 'check' || key === 'n') {
         if (task.evaluate()) {
           console.log(green('✓ ' + task.lesson.title))

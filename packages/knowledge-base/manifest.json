@@ -250,7 +250,11 @@
       "preview",
       "init",
       "CLI",
-      "native"
+      "native",
+      "backup",
+      "restore",
+      "progress",
+      "exercises"
     ],
     "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
     "preview": false
@@ -402,7 +406,13 @@
       "verified-lib",
       "standard output",
       "example",
-      "native"
+      "native",
+      "trace",
+      "debugger",
+      "step",
+      "project export",
+      "ZIP",
+      "scratchpad"
     ],
     "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md",
     "preview": false
@@ -512,7 +522,13 @@
       "load",
       "servers",
       "example",
-      "practical"
+      "practical",
+      "dispatch",
+      "worker",
+      "table",
+      "rows",
+      "csv",
+      "inputs"
     ],
     "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
     "preview": false

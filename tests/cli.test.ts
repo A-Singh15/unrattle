@@ -14,6 +14,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { lessons } from '../packages/knowledge-base/index.ts'
 import pkg from '../package.json' with { type: 'json' }
 
 // Exercise the same executable as an npm install, outside the source tree.
@@ -92,20 +93,24 @@ test('preview returns output and diagnostics, and missing Bazel never triggers i
   assert.match(failure.stderr, /help.*255/)
 })
 
-test('learn retains repairs between sessions and grades all three exercises', (t) => {
+test('learn retains repairs between sessions and grades all nine exercises', (t) => {
   const { root, invoke } = installation(t)
   const directory = join(root, '.unrattle/exercises')
   const start = invoke(['learn', '--check'], root, '', 1)
   assert.match(start.stdout, /01_hello_world\.rt:3:/)
-  assert.equal(readdirSync(directory).length, 3)
+  assert.equal(readdirSync(directory).length, 9)
   const first = invoke(['learn'], root, 'h\n3 println!("Hello, Rattle!");\nq\n')
   assert.match(first.stdout, /opening parenthesis/)
-  assert.match(first.stdout, /1\/3 complete/)
+  assert.match(first.stdout, /1\/9 complete/)
   const rest = invoke(['learn'], root, '3 let count: u8 = 255;\n\n11 let answer: u8 = next(254);\n\n')
   assert.match(rest.stdout, /02_byte_limits\.rt:3:/)
   assert.match(rest.stdout, /03_contracts\.rt:11:/)
-  assert.match(rest.stdout, /3\/3 complete/)
-  assert.match(invoke(['learn', '--check']).stdout, /All three exercises complete/)
+  assert.match(rest.stdout, /3\/9 complete/)
+  assert.match(invoke(['learn', '--list']).stdout, /Dispatch the next run/)
+  assert.match(invoke(['learn', '9', '--check'], root, '', 1).stdout, /dispatch\(2, 8\)/)
+  assert.match(invoke(['learn', '4'], root, 't\nq\n').stdout, /Execution trace/)
+  for (const lesson of lessons.slice(3)) writeFileSync(join(directory, lesson.id + '.rt'), lesson.solution)
+  assert.match(invoke(['learn', '--check']).stdout, /All 9 exercises complete/)
   // Matching stdout alone must not replace the requested contract.
   writeFileSync(join(directory, '03_contracts.rt'), '#[unconfined]\nfn main() { println!("255"); }')
   const rejected = invoke(['learn', '3', '--check'], root, '', 1)
@@ -139,4 +144,24 @@ test('project context and exercise edits reject symlinks', { skip: process.platf
   symlinkSync(other, join(root, '.unrattle/exercises/01_hello_world.rt'))
   invoke(['learn'], root, '1 changed\n', 1)
   assert.equal(readFileSync(other, 'utf8'), 'private data')
+})
+
+test('trace JSON and CSV automation work from a standalone installation', (t) => {
+  const { root, invoke } = installation(t)
+  invoke(['example', '07', 'queue'])
+  const dir = join(root, 'queue')
+  const result = JSON.parse(invoke(['trace', '--json', '--check'], dir).stdout)
+  assert.equal(result.ok, true)
+  assert.ok(result.frames.some((f: { fn: string }) => f.fn === 'batch_boundaries'))
+  assert.match(invoke(['trace'], dir).stdout, /batches\(19\)/)
+  writeFileSync(join(dir, 'jobs.csv'), 'jobs\n0\n8\n9\n19\n')
+  const output = invoke(['table', 'batches', 'jobs.csv'], dir)
+  assert.equal(output.stdout, 'jobs,result\n0,0\n8,1\n9,2\n19,3\n')
+  assert.match(output.stderr, /4 rows/)
+  writeFileSync(join(dir, 'jobs.csv'), 'jobs\n8\n65529\n')
+  const failed = invoke(['table', 'batches', 'jobs.csv'], dir, '', 1)
+  assert.equal(failed.stdout, '')
+  assert.match(failed.stderr, /row 2.*requires/)
+  writeFileSync(join(dir, 'src/main.rt'), lessons[2].starter)
+  assert.equal(JSON.parse(invoke(['trace', '--json'], dir, '', 1).stdout).ok, false)
 })

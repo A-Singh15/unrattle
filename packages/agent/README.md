@@ -50,6 +50,7 @@ Use the installed command in an MCP client. Supply an absolute path if the clien
 | `rattle_search` | `{"query":"requires"}` | Up to three matching entries with content and source URLs |
 | `rattle_references` | `{"query":"borrow"}` | Up to eight matching upstream paths, headings and links |
 | `rattle_preview` | `{"code":"fn main() {}"}` | Sample output, checks and diagnostics |
+| `rattle_trace` | `{"code":"fn main() {}"}` | Up to 200 sample steps with line numbers, function names and local values |
 | `rattle_verify` | `{"code":"fn main() {}"}` | Configured native build verdict and diagnostics, or a configuration error |
 
 The server uses [newline-delimited JSON-RPC](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) on stdio. Send `initialize`, then `notifications/initialized` before `tools/list` or `tools/call`. The maximum request length is 262,144 characters. Searches accept 2,048 characters and programs accept 32,768. Tool results contain JSON in a text block. Give failure diagnostics to the client model as data when asking for a correction.

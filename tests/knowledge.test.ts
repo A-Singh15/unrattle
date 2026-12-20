@@ -54,9 +54,10 @@ test('all learning entries and their cited Markdown sources are indexed', () => 
   }
 })
 
-test('the three starter faults need real edits and the expected output', () => {
+test('all nine exercises require real edits, input checks and the expected output', () => {
+  assert.equal(lessons.length, 9)
   for (const lesson of lessons) {
-    assert.equal(preview(lesson.starter).ok, false)
+    assert.equal(assess(lesson, lesson.starter, preview(lesson.starter)).passed, false)
     const result = preview(lesson.solution)
     assert.equal(result.ok, true)
     assert.equal(assess(lesson, lesson.solution, result).passed, true)

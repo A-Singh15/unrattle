@@ -28,5 +28,298 @@
     "starter": "#[total]\npub fn next(n: u8) -> u8\n    requires { n < 255 }\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = next(255);\n    println!(\"{}\", answer);\n}\n",
     "solution": "#[total]\npub fn next(n: u8) -> u8\n    requires { n < 255 }\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = next(254);\n    println!(\"{}\", answer);\n}\n",
     "expected": "255"
+  },
+  {
+    "id": "04_larger",
+    "title": "Choose the larger value",
+    "summary": "Follow a branch and handle a tie.",
+    "body": "An `if` expression returns one of two values. Each `ensures` clause here sets a lower bound on the result. The result must also be one of the two inputs.\n\nFix the body of `larger` so it returns the greater byte, including when the inputs are equal. Keep the function header, contracts and `main`.",
+    "hint": "Try the pair (3, 8). When the comparison is true, which value should that branch return? Trace both paths by swapping the inputs.",
+    "starter": "#[total]\npub fn larger(a: u8, b: u8) -> u8\n    ensures { a ≤ result }\n    ensures { b ≤ result }\n    ensures { (result ≡ a) ⊎ (result ≡ b) }\n{\n    if a < b { a } else { b }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = larger(3, 8);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn larger(a: u8, b: u8) -> u8\n    ensures { a ≤ result }\n    ensures { b ≤ result }\n    ensures { (result ≡ a) ⊎ (result ≡ b) }\n{\n    if a < b { b } else { a }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = larger(3, 8);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "8",
+    "challenge": {
+      "name": "larger",
+      "header": [
+        "a",
+        "b"
+      ],
+      "cases": [
+        [
+          3,
+          8,
+          8
+        ],
+        [
+          8,
+          3,
+          8
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          255,
+          255
+        ],
+        [
+          255,
+          0,
+          255
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "05_doubling",
+    "title": "Double a byte",
+    "summary": "Connect a local proof to a return value.",
+    "body": "The precondition leaves room for two copies of a byte. The `prove!` line states an intermediate bound. The postcondition gives the exact value to return.\n\nChange the final expression in `double` to print `254`. Keep the proof step and both clauses. Use Trace to see when each claim is checked.",
+    "hint": "Adding one works for 1 but fails for 127. Look at the two operands in the proof line. Reuse the same input twice.",
+    "starter": "#[total]\npub fn double(n: u8) -> u8\n    requires { n < 128 }\n    ensures { result ≡ n + n }\n{\n    prove! { n + n < 256 };\n    n + 1\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = double(127);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn double(n: u8) -> u8\n    requires { n < 128 }\n    ensures { result ≡ n + n }\n{\n    prove! { n + n < 256 };\n    n + n\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = double(127);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "254",
+    "challenge": {
+      "name": "double",
+      "header": [
+        "n"
+      ],
+      "cases": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          126,
+          252
+        ],
+        [
+          127,
+          254
+        ]
+      ]
+    }
+  },
+  {
+    "id": "06_remaining",
+    "title": "Count free slots",
+    "summary": "Subtract without crossing zero.",
+    "body": "An unsigned count cannot go below zero. The condition `used ≤ limit` lets the caller fill the last slot. Adding the remaining and used slots back together must recover the limit.\n\nRepair the expression in `remaining`. For 28 used slots out of 32, return `4`. Keep the contract and test a full queue.",
+    "hint": "Subtract the smaller quantity from the larger one. Try the full queue (32, 32) and an empty queue (32, 0).",
+    "starter": "#[total]\npub fn remaining(limit: u16, used: u16) -> u16\n    requires { used ≤ limit }\n    ensures { result + used ≡ limit }\n{\n    used - limit\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = remaining(32, 28);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn remaining(limit: u16, used: u16) -> u16\n    requires { used ≤ limit }\n    ensures { result + used ≡ limit }\n{\n    limit - used\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = remaining(32, 28);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "4",
+    "challenge": {
+      "name": "remaining",
+      "header": [
+        "limit",
+        "used"
+      ],
+      "cases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          28,
+          4
+        ],
+        [
+          32,
+          32,
+          0
+        ],
+        [
+          32,
+          0,
+          32
+        ],
+        [
+          65535,
+          1,
+          65534
+        ],
+        [
+          65535,
+          65535,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "07_rack",
+    "title": "Estimate a rack load",
+    "summary": "Combine a server count with a per-server value.",
+    "body": "Imagine identical servers in a lab. The input count and the watts per server both fit a `u16`. Their product still needs its own bound. These fictional inputs are for arithmetic practice.\n\nFix the body of `rack_watts`. Twelve servers at 450 watts each should print `5400`. Keep both clauses, then try the largest allowed product.",
+    "hint": "One server contributes its own wattage. Twelve identical servers contribute twelve copies of that value. What operation represents repeated addition?",
+    "starter": "#[total]\npub fn rack_watts(servers: u16, watts_each: u16) -> u16\n    requires { servers * watts_each ≤ 65535 }\n    ensures { result ≡ servers * watts_each }\n{\n    servers + watts_each\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = rack_watts(12, 450);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn rack_watts(servers: u16, watts_each: u16) -> u16\n    requires { servers * watts_each ≤ 65535 }\n    ensures { result ≡ servers * watts_each }\n{\n    servers * watts_each\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = rack_watts(12, 450);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "5400",
+    "challenge": {
+      "name": "rack_watts",
+      "header": [
+        "servers",
+        "watts_each"
+      ],
+      "cases": [
+        [
+          0,
+          450,
+          0
+        ],
+        [
+          1,
+          450,
+          450
+        ],
+        [
+          12,
+          450,
+          5400
+        ],
+        [
+          12,
+          500,
+          6000
+        ],
+        [
+          14,
+          450,
+          6300
+        ],
+        [
+          255,
+          257,
+          65535
+        ]
+      ]
+    }
+  },
+  {
+    "id": "08_batches",
+    "title": "Pack a job queue",
+    "summary": "Round a partial batch up without overcounting.",
+    "body": "One worker processes eight jobs per batch. Integer division drops the remainder. The two parts of `ensures` require enough space for all jobs and fewer than eight empty positions.\n\nFix `batches` so 19 jobs use three runs. Keep the contract. Compare 0, 8 and 9 jobs to see how an exact fit differs from a partial batch.",
+    "hint": "Add one less than the batch size before dividing. The upper input bound leaves just enough room for this adjustment.",
+    "starter": "#[total]\npub fn batches(jobs: u16) -> u16\n    requires { jobs ≤ 65528 }\n    ensures { (jobs ≤ result * 8) × (result * 8 < jobs + 8) }\n{\n    jobs / 8\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = batches(19);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn batches(jobs: u16) -> u16\n    requires { jobs ≤ 65528 }\n    ensures { (jobs ≤ result * 8) × (result * 8 < jobs + 8) }\n{\n    (jobs + 7) / 8\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = batches(19);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "3",
+    "challenge": {
+      "name": "batches",
+      "header": [
+        "jobs"
+      ],
+      "cases": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          65528,
+          8191
+        ]
+      ]
+    }
+  },
+  {
+    "id": "09_dispatch",
+    "title": "Dispatch the next run",
+    "summary": "Plan a workload under two independent limits.",
+    "body": "A scheduler can launch at most one job per available worker. It also cannot launch more jobs than are waiting. A result of zero is valid when either count is zero.\n\nReturn the smaller of `queued` and `workers` in `dispatch`. The demo already prints `8`. Use the failing input row to find the case the demo misses.",
+    "hint": "Try two queued jobs and eight workers. Keep the return value bounded by both inputs. The third clause says you must use all jobs or all workers.",
+    "starter": "#[total]\npub fn dispatch(queued: u16, workers: u16) -> u16\n    ensures { result ≤ queued }\n    ensures { result ≤ workers }\n    ensures { (result ≡ queued) ⊎ (result ≡ workers) }\n{\n    workers\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = dispatch(19, 8);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn dispatch(queued: u16, workers: u16) -> u16\n    ensures { result ≤ queued }\n    ensures { result ≤ workers }\n    ensures { (result ≡ queued) ⊎ (result ≡ workers) }\n{\n    if queued < workers { queued } else { workers }\n}\n\n#[unconfined]\nfn main() {\n    let answer: u16 = dispatch(19, 8);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "8",
+    "challenge": {
+      "name": "dispatch",
+      "header": [
+        "queued",
+        "workers"
+      ],
+      "cases": [
+        [
+          19,
+          8,
+          8
+        ],
+        [
+          2,
+          8,
+          2
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          65535,
+          200,
+          200
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ]
+    }
   }
 ]

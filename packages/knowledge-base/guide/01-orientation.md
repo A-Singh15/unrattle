@@ -8,7 +8,7 @@ A test can demonstrate that pressing the button at 254 produces 255. A proof can
 
 ## What Unrattle automates
 
-Unrattle is a learning toolkit for Rattle. Its playground runs small examples locally, points to mistakes and lets you ask for a hint. Its command-line tool creates projects, prepares exercises and invokes the native tools when available. You can practice the first three lessons in the browser without installing a compiler.
+Unrattle is a learning toolkit for Rattle. Its playground runs small examples locally, points to mistakes and lets you ask for a hint. Its command-line tool creates projects, prepares exercises and invokes the native tools when available. You can practice all nine exercises in the browser without installing a compiler.
 
 If you installed the CLI, try these commands from a directory where you can create a project.
 
@@ -23,6 +23,16 @@ Expect `Hello, Rattle!`. Open `src/main.rt` to see the program. Unrattle also cr
 ## Practice
 
 Your counter works at 0, 10 and 200. Which input would you try next to expose the risk in adding one?
+
+## A first session in five minutes
+
+Open Playground, then choose Trace in Output. On a phone, use the Output & guide tab. Step forward until the call to `double(21)`. Watch the name change from `x` in the caller to `n` in the helper. Predict the return value before advancing again.
+
+Close Trace and change 21 to 128. The argument still fits in a byte, yet the helper cannot safely double it. Trace the failed precondition. Change the input to 127, run again and explain why this time the result fits.
+
+Open Lessons and choose a repair exercise. The first three ask for one precise edit. Exercises 4–6 introduce alternative implementations and boundary tests. Exercises 7–9 use those skills to plan a workload. Solving an exercise requires pressing Run. The chapter quizzes and exercise scores are tracked separately.
+
+Choose Lessons, then Back up to take your saved work to another browser. Restore shows the incoming counts before you replace anything. A backup includes your saved code drafts, so keep it private. Working tables and guide conversations stay in the current session.
 
 ## Official references
 

@@ -8,3 +8,6 @@ dist/
 .cache/
 release/
 unrattle.bundle
+
+/Unrattle.html
+/Unrattle-Guide.md

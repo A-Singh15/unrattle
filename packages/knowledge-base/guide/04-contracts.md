@@ -30,6 +30,12 @@ The preview evaluates this particular call. Native Rattle checks contracts durin
 
 If the helper must add two and still return a byte, what strict upper bound belongs in `requires`?
 
+## Compare two implementations
+
+Exercise 4 asks you to return the larger of two inputs. In an `if` expression the selected branch supplies the value. Test one pair in both orders. If the function returns the second argument every time, it will appear correct for (3, 8) and fail for (8, 3).
+
+Why are two lower bounds insufficient? A helper that always returns 255 meets both lower bounds for every byte pair. The third clause uses `⊎` to require equality with at least one input. Together these promises describe the maximum, including ties. Trace one unequal pair and one tie to check your understanding.
+
 ## Official references
 
 - [Rattle contracts and proofs](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md)

@@ -72,6 +72,7 @@ type Handlers = {
   completed: () => string[]
   quiz: string[]
   save: () => void
+  backup: () => void
 }
 
 export function library(actions: Handlers) {
@@ -230,10 +231,17 @@ export function library(actions: Handlers) {
   function curriculum() {
     modal(
       'Practice exercises',
-      '<p>Repair each program, then run it to record your progress.</p>' +
+      '<p>' +
+        actions.completed().length +
+        ' of ' +
+        lessons.length +
+        ' complete. Repair a program, then press Run to record your progress.</p>' +
         lessons
           .map(
             (lesson, i) =>
+              ([0, 3, 6].includes(i)
+                ? '<h3>' + ['First steps', 'Contracts and branches', 'Automation projects'][i / 3] + '</h3>'
+                : '') +
               '<button class="row" id="practice-' +
               i +
               '"><code>' +
@@ -249,8 +257,9 @@ export function library(actions: Handlers) {
           .join('') +
         '<div class="actions"><button id="start" class="secondary">Open learning guide ' +
         icon('arrow') +
-        '</button></div>',
+        '</button></div><h3>Take your progress with you</h3><p>Back up quiz results, completed exercises and saved code drafts in one local file.</p><button class="secondary" id="save-progress">Back up</button> <button class="secondary" id="open-progress">Restore</button><input id="backup" type="file" accept=".json" hidden><p id="backup-error" role="alert"></p>',
     )
+    actions.backup()
     lessons.forEach(
       (_, i) =>
         (button('practice-' + i).onclick = () => {
@@ -266,12 +275,22 @@ export function library(actions: Handlers) {
     last = i
     const entry = chapters[i]
     const [question, answers, correct, explain] = questions[i]
+    const targets = [[1], [1], [2], [3, 4], [5], [], [6], [7], [8, 9]][i]
     const link =
-      i >= 1 && i < 4
-        ? '<button id="practice" class="secondary">Open exercise ' + number(i) + icon('arrow') + '</button>'
-        : i === 4 || i === 8
-          ? '<button id="projects" class="secondary">Explore examples' + icon('arrow') + '</button>'
-          : ''
+      targets
+        .map(
+          (n) =>
+            '<button id="practice-' +
+            n +
+            '" class="secondary">Exercise ' +
+            number(n) +
+            icon('arrow') +
+            '</button>',
+        )
+        .join('') +
+      (i === 5
+        ? '<button id="projects" class="secondary">Explore examples' + icon('arrow') + '</button>'
+        : '')
     modal(
       'Start here',
       '<div class="book"><div class="contents"><div class="kicker">Learning guide · ' +
@@ -304,8 +323,7 @@ export function library(actions: Handlers) {
         '</h3>' +
         answers
           .map(
-            (a, n) =>
-              '<button class="row" id="answer-' + n + '">' + inline(a) + icon('right') + '</button>',
+            (a, n) => '<button class="row" id="answer-' + n + '">' + inline(a) + icon('right') + '</button>',
           )
           .join('') +
         '<p id="verdict" role="status">' +
@@ -333,12 +351,14 @@ export function library(actions: Handlers) {
           }
         }),
     )
-    if (i >= 1 && i < 4)
-      button('practice').onclick = () => {
-        dialog.close()
-        actions.lesson(i - 1)
-      }
-    if (i === 4 || i === 8) button('projects').onclick = exampleList
+    targets.forEach(
+      (n) =>
+        (button('practice-' + n).onclick = () => {
+          dialog.close()
+          actions.lesson(n - 1)
+        }),
+    )
+    if (i === 5) button('projects').onclick = exampleList
     button('continue').onclick = () => {
       if (i < chapters.length - 1) course(i + 1)
       else {
@@ -347,7 +367,10 @@ export function library(actions: Handlers) {
       }
     }
   }
-  button('guide').onclick = () => course()
+  button('guide').onclick = () => {
+    const index = chapters.findIndex((chapter) => !actions.quiz.includes(chapter.id))
+    course(index < 0 ? last : index)
+  }
   button('docs').onclick = docs
   button('examples').onclick = exampleList
   button('progress').onclick = button('curriculum').onclick = curriculum
@@ -361,7 +384,7 @@ export function library(actions: Handlers) {
   button('cli').onclick = () => {
     modal(
       'CLI setup',
-      '<p>Install Node.js 22.18 or later. In the folder containing your downloaded npm archive, run these commands.</p><pre>npm install -g ./unrattle-0.1.0.tgz\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
+      '<p>Install Node.js 22.18 or later. In the folder containing your downloaded npm archive, run these commands.</p><pre>npm install -g ./unrattle-0.2.0.tgz\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle trace\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
         icon('arrow') +
         '</button>',
     )

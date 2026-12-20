@@ -7,6 +7,7 @@ import { preview } from '../core/preview.ts'
 import { ask } from '../agent/index.ts'
 import { serveMcp } from '../agent/mcp.ts'
 import { chapters, examples, references } from '../knowledge-base/index.ts'
+import { practiceCommand } from './practice.ts'
 import { learn } from './learn.ts'
 import { web } from './web.ts'
 import { clean, entry, nativeHelp, diagnostics, green, red, yellow, dim, bold } from './terminal.ts'
@@ -21,7 +22,10 @@ function help() {
       '  docs <keywords>            Search Anthropic’s Rattle documentation index',
       '  examples                   List runnable projects and their prerequisites',
       '  example <number> <name>    Create a project from a worked example',
-      '  learn [1|2|3] [--check]    Repair three exercises in .unrattle/exercises',
+      '  learn [1-9] [--check]      Solve nine exercises in .unrattle/exercises',
+      '  learn --list               Show all exercises and local progress',
+      '  trace [--json] [--check]   Step through sample calls and checks',
+      '  table <helper> <file.csv>  Evaluate typed input rows and print CSV',
       '  check [--preview]          Build with proofs or sample a lesson locally',
       '  run [--preview] [-- args]  Run the program',
       '  test                       Run native Rattle tests',
@@ -147,9 +151,7 @@ async function main([cmd, ...args]: string[]) {
       console.log('Rattle is a Rust-like language for expressing and proving program contracts.')
       console.log('Unrattle helps you learn it, scaffold projects and automate checks.\n')
       chapters.forEach((e, i) => console.log(String(i + 1).padStart(2, '0') + '  ' + e.title))
-      console.log(
-        '\nRead a chapter with unrattle guide 1, or open the interactive guide with unrattle web.',
-      )
+      console.log('\nRead a chapter with unrattle guide 1, or open the interactive guide with unrattle web.')
       return
     }
     const chapter = chapters[Number(args[0]) - 1]
@@ -181,6 +183,7 @@ async function main([cmd, ...args]: string[]) {
     return init([args[1]], example)
   }
   if (cmd === 'init') return init(args)
+  if (cmd === 'trace' || cmd === 'table') return practiceCommand(cmd, args)
   if (cmd === 'learn') return learn(args)
   if (cmd === 'doctor') return doctor()
   if (cmd === 'web') return web(args)
@@ -194,8 +197,7 @@ async function main([cmd, ...args]: string[]) {
     console.log(clean(await ask(question, source, context)))
     return
   }
-  if (cmd !== 'check' && cmd !== 'run' && cmd !== 'test')
-    throw Error('Unknown command. Use unrattle --help.')
+  if (cmd !== 'check' && cmd !== 'run' && cmd !== 'test') throw Error('Unknown command. Use unrattle --help.')
   if (args.length === 1 && args[0] === '--preview' && cmd !== 'test') {
     const { path, source } = entry()
     const result = preview(source, cmd)

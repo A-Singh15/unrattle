@@ -84,7 +84,7 @@ export function plate(number: number) {
     <path fill="#f3f0e6" d="M88 0L82 9 84 13 79 35 73 45 74 49 63 74 58 79 51 101 48 103 35 132 25 150 26 152 14 174H360V0Z"/>
     <path d="M-3 119L77 91 92 96 122 82 128 85 144 87 168 112 198 141 212 180H-3Z" fill="#e7c15a" opacity=".86"/>
     <rect width="360" height="174" fill="url(#grid)"/>
-    <circle cx="${number === 1 ? 133 : 266}" cy="${number === 1 ? 78 : 53}" r="43" fill="${palette[number]}" style="mix-blend-mode:multiply"/>
+    <circle cx="${number === 1 ? 133 : 266}" cy="${number === 1 ? 78 : 53}" r="43" fill="${palette[number % palette.length]}" style="mix-blend-mode:multiply"/>
     <g fill="none" stroke="#141413" stroke-width="1.05" stroke-linejoin="round" transform="rotate(-9 180 87) translate(4 1) scale(.99 .97)">${shapes}</g>
     <path d="M19 20h12m-6-6v12M330 149h12m-6-6v12" stroke="#141413" stroke-width="1.1"/>
     <rect width="100%" height="100%" filter="url(#grain)" opacity=".28" style="mix-blend-mode:multiply"/>

@@ -1,3 +1,4 @@
+import { trace } from '../core/preview.ts'
 import { guide, buildPrompt } from './guide.ts'
 import { verify, verifierPath, type Verdict } from './verify.ts'
 
@@ -65,8 +66,7 @@ export async function generate(
     if (answer === 'UNSUPPORTED')
       throw new Error('The model could not ground this request in the bundled references.')
     const source = answer.match(/^```(?:rt|rattle)?[ \t]*\n([\s\S]*?)\n```$/i)?.[1] ?? answer
-    if (!source || source.length > 32768)
-      throw new Error('Expected one .rt file of up to 32768 characters.')
+    if (!source || source.length > 32768) throw new Error('Expected one .rt file of up to 32768 characters.')
     const verdict = await check(source)
     if (verdict.ok) return source
     messages.push(
@@ -88,7 +88,13 @@ export async function generate(
 
 export async function ask(question: string, code = '', diagnostics = ''): Promise<string> {
   const generation = question.trim().match(/^generate:\s*([\s\S]*)$/i)
-  if (!generation) return guide(question, code, diagnostics)
+  if (!generation) {
+    const recording =
+      code && /explain|walk me through|what does this do|what happened/i.test(question)
+        ? trace(code, 'check')
+        : undefined
+    return guide(question, code, diagnostics || recording?.diagnostics[0]?.message, recording)
+  }
   if (!generation[1]?.trim()) throw new Error('Describe the program after "generate:".')
   verifierPath()
   return generate(generation[1], code, diagnostics, configuredModel(), verify)

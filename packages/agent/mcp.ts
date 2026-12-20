@@ -1,5 +1,5 @@
 import { once } from 'node:events'
-import { preview } from '../core/preview.ts'
+import { preview, trace } from '../core/preview.ts'
 import { search, references } from '../knowledge-base/index.ts'
 import { verify } from './verify.ts'
 import pkg from '../../package.json' with { type: 'json' }
@@ -40,6 +40,12 @@ export const tools = [
     32768,
   ),
   tool(
+    'rattle_trace',
+    'Step through sample calls, branches, bindings and contract checks. Shows up to 200 steps. No formal proof.',
+    'code',
+    32768,
+  ),
+  tool(
     'rattle_verify',
     'Check a single .rt program including fn main() with the configured isolated proof build. Requires UNRATTLE_VERIFY.',
     'code',
@@ -62,8 +68,7 @@ function payload(id: Id, value: unknown, isError = false) {
 }
 
 async function call(id: Id, params: unknown) {
-  if (!record(params) || !record(params.arguments))
-    return failure(id, -32602, 'Expected name and arguments.')
+  if (!record(params) || !record(params.arguments)) return failure(id, -32602, 'Expected name and arguments.')
   const def = tools.find((t) => t.name === params.name)
   if (!def) return failure(id, -32602, 'Unknown tool.')
   const key = def.inputSchema.required[0]
@@ -79,8 +84,8 @@ async function call(id: Id, params: unknown) {
   try {
     if (def.name === 'rattle_references') return payload(id, references(value).slice(0, 8))
     if (def.name === 'rattle_search') return payload(id, search(value, 3))
-    if (def.name === 'rattle_preview') {
-      const example = preview(value)
+    if (def.name === 'rattle_preview' || def.name === 'rattle_trace') {
+      const example = def.name === 'rattle_trace' ? trace(value) : preview(value)
       return payload(id, { mode: 'sample only', ...example }, !example.ok)
     }
     const verdict = await verify(value)

@@ -24,15 +24,32 @@ const kb = 'packages/knowledge-base/'
 const course = readdirSync(kb + 'guide')
   .sort()
   .map((f) => read(kb + 'guide/' + f))
+const practice = JSON.parse(read(kb + 'lessons.json'))
 const handbook = [
   '# Unrattle · A practical guide to Rattle',
-  'A free course for developers. Start with the playground or install the local npm archive with Node.js 22.18 or later. Run `npm install -g ./unrattle-0.1.0.tgz`, then `unrattle web` or `unrattle learn`. The browser and CLI preview cover sample inputs. Chapter 6 explains native proof checking.',
+  'A free course for developers. Start with the playground or install the local npm archive with Node.js 22.18 or later. Run `npm install -g ./unrattle-0.2.0.tgz`, then `unrattle web` or `unrattle learn`. The browser and CLI preview cover sample inputs. Chapter 6 explains native proof checking.',
   '## Contents',
   course.map((c, i) => i + 1 + '. ' + c.split('\n')[0].slice(2)).join('\n'),
   ...course.map((c, i) => c.replace(/^# /, '# ' + String(i + 1).padStart(2, '0') + ' · ')),
   read(kb + 'syntax-and-semantics.md'),
   read(kb + 'idioms-and-patterns.md'),
   read(kb + 'rattle-in-depth.md'),
+  '# Practice workbook',
+  'Run `unrattle learn --list` to see progress or open Lessons in the playground. Keep your own solution, then run it against the supplied cases. The examples section contains worked programs.',
+  ...practice.map((l, i) =>
+    [
+      '## ' + String(i + 1).padStart(2, '0') + ' · ' + l.title,
+      l.body,
+      '```rattle\n' + l.starter + '```',
+      '### Hint',
+      l.hint,
+      l.challenge
+        ? '### Sample inputs and expected outputs\n\n```csv\n' +
+          [[...l.challenge.header, 'result'], ...l.challenge.cases].map((row) => row.join(',')).join('\n') +
+          '\n```'
+        : 'Expected output is `' + l.expected + '`.',
+    ].join('\n\n'),
+  ),
   '# Example programs',
   ...readdirSync(kb + 'examples')
     .sort()

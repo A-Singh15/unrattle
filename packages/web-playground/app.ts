@@ -1,7 +1,11 @@
 import { home } from './home.ts'
 import { guide } from '../agent/guide.ts'
-import { assess } from '../core/lessons.ts'
-import type { PreviewResult } from '../core/preview.ts'
+import type { Assessment } from '../core/lessons.ts'
+import type { Request } from './worker.ts'
+import { playback, dataDialog } from './inspect.ts'
+import { attachments, readProgress, storageKey } from './progress.ts'
+import { fileDialog } from './files.ts'
+import type { PreviewResult, Recording } from '../core/preview.ts'
 import { entries, examples, lessons, chapters } from '../knowledge-base/index.ts'
 import { logo, plate, sun } from './art.ts'
 import { createEditor } from './editor.ts'
@@ -31,36 +35,11 @@ const demo = [
 const sources = new Map<string, string>([['welcome', demo]])
 for (const l of lessons) sources.set('lesson-' + l.id, l.starter)
 for (const e of examples) sources.set(e.id, e.content)
-const key = 'unrattle-practice-v1'
-function restore() {
-  const state = {
-    selected: 0,
-    active: 'welcome',
-    completed: [] as string[],
-    quiz: [] as string[],
-    drafts: {} as Record<string, string>,
-  }
-  try {
-    const old = JSON.parse(localStorage.getItem(key) || '{}')
-    if (Number.isInteger(old.selected) && lessons[old.selected]) state.selected = old.selected
-    if (sources.has(old.active)) state.active = old.active
-    state.completed = lessons
-      .filter((e) => Array.isArray(old.completed) && old.completed.includes(e.id))
-      .map((e) => e.id)
-    state.quiz = chapters.filter((e) => Array.isArray(old.quiz) && old.quiz.includes(e.id)).map((e) => e.id)
-    for (const id of sources.keys()) {
-      if (typeof old.drafts?.[id] === 'string' && old.drafts[id].length <= 32768)
-        state.drafts[id] = old.drafts[id]
-    }
-  } catch {
-    /* Private windows can disable local storage. */
-  }
-  return state
-}
-const state = restore()
+sources.set('scratch', '#[unconfined]\nfn main() {\n    println!("Hello, Rattle!");\n}\n')
+const state = readProgress(sources)
 function persist() {
   try {
-    localStorage.setItem(key, JSON.stringify(state))
+    localStorage.setItem(storageKey, JSON.stringify(state))
     $('#save').textContent = 'Saved on this device'
   } catch {
     $('#save').textContent = 'Session only'
@@ -89,12 +68,18 @@ document
   .forEach((b) => (b.onclick = () => pane(b.dataset.show!)))
 
 const editor = createEditor($('#editor'), text(), changed, () => execute(true))
+const replay = playback(editor.highlight, () => pane('code'))
+for (const _ of lessons) $('#progress').append(document.createElement('b'))
 const article = library({
   open: load,
   lesson: (i) => {
-    select(i)
     load('lesson-' + lessons[i].id)
   },
+  backup: () =>
+    attachments(state, sources, () => {
+      select(state.selected)
+      load(state.active)
+    }),
   completed: () => state.completed,
   quiz: state.quiz,
   save: persist,
@@ -110,7 +95,13 @@ function progress() {
     'Lesson ' +
     number(state.selected + 1) +
     '   /   ' +
-    (state.completed.includes(current.id) ? 'Complete' : state.selected === 2 ? 'Intermediate' : 'Beginner')
+    (state.completed.includes(current.id)
+      ? 'Complete'
+      : state.selected < 2
+        ? 'Beginner'
+        : state.selected < 6
+          ? 'Intermediate'
+          : 'Applied')
   $('#task').innerHTML = inline(
     (exercise() === current ? '' : 'Load the exercise. ') + current.body.split('\n\n')[1],
   )
@@ -154,6 +145,10 @@ button('playground').onclick = () => {
 function load(id: string, first = false) {
   if (!first) enter()
   state.active = id
+  const task = exercise()
+  if (task && task !== lessons[state.selected]) select(lessons.indexOf(task))
+  $('.file span').textContent = id === 'scratch' ? 'scratch.rt' : 'main.rt'
+  diagnostic = ''
   editor.set(text())
   progress()
   persist()
@@ -168,6 +163,8 @@ function changed() {
     persist()
   } else $('#save').textContent = 'Too large to save'
   cancel()
+  replay()
+  lastRecording = undefined
   diagnostic = ''
   log.textContent = 'Checking…'
   debounce = window.setTimeout(() => execute(false), 450)
@@ -182,10 +179,13 @@ let worker: Worker | undefined,
   debounce = 0,
   timeout = 0,
   diagnostic = ''
+let lastRecording: Recording | undefined
 const log = $('#log')
 const workerURL = URL.createObjectURL(new Blob([__WORKER_SOURCE__], { type: 'text/javascript' }))
 function execute(explicit: boolean) {
   cancel()
+  replay()
+  lastRecording = undefined
   if (explicit && isMobile()) pane('output')
   log.textContent = 'Running preview…'
   const start = performance.now()
@@ -195,6 +195,7 @@ function execute(explicit: boolean) {
   const fail = (message: string) => {
     if (worker !== run) return
     cancel()
+    replay()
     diagnostic = message
     log.textContent = message
   }
@@ -203,21 +204,24 @@ function execute(explicit: boolean) {
     2000,
   )
   run.onerror = () => fail('The preview worker could not run. Try opening this page through unrattle web.')
-  run.onmessage = ({ data: result }: { data: PreviewResult }) => {
+  run.onmessage = ({ data: result }: { data: PreviewResult & Recording & { assessment?: Assessment } }) => {
     if (worker !== run) return
     cancel()
     const ms = Math.round(performance.now() - start)
     editor.mark(result.diagnostics)
-    diagnostic = result.diagnostics
-      .map((d) => 'Line ' + d.line + ' · ' + d.message + ' ' + d.hint)
-      .join('\n')
+    diagnostic = result.diagnostics.map((d) => 'Line ' + d.line + ' · ' + d.message + ' ' + d.hint).join('\n')
     const context = exercise()
+    lastRecording = result.assessment?.failureTrace ?? result
+    replay(lastRecording)
+    button('data').onclick = () => dataDialog(workerURL, source, result.functions, state.active, context)
     const label = context
       ? 'Exercise ' + number(lessons.indexOf(context) + 1)
       : state.active === 'welcome'
         ? 'Playground'
-        : 'Example ' + state.active.slice(0, 2)
-    $('.file').title = label + ' · main.rt'
+        : state.active === 'scratch'
+          ? 'Scratchpad'
+          : 'Example ' + state.active.slice(0, 2)
+    $('.file').title = label + ' · Project files'
     log.innerHTML = '<div class="command"><span>›</span> unrattle run --preview</div>'
     if (result.ok) {
       const checks =
@@ -234,18 +238,29 @@ function execute(explicit: boolean) {
         ms +
         ' ms</div>'
       if (context) {
-        const { passed, message } = assess(context, source, result)
+        const { passed, message, caseCount } = result.assessment!
+        if (!passed) diagnostic = message
         if (passed && explicit) {
           if (!state.completed.includes(context.id)) state.completed.push(context.id)
           progress()
           persist()
         }
         const note = !passed
-          ? message
+          ? message + (result.assessment?.failureTrace ? ' Open Trace for this failing case.' : '')
           : state.completed.includes(context.id)
-            ? '✓ ' + context.title + ' complete'
+            ? '✓ ' + context.title + ' complete' + (caseCount ? ' · ' + message : '')
             : 'Ready. Press Run to finish this exercise.'
         log.innerHTML += '<p class="notice">' + esc(note) + '</p>'
+        if (passed && explicit) {
+          const next =
+            lessons.find((l, i) => i > lessons.indexOf(context) && !state.completed.includes(l.id)) ??
+            lessons.find((l) => !state.completed.includes(l.id))
+          const advance = document.createElement('button')
+          advance.id = 'advance'
+          advance.innerHTML = (next ? 'Start ' + esc(next.title) : 'View progress') + icon('arrow')
+          advance.onclick = () => (next ? load('lesson-' + next.id) : button('progress').click())
+          log.append(advance)
+        }
       }
     } else {
       const d = result.diagnostics[0]
@@ -268,11 +283,14 @@ function execute(explicit: boolean) {
     }
     log.scrollTop = 0
   }
-  run.postMessage(source)
+  run.postMessage({ task: 'run', source, lesson: exercise() } satisfies Request)
 }
 button('run').onclick = () => execute(true)
 button('clear').onclick = () => {
   cancel()
+  replay()
+  lastRecording = undefined
+  diagnostic = ''
   log.textContent = 'Output cleared. Run the program to see results.'
 }
 button('reset').onclick = () => {
@@ -297,13 +315,17 @@ button('copy').onclick = async () => {
     notify('Use ' + mod + ' + A, then ' + mod + ' + C to copy')
   }
 }
-button('download').onclick = () => {
-  const a = document.createElement('a')
-  a.download = 'main.rt'
-  a.href = URL.createObjectURL(new Blob([editor.source()], { type: 'text/plain;charset=utf-8' }))
-  a.click()
-  window.setTimeout(() => URL.revokeObjectURL(a.href), 5000)
-}
+button('file-menu').onclick = button('download').onclick = () =>
+  fileDialog(
+    editor.source(),
+    exercise(),
+    (code) => {
+      state.drafts.scratch = code
+      load('scratch')
+    },
+    state.drafts.scratch !== undefined,
+    () => load('scratch'),
+  )
 for (const [symbol, meaning] of Object.entries({
   '≡': 'equality',
   '≤': 'at most',
@@ -338,7 +360,11 @@ function reply(message: string) {
   const prompt = message.trim()
   if (!prompt) return
   chat.querySelector('.suggestions')?.remove()
-  const answer = guide(prompt, editor.source(), diagnostic)
+  const lesson = exercise()
+  const answer =
+    lesson?.challenge && /hint|stuck|help me/i.test(prompt)
+      ? lesson.hint + '\n\nSee ' + chapters[lessons.indexOf(lesson) < 6 ? 4 : 8].path
+      : guide(prompt, editor.source(), diagnostic, lastRecording)
   const [body, path] = answer.split('\n\nSee ')
   const turn = document.createElement('div')
   turn.innerHTML = '<p class="user">' + esc(prompt) + '</p><p class="response">' + esc(body) + '</p>'
@@ -380,7 +406,7 @@ button('keys').onclick = () =>
       ' + /</kbd> Toggle a line comment</p><p><kbd>Tab</kbd> Indent code</p><p><kbd>Esc then Tab</kbd> Move focus out of the editor</p><p><kbd>Enter</kbd> Send a guide question</p><p><kbd>Shift + Enter</kbd> Add a line in a question</p>',
   )
 const enter = home(
-  () => article(chapters[0]),
+  () => button('guide').click(),
   () => article(entries.find((e) => e.id === 'rattle-in-depth')!),
 )
 select(state.selected)

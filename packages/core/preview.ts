@@ -135,11 +135,7 @@ function parse(source: string): Map<string, Definition> {
   function type(): string {
     const t = take()
     if (t.text !== 'bool' && !bounds.has(t.text))
-      fail(
-        t,
-        'Unsupported type ‘' + t.text + '’.',
-        'The preview accepts u8, u16, u32, usize, i32 and bool.',
-      )
+      fail(t, 'Unsupported type ‘' + t.text + '’.', 'The preview accepts u8, u16, u32, usize, i32 and bool.')
     return t.text
   }
   function list<T>(item: () => T): T[] {
@@ -506,20 +502,17 @@ function format(
   render: (index: number, name?: string) => string,
 ) {
   let index = 0
-  const text = stmt.format!.replace(
-    /\{\{|\}\}|\{(\w*)\}|[{}]/g,
-    (placeholder, name: string | undefined) => {
-      if (placeholder === '{{' || placeholder === '}}') return placeholder[0]
-      if (name === undefined)
-        fail(stmt.at, 'Invalid format string.', 'Use {} or {name}. Escape literal braces with {{ and }}.')
-      if (name) {
-        if (!known(name))
-          fail(stmt.at, 'Unknown format name ‘' + name + '’.', 'Bind it with let or pass a value for {}.')
-        return render(-1, name)
-      }
-      return render(index++)
-    },
-  )
+  const text = stmt.format!.replace(/\{\{|\}\}|\{(\w*)\}|[{}]/g, (placeholder, name: string | undefined) => {
+    if (placeholder === '{{' || placeholder === '}}') return placeholder[0]
+    if (name === undefined)
+      fail(stmt.at, 'Invalid format string.', 'Use {} or {name}. Escape literal braces with {{ and }}.')
+    if (name) {
+      if (!known(name))
+        fail(stmt.at, 'Unknown format name ‘' + name + '’.', 'Bind it with let or pass a value for {}.')
+      return render(-1, name)
+    }
+    return render(index++)
+  })
   if (index !== stmt.args.length)
     fail(
       stmt.at,
@@ -530,30 +523,116 @@ function format(
 }
 
 type Value = number | boolean | undefined
+export type Scalar = number | boolean
+export type Frame = {
+  line: number
+  depth: number
+  fn: string
+  kind: 'call' | 'bind' | 'branch' | 'check' | 'return' | 'output' | 'error'
+  detail: string
+  locals: [string, Scalar | null][]
+}
+export interface Signature {
+  name: string
+  params: { name: string; type: string }[]
+  result: string
+}
+export interface Recording {
+  frames: Frame[]
+  truncated: boolean
+  functions: Signature[]
+}
+type Inputs = { name: string; header: string[]; rows: Scalar[][]; values: Scalar[] }
+
 export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewResult {
+  return interpret(source, mode)
+}
+
+export function trace(source: string, mode: 'check' | 'run' = 'run') {
+  const recording: Recording = { frames: [], truncated: false, functions: [] }
+  return { ...interpret(source, mode, recording), ...recording }
+}
+
+/** Apply the same checked interpreter directly to typed rows. No generated source. */
+export function evaluateRows(
+  source: string,
+  name: string,
+  header: string[],
+  rows: Scalar[][],
+  recording?: Recording,
+) {
+  const batch: Inputs = { name, header, rows, values: [] }
+  const result = interpret(source, 'run', recording, batch)
+  return { ...result, values: batch.values, failedRow: result.ok ? null : batch.values.length + 1 }
+}
+
+function eligible(fn: Definition) {
+  return !fn.attrs.has('unconfined') && fn.params.length > 0 && fn.params.length <= 16 && fn.result !== 'unit'
+}
+
+function interpret(
+  source: string,
+  mode: 'check' | 'run',
+  recording?: Recording,
+  batch?: Inputs,
+): PreviewResult {
   let checks = 0,
     steps = 0,
     output = ''
+  const short = (s: string, max = 128) => (s.length > max ? s.slice(0, max - 1) + '…' : s)
+  let current: { fn: Definition; depth: number; env: Map<string, Value> } | undefined
+  function record(at: Token, kind: Frame['kind'], detail: string) {
+    if (!recording) return
+    if (recording.frames.length === 200) {
+      recording.truncated = true
+      if (kind !== 'error') return
+      recording.frames.pop()
+    }
+    const locals: Frame['locals'] = []
+    if (current) {
+      for (const [name, value] of current.env) {
+        if (locals.length === 12) break
+        locals.push([short(name, 48), value ?? null])
+      }
+    }
+    recording.frames.push({
+      line: at.line,
+      depth: current?.depth ?? 0,
+      fn: short(current?.fn.name.text ?? '', 48),
+      kind,
+      detail: short(detail),
+      locals,
+    })
+  }
   const deadline = Date.now() + 1000
   function step(at: Token) {
     if (++steps > 20000 || Date.now() > deadline)
-      fail(
-        at,
-        'Preview execution limit reached.',
-        'Reduce the number of calls or use the native toolchain.',
-      )
+      fail(at, 'Preview execution limit reached.', 'Reduce the number of calls or use the native toolchain.')
   }
   function sample(at: Token, ok: boolean, hint: string) {
+    if (recording) record(at, 'check', at.text + (ok ? ' passed' : ' failed'))
     if (!ok) fail(at, at.text + ' failed for this sample.', hint)
     checks++
   }
   try {
     const defs = parse(source)
     validate(defs)
+    if (recording) {
+      for (const fn of defs.values()) {
+        if (eligible(fn))
+          recording.functions.push({
+            name: fn.name.text,
+            params: fn.params.map((p) => ({ name: p.name.text, type: p.type })),
+            result: fn.result,
+          })
+      }
+    }
     function call(fn: Definition, inputs: Value[], depth: number, site: Token): Value {
       step(site)
       if (depth > 40) fail(site, 'Preview call depth exceeded.', 'Check for recursion without a base case.')
       const env = new Map(fn.params.map((p, i) => [p.name.text, inputs[i]]))
+      const parent = current
+      if (recording) current = { fn, depth, env }
       function evaluate(e: Expr): Value {
         step(e.at)
         const op = e.at.text
@@ -564,8 +643,16 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
             return checked(e, Number(op))
           case 'bool':
             return op === 'true'
-          case 'if':
-            return evaluate(e.args[evaluate(e.args[0]) ? 1 : 2])
+          case 'if': {
+            const yes = evaluate(e.args[0])
+            if (recording)
+              record(
+                e.at,
+                'branch',
+                yes ? 'Condition true · take the first branch' : 'Condition false · take the else branch',
+              )
+            return evaluate(e.args[yes ? 1 : 2])
+          }
           case 'call':
             return call(defs.get(op)!, e.args.map(evaluate), depth + 1, e.at)
           case 'unary':
@@ -618,9 +705,12 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
         }
       }
       const args = fn.name.text + '(' + inputs.join(', ') + ')'
+      if (recording) record(fn.name, 'call', args)
       for (const clause of fn.clauses)
         if (clause.at.text === 'requires') {
-          if (!evaluate(clause.args[0]))
+          const ok = evaluate(clause.args[0])
+          if (recording) record(clause.at, 'check', ok ? 'requires passed' : 'requires failed')
+          if (!ok)
             fail(
               site,
               'requires failed for ' + args + '.',
@@ -630,14 +720,17 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
         }
       for (const stmt of fn.body) {
         const values = stmt.args.map(evaluate)
-        if (stmt.name) env.set(stmt.name.text, values[0])
-        else if (stmt.format !== undefined) {
+        if (stmt.name) {
+          env.set(stmt.name.text, values[0])
+          if (recording) record(stmt.at, 'bind', stmt.name.text + ' = ' + (values[0] ?? '()'))
+        } else if (stmt.format !== undefined) {
           step(stmt.at)
           const text = format(
             stmt,
             (name) => env.has(name),
             (i, name) => String(name ? env.get(name) : values[i]),
           )
+          if (recording) record(stmt.at, 'output', JSON.stringify(text))
           output += text + (stmt.at.text === 'println' ? '\n' : '')
           if (output.length > 16384) fail(stmt.at, 'Preview output exceeds 16,384 characters.')
         } else if (stmt.at.text === 'assert_eq')
@@ -652,7 +745,7 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
       const result = fn.tail ? evaluate(fn.tail) : undefined
       // Contract names refer to arguments, even if a local shadows a parameter.
       fn.params.forEach((p, i) => env.set(p.name.text, inputs[i]))
-      env.set('result', result)
+      if (fn.result !== 'unit') env.set('result', result)
       for (const clause of fn.clauses)
         if (clause.at.text === 'ensures') {
           sample(
@@ -661,7 +754,53 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
             args + ' returned ' + result + '. Compare the final expression with the postcondition.',
           )
         }
+      if (recording) {
+        record(fn.tail?.at ?? fn.name, 'return', fn.name.text + ' → ' + (result ?? '()'))
+        current = parent
+      }
       return result
+    }
+    if (batch) {
+      const fn = defs.get(batch.name)
+      if (!fn || !eligible(fn))
+        fail(
+          origin,
+          'Choose a function with 1–16 scalar parameters and a scalar result.',
+          'Use a helper without #[unconfined].',
+        )
+      const expected = fn.params.map((p) => p.name.text)
+      if (batch.header.length !== expected.length || expected.some((name, i) => batch.header[i] !== name))
+        fail(
+          fn.name,
+          'Column names or order differ from the parameters.',
+          'Use the header ' + expected.join(',') + '.',
+        )
+      if (batch.rows.length < 1 || batch.rows.length > 256) fail(fn.name, 'Supply 1–256 data rows.')
+      for (const row of batch.rows) {
+        if (row.length !== expected.length)
+          fail(fn.name, 'Wrong number of values.', 'Supply one value per column.')
+        fn.params.forEach((p, i) => {
+          const value = row[i]
+          const range = bounds.get(p.type)
+          if (
+            range
+              ? typeof value !== 'number' ||
+                !Number.isSafeInteger(value) ||
+                value < range[0] ||
+                value > range[1]
+              : typeof value !== 'boolean'
+          )
+            fail(
+              p.name,
+              'Invalid value for ' + p.name.text + ' (' + p.type + ').',
+              range ? 'Use an integer from ' + range[0] + ' to ' + range[1] + '.' : 'Use true or false.',
+            )
+        })
+        const value = call(fn, row, 0, fn.name)
+        if (value === undefined) fail(fn.name, 'Expected a value from the helper.')
+        batch.values.push(value)
+      }
+      return { ok: true, output: '', checks, diagnostics: [] }
     }
     const main = defs.get('main')
     const tests = Array.from(defs.values()).filter((fn) => fn.attrs.has('test') && fn !== main)
@@ -674,11 +813,8 @@ export function preview(source: string, mode: 'check' | 'run' = 'run'): PreviewR
     const issue =
       error instanceof Issue
         ? error
-        : new Issue(
-            origin,
-            'Preview limit reached.',
-            'Simplify the expression or use the native toolchain.',
-          )
+        : new Issue(origin, 'Preview limit reached.', 'Simplify the expression or use the native toolchain.')
+    if (recording) record({ ...issue.diagnostic, text: '' }, 'error', issue.message)
     return { ok: false, output: '', checks, diagnostics: [issue.diagnostic] }
   }
 }

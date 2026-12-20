@@ -1,10 +1,11 @@
+import type { Recording } from '../core/preview.ts'
 import { entries, search } from '../knowledge-base/index.ts'
 
 const syntax = 'syntax-and-semantics.md'
 const idioms = 'idioms-and-patterns.md'
 
 /** A small deterministic tutor shared by the CLI and the offline playground. */
-export function guide(question: string, code = '', diagnostics = ''): string {
+export function guide(question: string, code = '', diagnostics = '', recording?: Recording): string {
   const ask = question.slice(0, 2048).toLowerCase()
   const source = code.slice(0, 32768).replace(/\/\/[^\n]*/g, '')
   const error = diagnostics.slice(0, 2000)
@@ -15,27 +16,44 @@ export function guide(question: string, code = '', diagnostics = ''): string {
       'Unrattle is a free toolkit for learning Rattle. Start with a lesson, change its code and run the sample. The CLI creates a complete project and hands trusted builds to Bazel for proof checking.',
       'guide/01-orientation.md',
     )
+  if (/\btrace\b|step by step|step through/.test(ask))
+    return explain(
+      'Choose Trace in the output pane or run unrattle trace in your project. Step into a call, inspect its arguments, then follow the requires check, return value and ensures check. Use unrattle trace --check to include tests.',
+      'guide/07-automation.md',
+    )
+  if (/\bcsv\b|input rows|data table|data rows/.test(ask))
+    return explain(
+      'Open Data next to Trace. Choose a helper and paste a CSV header matching the parameter names in order. Use integer or boolean cells. For example, run unrattle table batches jobs.csv with jobs on the first line and 0, 8 and 9 on separate lines.',
+      'guide/09-capstone.md',
+    )
   if (/automat|pipeline|batch jobs|task runner/.test(ask))
     return explain(
       'Scaffold a project with unrattle example 04 demo. In demo, use unrattle check --preview for sample feedback, then run unrattle check and unrattle test on a trusted native installation. The guide includes a shell script that stops on the first failing step.',
       'guide/07-automation.md',
     )
-  if (/explain this code|what does this do|walk me through/.test(ask) && !error) {
-    if (/fn rack_watts/.test(source))
-      return explain(
-        'rack_watts multiplies the server count by watts per server. Its precondition keeps that product within u16. The comparison in main separately reports whether the estimate fits the budget. Try 14 servers at 450 watts.',
-        example('06_rack_budget'),
-      )
-    if (/fn batches/.test(source))
-      return explain(
-        'Adding seven before integer division rounds a partial group up to a full batch of eight. The precondition leaves enough space for the addition. Try 16 and 17 jobs.',
-        example('07_batches'),
-      )
-    if (/fn double/.test(source) && /n\s*\+\s*n/.test(source))
-      return explain(
-        'main calls double and prints the answer. A byte holds at most 255, so double requires an input below 128. Its ensures clause promises the exact sum. Try 127, then 128, and compare the results.',
-        example('04_local_proof'),
-      )
+  if (
+    /explain this code|what does this do|walk me through|what happened|explain (?:the |this )?(?:run|output)/.test(
+      ask,
+    ) &&
+    recording?.frames.length
+  ) {
+    const notes: string[] = []
+    const frames = recording.frames
+    for (const f of frames) {
+      const line = 'Line ' + f.line + ' · '
+      if (f.kind === 'error') break
+      if (notes.length >= 7) break
+      if (f.kind === 'call') notes.push(line + 'Enter ' + f.detail + '.')
+      if (f.kind === 'bind') notes.push(line + 'Set ' + f.detail + '.')
+      if (f.kind === 'branch') notes.push(line + f.detail + '.')
+      if (f.kind === 'check') notes.push(line + f.detail + ' for this input.')
+      if (f.kind === 'output') notes.push(line + 'Print ' + f.detail + '.')
+      if (f.kind === 'return' && !f.detail.endsWith('→ ()')) notes.push(line + f.detail + '.')
+    }
+    if (error) notes.push('Review this diagnostic. ' + error.slice(0, 400))
+    else if (recording.truncated || notes.length === 7)
+      notes.push('Open the trace to review the recorded steps.')
+    if (notes.length) return explain(notes.join('\n'), error ? idioms : 'guide/07-automation.md')
   }
   const repair =
     /hint|help|fix|wrong|error|fail|debug|suggest|issue|trouble|stuck|problem|diagnos|solve|what should i change|next step/.test(
