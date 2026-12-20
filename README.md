@@ -119,6 +119,15 @@ Use `npm run release` to generate an installable npm package, a standalone web a
 
 The [technical analysis](packages/knowledge-base/rattle-in-depth.md) follows the software from source through MIR to the verified backend. To refresh the index, use `node scripts/index-upstream.mjs --checkout /path/to/anthropics/rattle`. To reproduce the corpus counts, use `python3 scripts/analyze-source.py /path/to/rattle.tar.gz` with the [pinned source archive](https://codeload.github.com/anthropics/rattle/tar.gz/3237c1496bb7566637d2bacf51c67d8c984d4e56). The indexed metadata and original learning material ship with Unrattle. Upstream source code remains in Anthropic’s repository.
 
+### Deploy to Vercel
+
+The repository includes a ready-to-use [`vercel.json`](vercel.json). Connect `A-Singh15/unrattle` in Vercel and deploy with default settings:
+
+- **Install Command:** `npm ci`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Node.js Version:** `22.x`
+
 ### Publishing privately
 
 Use `sh scripts/source-release.sh` on a clean main checkout with Git, tar, zip and unzip to recreate the source ZIP with its offline app, npm archive, workbook and Git bundle.

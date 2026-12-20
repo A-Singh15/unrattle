@@ -1,5 +1,6 @@
 import { home } from './home.ts'
 import { openBuilder } from './builder.ts'
+import { openCertificate } from './certificate.ts'
 import { guide } from '../agent/guide.ts'
 import type { Assessment } from '../core/lessons.ts'
 import type { Request } from './worker.ts'
@@ -84,6 +85,7 @@ const article = library({
   completed: () => state.completed,
   quiz: state.quiz,
   save: persist,
+  certificate: () => openCertificate(state.completed, state.quiz),
 })
 function progress() {
   $('#progress span').textContent = state.completed.length + ' / ' + lessons.length
@@ -258,8 +260,9 @@ function execute(explicit: boolean) {
             lessons.find((l) => !state.completed.includes(l.id))
           const advance = document.createElement('button')
           advance.id = 'advance'
-          advance.innerHTML = (next ? 'Start ' + esc(next.title) : 'View progress') + icon('arrow')
-          advance.onclick = () => (next ? load('lesson-' + next.id) : button('progress').click())
+          advance.innerHTML = (next ? 'Start ' + esc(next.title) : 'Claim certificate') + icon('arrow')
+          advance.onclick = () =>
+            next ? load('lesson-' + next.id) : openCertificate(state.completed, state.quiz)
           log.append(advance)
         }
       }
