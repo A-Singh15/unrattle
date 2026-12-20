@@ -1,13 +1,10 @@
 /** A small engraved wire model. Deterministic vector paths keep the print sharp
  * at any zoom level, with a separate projection for each lesson. */
 export function logo() {
-  const rings = Array.from({ length: 5 }, (_, i) => {
-    const x = 9 + i * 5.6
-    return '<ellipse cx="' + x + '" cy="18" rx="6" ry="15.5" transform="rotate(24 ' + x + ' 18)"/>'
-  })
   return (
-    '<svg viewBox="-1 0 43 36" fill="none" stroke="currentColor" stroke-width="2.2">' +
-    rings.join('') +
+    '<svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 6v9a6 6 0 0 0 12 0v-4a4 4 0 0 1 8 0v4a6 6 0 0 0 8 5.6"/>' +
+    '<circle cx="32" cy="7.5" r="2.2" fill="currentColor" stroke="none"/>' +
     '</svg>'
   )
 }
