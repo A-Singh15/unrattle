@@ -1,0 +1,4734 @@
+{
+  "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "stats": {
+    "root": {
+      "files": 5,
+      "rt": 0,
+      "antt": 0,
+      "md": 3
+    },
+    "antt": {
+      "files": 24030,
+      "rt": 0,
+      "antt": 19978,
+      "md": 244
+    },
+    "rattle": {
+      "files": 33727,
+      "rt": 8002,
+      "antt": 20744,
+      "md": 101
+    },
+    "skills": {
+      "files": 5,
+      "rt": 0,
+      "antt": 0,
+      "md": 5
+    },
+    "x86-model": {
+      "files": 1384,
+      "rt": 0,
+      "antt": 633,
+      "md": 26
+    }
+  },
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "title": "Working with this repository",
+      "category": "root",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "title": "CLAUDE",
+      "category": "root",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/CLAUDE.md"
+    },
+    {
+      "path": "README.md",
+      "title": "Rattle",
+      "category": "root",
+      "headings": [
+        "Overview",
+        "Demos",
+        "Rattle",
+        "AnTT",
+        "The formal x86 processor model",
+        "Getting Started",
+        "Security considerations",
+        "Open questions",
+        "Acknowledgments",
+        "License"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md"
+    },
+    {
+      "path": "antt/NOTICE.md",
+      "title": "Third-party notices",
+      "category": "antt",
+      "headings": [
+        "Files with a part that follows upstream's code",
+        "Other works",
+        "Where each file comes from"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/NOTICE.md"
+    },
+    {
+      "path": "antt/README.md",
+      "title": "AnTT",
+      "category": "antt",
+      "headings": [
+        "Example",
+        "Getting started",
+        "Trusted base"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md"
+    },
+    {
+      "path": "antt/bench/README.md",
+      "title": "Benchmarks",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/README.md"
+    },
+    {
+      "path": "antt/bench/cross/README.md",
+      "title": "Cross-system comparison: AnTT against smalltt, Agda, Lean 4 and cctt",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/cross/README.md"
+    },
+    {
+      "path": "antt/bench/natural/README.md",
+      "title": "bench/natural: what a person naturally writes",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/natural/README.md"
+    },
+    {
+      "path": "antt/bench/workload/README.md",
+      "title": "bench/workload — a body of AnTT code to measure against",
+      "category": "antt",
+      "headings": [
+        "Files",
+        "Conventions",
+        "Observations from writing it"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/workload/README.md"
+    },
+    {
+      "path": "antt/docs/README.md",
+      "title": "docs/ — index",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/README.md"
+    },
+    {
+      "path": "antt/docs/core-checker.md",
+      "title": "antt-core: a checker with no elaborator",
+      "category": "antt",
+      "headings": [
+        "Inputs",
+        "What exit status 0 says",
+        "What it does not say",
+        "What it trusts"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/core-checker.md"
+    },
+    {
+      "path": "antt/docs/debug-only-checks.md",
+      "title": "Debug-only checks",
+      "category": "antt",
+      "headings": [
+        "The rule",
+        "What watches the places that stay debug-only",
+        "How to read a row",
+        "What the tool reads, and what it cannot see",
+        "To change the table",
+        "The table"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/debug-only-checks.md"
+    },
+    {
+      "path": "antt/docs/elaborator/README.md",
+      "title": "The AnTT elaborator — specification",
+      "category": "antt",
+      "headings": [
+        "0. The principles"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/README.md"
+    },
+    {
+      "path": "antt/docs/elaborator/appendix-grammar-and-names.md",
+      "title": "appendix-grammar-and-names",
+      "category": "antt",
+      "headings": [
+        "Appendix A. Concrete grammar (after layout; ⟨ ;; ⟩ virtual)",
+        "Appendix B. Generated and reserved names"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/appendix-grammar-and-names.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/BoundaryMismatch.md",
+      "title": "The findings of the kind BoundaryMismatch",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/BoundaryMismatch.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/CannotInfer.md",
+      "title": "The findings of the kind CannotInfer",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/CannotInfer.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ClauseNotConfirmed.md",
+      "title": "The findings of the kind ClauseNotConfirmed",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ClauseNotConfirmed.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ConstructorArity.md",
+      "title": "The findings of the kind ConstructorArity",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ConstructorArity.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ConstructorOfWrongType.md",
+      "title": "The findings of the kind ConstructorOfWrongType",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ConstructorOfWrongType.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/DependsOnUnadmitted.md",
+      "title": "The findings of the kind DependsOnUnadmitted",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/DependsOnUnadmitted.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ExpectedDataType.md",
+      "title": "The findings of the kind ExpectedDataType",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ExpectedDataType.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ExpectedFunctionType.md",
+      "title": "The findings of the kind ExpectedFunctionType",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ExpectedFunctionType.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ExpectedRecord.md",
+      "title": "The findings of the kind ExpectedRecord",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ExpectedRecord.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ExpectedType.md",
+      "title": "The findings of the kind ExpectedType",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ExpectedType.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ImplicitNotDetermined.md",
+      "title": "The findings of the kind ImplicitNotDetermined",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ImplicitNotDetermined.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ImplicitRequired.md",
+      "title": "The findings of the kind ImplicitRequired",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ImplicitRequired.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/IndexEquationNotSolved.md",
+      "title": "The findings of the kind IndexEquationNotSolved",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/IndexEquationNotSolved.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Internal.md",
+      "title": "The findings of the kind Internal",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Internal.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/KernelRejected.md",
+      "title": "The findings of the kind KernelRejected",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/KernelRejected.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Layout.md",
+      "title": "The findings of the kind Layout",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Layout.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/LevelTooLarge.md",
+      "title": "The findings of the kind LevelTooLarge",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/LevelTooLarge.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/MissingCases.md",
+      "title": "The findings of the kind MissingCases",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/MissingCases.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NestedRecursion.md",
+      "title": "The findings of the kind NestedRecursion",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NestedRecursion.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NoModule.md",
+      "title": "The findings of the kind NoModule",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NoModule.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NotASignature.md",
+      "title": "The findings of the kind NotASignature",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NotASignature.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NotExactSplit.md",
+      "title": "The findings of the kind NotExactSplit",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NotExactSplit.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NotStrictlyPositive.md",
+      "title": "The findings of the kind NotStrictlyPositive",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NotStrictlyPositive.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NotStructural.md",
+      "title": "The findings of the kind NotStructural",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NotStructural.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NotYetSupported.md",
+      "title": "The findings of the kind NotYetSupported",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NotYetSupported.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/NumeralTooLarge.md",
+      "title": "The findings of the kind NumeralTooLarge",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/NumeralTooLarge.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/OverlappingClauses.md",
+      "title": "The findings of the kind OverlappingClauses",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/OverlappingClauses.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Parse.md",
+      "title": "The findings of the kind Parse",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Parse.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/README.md",
+      "title": "The codes of antt's findings",
+      "category": "antt",
+      "headings": [
+        "By the kind of the error",
+        "Of tactics",
+        "The types of the fields"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/README.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ResourceLimit.md",
+      "title": "The findings of the kind ResourceLimit",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ResourceLimit.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/RewriteNeedsPath.md",
+      "title": "The findings of the kind RewriteNeedsPath",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/RewriteNeedsPath.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/RewriteNoOccurrence.md",
+      "title": "The findings of the kind RewriteNoOccurrence",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/RewriteNoOccurrence.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Scope-a-c.md",
+      "title": "The findings of the kind Scope, codes from a to c",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Scope-a-c.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Scope-d-l.md",
+      "title": "The findings of the kind Scope, codes from d to l",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Scope-d-l.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Scope-m-n.md",
+      "title": "The findings of the kind Scope, codes from m to n",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Scope-m-n.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Scope-o-s.md",
+      "title": "The findings of the kind Scope, codes from o to s",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Scope-o-s.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Scope-t-z.md",
+      "title": "The findings of the kind Scope, codes from t to z",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Scope-t-z.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/ScrutineeInCase.md",
+      "title": "The findings of the kind ScrutineeInCase",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/ScrutineeInCase.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/TypeMismatch-a-c.md",
+      "title": "The findings of the kind TypeMismatch, codes from a to c",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/TypeMismatch-a-c.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/TypeMismatch-d-l.md",
+      "title": "The findings of the kind TypeMismatch, codes from d to l",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/TypeMismatch-d-l.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/TypeMismatch-m-n.md",
+      "title": "The findings of the kind TypeMismatch, codes from m to n",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/TypeMismatch-m-n.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/TypeMismatch-o-s.md",
+      "title": "The findings of the kind TypeMismatch, codes from o to s",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/TypeMismatch-o-s.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/TypeMismatch-t-z.md",
+      "title": "The findings of the kind TypeMismatch, codes from t to z",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/TypeMismatch-t-z.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/UnreachableClause.md",
+      "title": "The findings of the kind UnreachableClause",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/UnreachableClause.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/Unsupported.md",
+      "title": "The findings of the kind Unsupported",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/Unsupported.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-any-tactic.md",
+      "title": "The findings of crates/antt-elab/src/matter/any_tactic.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-any-tactic.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-cc.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/cc.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-cc.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-grind.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/grind/told.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-grind.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-grw.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/grw.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-grw.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-omega.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/omega.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-omega.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-rw.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/rw.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-rw.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-several.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/several.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-several.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/tactic-simp.md",
+      "title": "The findings of crates/antt-elab/src/elab/forms/simp.rs",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/tactic-simp.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-any-tactic.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/any_tactic.rs declares",
+      "category": "antt",
+      "headings": [
+        "Recurs"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-any-tactic.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-at-a-limit.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/at_a_limit.rs declares",
+      "category": "antt",
+      "headings": [
+        "Phase",
+        "Question",
+        "SpentOn",
+        "Stretch",
+        "WhereATaskStopped"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-at-a-limit.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-boundary-mismatch.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/boundary_mismatch.rs declares",
+      "category": "antt",
+      "headings": [
+        "ComparedOnAFace",
+        "Plainly",
+        "UnderEquations"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-boundary-mismatch.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-cannot-infer.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/cannot_infer.rs declares",
+      "category": "antt",
+      "headings": [
+        "CheckedOnly",
+        "GivenOption",
+        "LooksInto",
+        "Mentioned",
+        "SectionStatesNoType",
+        "StatesNoType",
+        "WaitedFor",
+        "WaitedForALevel"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-cannot-infer.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-cc.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/cc.rs declares",
+      "category": "antt",
+      "headings": [
+        "BoundOnComputing",
+        "LawOfConstructors",
+        "MetSoOften",
+        "Needed",
+        "NotConcluded",
+        "ShownSides",
+        "SidesApart",
+        "Taken",
+        "TriedAgain",
+        "TwoLiterals"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-cc.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-clauses.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/clauses.rs declares",
+      "category": "antt",
+      "headings": [
+        "Beneath",
+        "BinderSort",
+        "FirstOpen",
+        "Former",
+        "KernelsRefusal",
+        "NotExplicit",
+        "OnlyLines",
+        "Open",
+        "Operator",
+        "PairThatWaited",
+        "PrintingMetALimit",
+        "SidesThatWaited",
+        "Undetermined",
+        "UnnamedHypotheses",
+        "UnwrittenBinder",
+        "Waited"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-clauses.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-constructor-arity.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/constructor_arity.rs declares",
+      "category": "antt",
+      "headings": [
+        "OutOfOrder"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-constructor-arity.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-constructor-of-wrong-type.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/constructor_of_wrong_type.rs declares",
+      "category": "antt",
+      "headings": [
+        "EndsIn",
+        "Owners",
+        "TheTwoTypes"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-constructor-of-wrong-type.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-expected-function-type.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/expected_function_type.rs declares",
+      "category": "antt",
+      "headings": [
+        "AtBinder",
+        "LeftOver",
+        "NoArgumentToMatchOn"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-expected-function-type.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-fields.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/fields.rs declares",
+      "category": "antt",
+      "headings": [
+        "CutAt",
+        "NotLookedInto",
+        "Shut"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-fields.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-grind.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/grind/told.rs declares",
+      "category": "antt",
+      "headings": [
+        "Count",
+        "FailsAt",
+        "NotTaken",
+        "Outside",
+        "TermAt"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-grind.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-grw.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/grw.rs declares",
+      "category": "antt",
+      "headings": [
+        "Needs",
+        "NoKind",
+        "NoRule",
+        "Unfinished",
+        "WhereItFell"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-grw.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-implicit-not-determined.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/implicit_not_determined.rs declares",
+      "category": "antt",
+      "headings": [
+        "NeverInferred"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-implicit-not-determined.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-implicit-required.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/implicit_required.rs declares",
+      "category": "antt",
+      "headings": [
+        "NotFilled"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-implicit-required.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-internal.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/internal.rs declares",
+      "category": "antt",
+      "headings": [
+        "Retired"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-internal.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-kernel-rejected.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/kernel_rejected.rs declares",
+      "category": "antt",
+      "headings": [
+        "FaceOfAnExtensionType",
+        "Family",
+        "Refused"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-kernel-rejected.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-matches.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/matches.rs declares",
+      "category": "antt",
+      "headings": [
+        "Across",
+        "Arose",
+        "Asked",
+        "Bar",
+        "Barred",
+        "Call",
+        "Clause",
+        "Client",
+        "ClosedBy",
+        "Column",
+        "ComparedAt",
+        "CubeOrigin",
+        "Cut",
+        "Derived",
+        "Descent",
+        "Entry",
+        "EntryKind",
+        "Equation",
+        "FaceKind",
+        "Form",
+        "FreePart",
+        "HangsOn",
+        "HeadKind",
+        "Hypothesis",
+        "HypothesisOf",
+        "Invariant",
+        "MayComputeBy",
+        "Missing",
+        "Near",
+        "NotBefore",
+        "Of",
+        "Passed",
+        "PassedWhy",
+        "PatPlace",
+        "PatStep",
+        "Premise",
+        "Pulls",
+        "ReachStart",
+        "Rule",
+        "Side",
+        "Sides",
+        "Skeleton",
+        "SkeletonHolds",
+        "SkeletonPlace",
+        "SolvedWhole",
+        "Stands",
+        "TargetPlace",
+        "TargetStep",
+        "TypeOrValue",
+        "ValueKind",
+        "Valued",
+        "WrittenAs"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-matches.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-matter.md",
+      "title": "The types of fields that crates/antt-elab/src/matter.rs declares",
+      "category": "antt",
+      "headings": [
+        "Added",
+        "Compared",
+        "Computed",
+        "NamedModule",
+        "ShownComputed",
+        "Side",
+        "SideIs",
+        "Told",
+        "WhyDropped"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-matter.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-missing-cases.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/missing_cases.rs declares",
+      "category": "antt",
+      "headings": [
+        "LeftOut"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-missing-cases.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-names.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/names.rs declares",
+      "category": "antt",
+      "headings": [
+        "FaultOfAnAnchor",
+        "GivenAsAnAnchor",
+        "ReadAlone",
+        "WhyNoName"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-names.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-nested-recursion.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/nested_recursion.rs declares",
+      "category": "antt",
+      "headings": [
+        "Around",
+        "Declared"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-nested-recursion.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-not-a-signature.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/not_a_signature.rs declares",
+      "category": "antt",
+      "headings": [
+        "ClosedByAConstructor",
+        "Item",
+        "NoPathType",
+        "TargetsFault"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-not-a-signature.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-not-exact-split.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/not_exact_split.rs declares",
+      "category": "antt",
+      "headings": [
+        "Writes"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-not-exact-split.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-not-yet-supported.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/not_yet_supported.rs declares",
+      "category": "antt",
+      "headings": [
+        "MadeAnew",
+        "ReadAgain"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-not-yet-supported.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-omega.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/omega.rs declares",
+      "category": "antt",
+      "headings": [
+        "AtAtoms",
+        "AtomAt",
+        "Bound",
+        "BoundOfTheLastAttempt",
+        "KindOfType",
+        "NotRead",
+        "PartOfTheGoal",
+        "Reading",
+        "StandsIn",
+        "TakenAndTried",
+        "Untied",
+        "WayStep"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-omega.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-overlapping-clauses.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/overlapping_clauses.rs declares",
+      "category": "antt",
+      "headings": [
+        "Meant"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-overlapping-clauses.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-parse.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/parse.rs declares",
+      "category": "antt",
+      "headings": [
+        "AfterTheLastStatement",
+        "BarGroup",
+        "DelimitersCounted",
+        "FaultOfAnExtent",
+        "MadeFor",
+        "MarksBefore",
+        "NotReadBack",
+        "Note",
+        "NumeralReadAs",
+        "Slip",
+        "Token",
+        "Wanted"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-parse.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-reason.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/reason.rs declares",
+      "category": "antt",
+      "headings": [
+        "Clause",
+        "Decided",
+        "Edit",
+        "Kinds",
+        "LevelShown",
+        "NativeLaws",
+        "OfAModule",
+        "Origin",
+        "Reason",
+        "Remedy",
+        "Shown",
+        "Shut",
+        "Solvers",
+        "Sortless",
+        "StandsFor",
+        "Stretch",
+        "Unnamed",
+        "Waits",
+        "Who"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-reason.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-reify.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/simp/reify.rs declares",
+      "category": "antt",
+      "headings": [
+        "Outside"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-reify.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-rw.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/rw.rs declares",
+      "category": "antt",
+      "headings": [
+        "Endpoint",
+        "IllTypedMotive",
+        "LeftOpen",
+        "LooksLikeAnInstance",
+        "NoOccurrence",
+        "NoPath",
+        "NotSettled",
+        "OfThePath",
+        "ShutCall",
+        "SoughtAsASideCondition",
+        "Turned",
+        "TurnedBy"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-rw.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-scope.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/scope.rs declares",
+      "category": "antt",
+      "headings": [
+        "Assoc",
+        "BindsTogether",
+        "BroughtByAGlobAlone",
+        "Came",
+        "Clash",
+        "Fixity",
+        "FixityCouldBeDeclared",
+        "FurtherOfADottedName",
+        "Guess",
+        "HidesALibrary",
+        "Hint",
+        "HowAHostGaveAVariable",
+        "HowToBind",
+        "InABlock",
+        "Leaf",
+        "MadeARow",
+        "MarkOfABody",
+        "MarksThatShow",
+        "ModuleBrought",
+        "NoConstructor",
+        "NoItem",
+        "NoPattern",
+        "NotBrought",
+        "NotDeclaredSoFar",
+        "NotInAMutualBlock",
+        "NotInScope",
+        "NotMeantEither",
+        "Note",
+        "NothingBeforeTheDot",
+        "OnlyBindsNames",
+        "OperatorInScope",
+        "OwnPart",
+        "Owner",
+        "OwnerKind",
+        "OwnerOfMembers",
+        "PastWhatHidesIt",
+        "PrimHint",
+        "SharesTheTelescope",
+        "ShownDefinition",
+        "ShownItem",
+        "ThroughTheModule",
+        "ToBring",
+        "ToBringTheModule",
+        "ToMarkPublic",
+        "Unbound",
+        "UnfoldWord",
+        "WantedFor",
+        "WantsAnOperator",
+        "WhichHasTheHole",
+        "WholePath",
+        "WhoseWhere",
+        "WhyTheyClash",
+        "WordOfABody",
+        "WrittenLikeAMember"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-scope.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-scrutinee-in-case.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/scrutinee_in_case.rs declares",
+      "category": "antt",
+      "headings": [
+        "Case"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-scrutinee-in-case.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-several.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/several.rs declares",
+      "category": "antt",
+      "headings": [
+        "GoesBy",
+        "Rewritten",
+        "StuckForm",
+        "TypeOrValue"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-several.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-simp.md",
+      "title": "The types of fields that crates/antt-elab/src/elab/forms/simp.rs declares",
+      "category": "antt",
+      "headings": [
+        "BinderOfALine",
+        "BoundMet",
+        "ByOmega",
+        "ByTheClosure",
+        "Ended",
+        "Entry",
+        "EntryIs",
+        "FieldToList",
+        "Fitting",
+        "ForEver",
+        "Gives",
+        "LookedIn",
+        "Met",
+        "NoneApplied",
+        "NotApplied",
+        "OfIff",
+        "OfItsParts",
+        "Pass",
+        "RefusedLine",
+        "RewritingStopped",
+        "Searched",
+        "WalkStoppedAt",
+        "Wanted",
+        "WhyNot"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-simp.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-type-mismatch.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/type_mismatch.rs declares",
+      "category": "antt",
+      "headings": [
+        "Bound",
+        "FieldElsewhere",
+        "FieldNamedBy",
+        "Fields",
+        "FilledByABinder",
+        "NoDimension",
+        "Unleveled"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-type-mismatch.md"
+    },
+    {
+      "path": "antt/docs/elaborator/codes/types-unreachable-clause.md",
+      "title": "The types of fields that crates/antt-elab/src/matter/unreachable_clause.rs declares",
+      "category": "antt",
+      "headings": [
+        "RuledOut"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/codes/types-unreachable-clause.md"
+    },
+    {
+      "path": "antt/docs/elaborator/crates.md",
+      "title": "The elaborator's crates",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/crates.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/README.md",
+      "title": "The compiler of matches: its rules",
+      "category": "antt",
+      "headings": [
+        "The rules on a page",
+        "The two laws (§1.3)",
+        "The sections",
+        "The marks"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/README.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s01.md",
+      "title": "1. Scope, principles, and the laws that are claimed",
+      "category": "antt",
+      "headings": [
+        "1.1 What this document covers",
+        "1.2 Five principles",
+        "1.3 The laws",
+        "1.4 The exception to Law 2's \"same derivation\"",
+        "1.5 Where no law is claimed",
+        "1.6 Does this follow the literature?"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s01.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s02.md",
+      "title": "2. The judgments that may be asked",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "Refusals",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s02.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s03.md",
+      "title": "3. The state",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "Refusals",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s03.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s04.md",
+      "title": "4. Left-hand sides, splits, first match, coverage",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "What it refuses",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s04.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s05.md",
+      "title": "5. The rule for a split",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "What it refuses",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s05.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s06.md",
+      "title": "6. \"Lives before\"",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "What a \"no\" carries",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s06.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s07.md",
+      "title": "7. The equations, step by step",
+      "category": "antt",
+      "headings": [
+        "7.0 What is in hand, the order, the shape of every term [OURS]",
+        "7.1 One element [ADAPTED]",
+        "7.2 Record [ADAPTED]",
+        "7.2a to 7.2d Whole first: when a record is taken apart [OURS] (FROZEN at its 25 clauses)",
+        "7.0 Order",
+        "7.2a Record at an opened place",
+        "7.2c The pass on: 7.5, 7.6 at a record type",
+        "7.2b Record by the sides",
+        "2.3e Shut",
+        "2.3's finder (the glue; no rule moves)",
+        "7.2d The road not taken: a variable first, else apart (after Agda 2.8.0)",
+        "Open (of 7.2a to 7.2d)",
+        "7.3 Conflict and injectivity at an indexed family [conflict THEIRS; injectivity ADAPTED]",
+        "7.4 Refute [conflict THEIRS; cycle ADAPTED]",
+        "7.5 Field [ADAPTED]",
+        "7.6 Binder [ADAPTED]",
+        "7.6a What the other side hangs on is left alone [ADAPTED: C&D Lemma 26, GMM Lemma 16; the judgment is OURS]",
+        "The rule in five lines",
+        "2.3a Firm [OURS]",
+        "2.3b A new head form: ne x s̄ [OURS]",
+        "2.3c Hangs on [OURS]",
+        "2.3d Where the rule fires: T has no η [OURS]",
+        "2.9: new rows",
+        "6.3: a third left-out [ADAPTED]",
+        "7.6: premises 0 to 3 as they stand, and premise 4",
+        "7.9: no change of words",
+        "7.5 Field: the same D serves",
+        "11.7: a rec node's ȳ",
+        "The wall (14.4)",
+        "7.11: what the tables owe",
+        "Stable because",
+        "Source",
+        "What it still refuses",
+        "Evidence",
+        "7.7 Heads [ADAPTED]",
+        "7.8 Stuck [THEIRS]",
+        "7.9 A solution w ≔ a [ADAPTED]",
+        "7.10 Not taken",
+        "7.11 Why falling through is no choice: every ordered pair [OURS]",
+        "7.12 Literals [OURS]",
+        "Worked example",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s07.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s08.md",
+      "title": "8. Tuple and record patterns; where a record's variable is opened",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example",
+        "What it refuses",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s08.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s09.md",
+      "title": "9. The lowering: conventions, binders, levels, and every emitted form",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "Worked example, whole",
+        "Refusals",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s09.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s10.md",
+      "title": "10. Why there are no short forms",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "The runs that decide",
+        "What it undoes, and the price",
+        "Refusals, stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s10.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s11.md",
+      "title": "11. Recursion",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "11.1 Call, column, pattern place (OURS)",
+        "11.2 Descends, repeats (ADAPTED: the order is Th. Fig. 2.6's, read on text; \"repeats\" is ours)",
+        "11.2a A blank that is forced (ADAPTED: Agda and Lean elaborate the body first and judge the call afterward)",
+        "11.3 Who chooses: the search from the root (OURS)",
+        "11.4 ind or rec (OURS; the two operators are the sources')",
+        "11.5 What a node generalizes (OURS; Lean 4 has three of its refusals)",
+        "11.6 ind y (ADAPTED: GMM Def. 18 at e_D; the shape is Th. Fig. 1.1's)",
+        "11.7 rec y (ADAPTED: GMM §4.4, Thm 24; Th. Def. 4.11, (4.71), (4.72))",
+        "11.8 How a call is served (ADAPTED: the projection is Th. Lemma 4.8's; the rest is ours)",
+        "11.9 Functions declared together (OURS; GMM and Th. treat none; Lean 4 read)",
+        "11.9.1 Block, member, a call across (OURS)",
+        "11.9.2 Who chooses (OURS; 11.3's order; Lean tries combinations)",
+        "11.9.3 Premises (ADAPTED: s6 l.451–454, l.471; Lean's IndGroupInst.isDefEq, checkCodomainsLevel)",
+        "11.9.4 What a member generalizes (OURS as a rule; it is trunk's Ω and close_shared)",
+        "11.9.5 One motive for each sort (THEIRS: Lean's PProdN)",
+        "11.9.6 The two forms (ADAPTED: 11.7, 11.6)",
+        "11.9.7 A call that the block's node serves (ADAPTED: 11.8)",
+        "11.9.8 Beneath the root (OURS)",
+        "11.10 Higher inductive types (OURS; no paper)",
+        "Worked examples",
+        "What is refused, as data",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s11.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s12.md",
+      "title": "12. The local elim",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "12.1 A written motive (THEIRS: the kernel's rule; cooltt's Elim)",
+        "12.2 The λ form (ADAPTED: cooltt's lam_elim; the motive's shape is GMM Def. 18's and Th. Def. 4.22's; that Γ⁺ stands outside Δ is ours)",
+        "12.3 No motive (OURS)",
+        "12.3a The goal follows a bare bound name (AN OPTION, NOT IN THE TREE: redtt's rule, made lawful for outer variables)",
+        "12.4 A named hypothesis (ADAPTED: cooltt's [x → ih]; at an index, ours)",
+        "12.5 Nested patterns (OURS: sections 4 and 5 applied; cooltt has none)",
+        "12.6 Calls, and what an elim does to the enclosing function (OURS)",
+        "12.7 Laws (OURS)",
+        "Worked example",
+        "What is refused, as data",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s12.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s13.md",
+      "title": "13. The check that each clause holds by refl",
+      "category": "antt",
+      "headings": [
+        "Rules",
+        "13.1 What is stated (ADAPTED: the shape is GMM Def. 10's and C&A Def. 14's; R2's form and the kept binders are ours)",
+        "13.2 Binders and places (OURS)",
+        "13.3 The walk (OURS; the pattern's own solution is GMM's equation for the scrutinee)",
+        "13.4 Section 7's steps, in section 7's order: what differs (ADAPTED: section 7's sources; each difference is ours)",
+        "13.5 Outcomes (ADAPTED: Th. Def. 2.26; C&A Remark 20)",
+        "13.6 The reading of the body with the function opaque (ADAPTED: Th. Def. 2.20; GMM Def. 9; C&A DONE; over Λ: ours)",
+        "13.7 The question put to the kernel (ADAPTED: Th. Thm 4.29's conclusion, asked and not proved)",
+        "13.8 The leaf: where the append-only Λ meets a state that drops (OURS)",
+        "13.9 Bodies read once or twice, and where a clause is stated: three answers (A is the sources' order; C is the sources' own way)",
+        "13.10 A \"no\" from the kernel; a limit (OURS)",
+        "13.11 The cases of a local elim (OURS)",
+        "Worked example",
+        "What is refused, as data",
+        "Stability",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s13.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s14.md",
+      "title": "14. Path constructors, faces, a match under a face or a disjunction",
+      "category": "antt",
+      "headings": [
+        "What the literature has, and what is ours",
+        "Notation: the type that binds a segment",
+        "14.1 The cube",
+        "14.2 A path constructor's case",
+        "14.3 A split before a cube binds it again",
+        "14.4 A split after a cube stands inside it",
+        "14.5 The face check",
+        "14.6 An absurd subtree eliminates into the cubes' type",
+        "14.7 The equations at a type with path constructors",
+        "14.8 Recursion at a type with path constructors",
+        "14.9 A visit under a face, a disjunction or a cofibration variable",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s14.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s15.md",
+      "title": "15. Pretypes and dimensions",
+      "category": "antt",
+      "headings": [
+        "15.1 Which entries are at a pretype",
+        "15.2 What stays, and the one premise on it",
+        "15.3 A dimension with no face",
+        "15.4 The goal is a Kan type",
+        "15.5 No pattern, no equation, no solution at a pretype",
+        "15.6 A proof or a cofibration among the declaration's own binders",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s15.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s16.md",
+      "title": "16. Metavariables and holes in a matched type",
+      "category": "antt",
+      "headings": [
+        "16.1 Where a metavariable can stand",
+        "16.2 A judgment has a third answer",
+        "16.3 The whole match waits",
+        "16.4 A match solves no metavariable",
+        "16.5 What is left at the end is refused",
+        "16.6 Holes",
+        "16.7 Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s16.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s17.md",
+      "title": "17. The witness",
+      "category": "antt",
+      "headings": [
+        "17.1 The two properties",
+        "17.2 It decides nothing",
+        "17.3 Its clients",
+        "17.4 The walk",
+        "17.5 What ties the walk to conversion, and why it should succeed",
+        "17.6 A premise of both laws",
+        "Open",
+        "Appendix 17.A Conversion's cases, and what the walk writes at each"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s17.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s18.md",
+      "title": "18. Refusals, limits, and what is asked of derived definitions",
+      "category": "antt",
+      "headings": [
+        "18.1 Four outcomes",
+        "18.2 Two stages, and no words",
+        "18.3 The enum",
+        "18.4 What is an internal error",
+        "18.5 Limits",
+        "18.6 What is asked of derived definitions",
+        "18.7 A wrong constructor is refused from the type's head alone",
+        "18.8 Tests",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s18.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s19.md",
+      "title": "19. The opaque Rust interface",
+      "category": "antt",
+      "headings": [
+        "19.1 The seal",
+        "19.2 The judgments",
+        "19.3 A yes is a value",
+        "19.4 Constructions",
+        "19.5 Declared facts are plain data",
+        "19.6 Emission is write-only",
+        "19.7 Stops are sticky",
+        "19.8 What the elaborator calls, and who serves a call",
+        "19.9 What the seal does not give",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s19.md"
+    },
+    {
+      "path": "antt/docs/elaborator/matches/s20.md",
+      "title": "20. What is recorded and shown",
+      "category": "antt",
+      "headings": [
+        "20.1 A duty of the lowering: a shape that can be recognized",
+        "20.2 (struck)",
+        "20.3 Shown",
+        "20.4 Fired",
+        "20.5 The raw form",
+        "20.6 Recorded",
+        "20.7 A test, no rule",
+        "20.7a What a goal shows",
+        "20.8 The roads that were walked, and the one that is taken",
+        "Open"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/matches/s20.md"
+    },
+    {
+      "path": "antt/docs/elaborator/messages-as-data.md",
+      "title": "Messages as data: the types, and how a place is converted",
+      "category": "antt",
+      "headings": [
+        "1. The model",
+        "2. A variant's home is what went wrong",
+        "3. What a field may be",
+        "4. NotYet has a bottom",
+        "4a. A reason",
+        "5. Wording",
+        "6. How a place is converted",
+        "7. What proves a conversion",
+        "8. What is not done"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/messages-as-data.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s1-pipeline.md",
+      "title": "s1-pipeline",
+      "category": "antt",
+      "headings": [
+        "1. Pipeline and crate boundary",
+        "1.1 Crates",
+        "1.2 Phases, and what flows between them",
+        "1.3 What the elaborator shares with the kernel",
+        "1.4 The prelude and the library",
+        "1.5 Determinism"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s1-pipeline.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s2-lexing-layout-mixfix.md",
+      "title": "s2-lexing-layout-mixfix",
+      "category": "antt",
+      "headings": [
+        "2. Lexical structure, layout, and mixfix parsing",
+        "2.1 Tokens",
+        "2.2 Layout",
+        "2.3 Declarations and expressions (grammar in Appendix A)",
+        "2.4 Mixfix resolution"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s2-lexing-layout-mixfix.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s3-scope-and-resolution.md",
+      "title": "s3-scope-and-resolution",
+      "category": "antt",
+      "headings": [
+        "3. Scope checking and the resolution table",
+        "3.1 Scopes",
+        "3.2 The AST",
+        "3.3 The resolution table",
+        "3.4 Details fixed while building it",
+        "3.5 How a dotted name is read"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s3-scope-and-resolution.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s4-bidirectional-rules.md",
+      "title": "s4-bidirectional-rules",
+      "category": "antt",
+      "headings": [
+        "4. The bidirectional rules",
+        "4.1 Judgments, context, and the discipline",
+        "4.2 Names, universes, let",
+        "4.3 Function types, extension types, partial types, subtypes",
+        "4.4 Abstraction",
+        "4.5 Application, projections, constructors",
+        "4.6 Tuples and record literals",
+        "4.7 Holes and placeholders",
+        "4.8 Cubical terms",
+        "4.9 Declarations: functions, data, record",
+        "4.10 elim",
+        "4.11 Implicit arguments and level arguments",
+        "4.11a The look-up of an instance argument",
+        "4.12 where, blocks, open, mutual",
+        "4.13 Tactics and elaboration forms",
+        "4.14 Controlled unfolding: unfolding, abbrev, unfoldable",
+        "4.15 unfold ḡ in e",
+        "4.16 Text that is dropped"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s4-bidirectional-rules.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s5-metavariables.md",
+      "title": "s5-metavariables",
+      "category": "antt",
+      "headings": [
+        "5. Blanks and unification",
+        "5.1 Representation",
+        "5.2 Where blanks come from",
+        "5.3 Unification and the one solving rule",
+        "5.4 Insertion",
+        "5.5 Levels",
+        "5.6 Dimensions and cofibrations",
+        "5.7 The horizon and the verdicts",
+        "5.8 The seam",
+        "5.9 The comparison, and the spelling of a solution",
+        "5.10 Filling in"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s5-metavariables.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s6-derived-definitions.md",
+      "title": "s6-derived-definitions",
+      "category": "antt",
+      "headings": [
+        "6. Derived definitions",
+        "6.7 Derived definitions per data type, and universe bookkeeping"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s6-derived-definitions.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s6-what-the-kernel-is-asked.md",
+      "title": "s6-what-the-kernel-is-asked",
+      "category": "antt",
+      "headings": [
+        "6.8 What the kernel is asked beside a definition"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s6-what-the-kernel-is-asked.md"
+    },
+    {
+      "path": "antt/docs/elaborator/s7-report-and-formatter.md",
+      "title": "s7-report-and-formatter",
+      "category": "antt",
+      "headings": [
+        "7. The report, the info tree, explain, fmt",
+        "7.1 One document per run",
+        "7.1a The kernel's view of a declaration: kernel and depends_on",
+        "7.1b The calls of tactics",
+        "7.2 Goals, obligations, errors",
+        "7.3 The info tree",
+        "7.4 explain",
+        "7.5 The formatter, antt fmt",
+        "7.6 (antt suggest)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/elaborator/s7-report-and-formatter.md"
+    },
+    {
+      "path": "antt/docs/export-format.md",
+      "title": "The stored items of a session, as bytes: the export format",
+      "category": "antt",
+      "headings": [
+        "1. Primitives",
+        "2. The stream of one term (one ROOT)",
+        "3. The digests (SHA-256)",
+        "Vectors",
+        "4. The file",
+        "5. Beside the messages, under no digest",
+        "6. How a node and a place are named",
+        "7. The command"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/export-format.md"
+    },
+    {
+      "path": "antt/docs/kernel/core.md",
+      "title": "Core calculus",
+      "category": "antt",
+      "headings": [
+        "Levels of data types and large elimination"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/core.md"
+    },
+    {
+      "path": "antt/docs/kernel/cubical.md",
+      "title": "Cofibrations, partial elements and the Kan operations",
+      "category": "antt",
+      "headings": [
+        "The interval and the cofibration language",
+        "The judgmental layer: partial elements, subtypes, splits",
+        "Dead positions",
+        "Proposition symbols",
+        "Extension types (paths, squares, cubes with prescribed boundary)",
+        "The Kan operations",
+        "Five choices inside \"the full logic\", taken unless you object"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/cubical.md"
+    },
+    {
+      "path": "antt/docs/kernel/eliminators.md",
+      "title": "What the kernel derives from a signature",
+      "category": "antt",
+      "headings": [
+        "The four derivations",
+        "Worked instances"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/eliminators.md"
+    },
+    {
+      "path": "antt/docs/kernel/extension-types.md",
+      "title": "Extension types",
+      "category": "antt",
+      "headings": [
+        "0. Summary",
+        "1. Formation",
+        "2. Introduction, elimination, equations",
+        "3. Conversion (type-directed, conv.rs)",
+        "4. Kan operations",
+        "5. Values and evaluation (the Rust), and what it costs",
+        "6. What becomes of PathP, Path, the line type and the cubical subtype",
+        "7. Higher constructors' methods, typed by extension types (rewrites hits.md \"Methods and ι\")",
+        "8. Text format and surface spellings",
+        "9. Soundness ledger, and the red line",
+        "10. Choices — decided; (a)–(c) proceed at their defaults",
+        "12. The application and out_s carry nothing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/extension-types.md"
+    },
+    {
+      "path": "antt/docs/kernel/hits.md",
+      "title": "Higher inductive types",
+      "category": "antt",
+      "headings": [
+        "Scope",
+        "Set quotients and set truncation, inside the schema",
+        "This stage: higher constructors of any dimension and boundary shape, and their Kan operations",
+        "Not covered"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/hits.md"
+    },
+    {
+      "path": "antt/docs/kernel/indexed-families.md",
+      "title": "Indexed families",
+      "category": "antt",
+      "headings": [
+        "The argument (decision (d), now taken)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/indexed-families.md"
+    },
+    {
+      "path": "antt/docs/kernel/interface.md",
+      "title": "Kernel interface",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/interface.md"
+    },
+    {
+      "path": "antt/docs/kernel/judge-rules.md",
+      "title": "antt-judge: from the theory's ids to the code",
+      "category": "antt",
+      "headings": [
+        "Sections 2 to 7, 9 and 10, and Δ1, Δ2, Δ5 to Δ7",
+        "Section 8, and sections 14 to 16",
+        "Sections 17 to 21, and Δ3, Δ4",
+        "Section 12, the departures from the thesis"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/judge-rules.md"
+    },
+    {
+      "path": "antt/docs/kernel/judge.md",
+      "title": "antt-judge",
+      "category": "antt",
+      "headings": [
+        "What a yes rests on",
+        "The devices"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/judge.md"
+    },
+    {
+      "path": "antt/docs/kernel/kan-data.md",
+      "title": "Kan operations on data types",
+      "category": "antt",
+      "headings": [
+        "Values of a sort",
+        "Composition",
+        "Coercion",
+        "Faster deviations we are not adopting, and what adopting one would take",
+        "Why the closed-sort rule must be keyed on \"no parameters and no indices\"",
+        "Why fcoe along a judgmentally constant index line cannot reduce"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/kan-data.md"
+    },
+    {
+      "path": "antt/docs/kernel/lowering-contract.md",
+      "title": "What the kernel deliberately does not have, and the lowering contract",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/lowering-contract.md"
+    },
+    {
+      "path": "antt/docs/kernel/proved.md",
+      "title": "antt-proved",
+      "category": "antt",
+      "headings": [
+        "What is proved",
+        "What is not",
+        "What a yes rests on",
+        "How the Rust is written",
+        "Where it differs from antt-judge"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/proved.md"
+    },
+    {
+      "path": "antt/docs/kernel/raw-terms.md",
+      "title": "Raw terms",
+      "category": "antt",
+      "headings": [
+        "1. The rule",
+        "2. Classes",
+        "3. The formers",
+        "4. What else the walk asks",
+        "5. The roots",
+        "6. Which kind is reported",
+        "7. What the rule rests on",
+        "8. What it does not give"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/raw-terms.md"
+    },
+    {
+      "path": "antt/docs/kernel/sealed.md",
+      "title": "Proposition symbols and sealed constants",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/sealed.md"
+    },
+    {
+      "path": "antt/docs/kernel/signatures.md",
+      "title": "Data signatures",
+      "category": "antt",
+      "headings": [
+        "What the kernel accepts",
+        "Names",
+        "Why strict positivity cannot be violated",
+        "A tempting shortcut and why it fails: letting external field types see the sorts",
+        "Record declarations: nominal, negative signatures"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/signatures.md"
+    },
+    {
+      "path": "antt/docs/kernel/theory-data.md",
+      "title": "The theory of AnTT: telescopes, records, data",
+      "category": "antt",
+      "headings": [
+        "14. Telescopes",
+        "17. Data: the declaration",
+        "17.1 Its annotated form",
+        "17.2 When it is admitted",
+        "17.3 Boundary terms",
+        "17.4 Boundary terms, typed",
+        "18. Data: what a declaration adds",
+        "18.1 The stages",
+        "18.2 The constants",
+        "19. Data: the eliminators",
+        "19.1 Motives, methods, the eliminator's type",
+        "19.2 The dependent reading of a boundary term",
+        "19.3 The equations",
+        "19.4 The saturated form, and the dictionary to it",
+        "20. Data: the Kan operations",
+        "20.1 Every equation with its telescope",
+        "21. Data: how raw terms and raw declarations are read, and what that rests on",
+        "21.1 The reading (continues section 9.1)",
+        "21.2 What it rests on (continues section 10)",
+        "21.3 Tables Δ3 and Δ4, restated",
+        "22. Data against the sources",
+        "22.1 The circle, both ways",
+        "22.2 Row by row",
+        "22.3 Where kernel, reference, documents and sources differ",
+        "22.4 Misprints in the sources that a transcriber will meet",
+        "23. The programs"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/theory-data.md"
+    },
+    {
+      "path": "antt/docs/kernel/theory-index.md",
+      "title": "The theory of AnTT: names for the rules that stand inside a row",
+      "category": "antt",
+      "headings": [
+        "Sections 3 and 4",
+        "Section 5",
+        "Section 6",
+        "Section 7",
+        "Section 8",
+        "Fixtures by row",
+        "Sections 2 to 13",
+        "Sections 14 to 23"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/theory-index.md"
+    },
+    {
+      "path": "antt/docs/kernel/theory-universe.md",
+      "title": "The theory of AnTT: the Kan operations at V types and at composites",
+      "category": "antt",
+      "headings": [
+        "15. V types: the equivalence structure and the Kan operations",
+        "15.0 How the displays of 15 and 16 are read",
+        "15.1 The equivalence structure",
+        "15.2 hcom at V",
+        "15.3 coe at V",
+        "15.4 Which of HV2 and HV3 applies",
+        "16. Composites: the Kan operations",
+        "16.1 hcom at a composite",
+        "16.2 What ∀x.φ means",
+        "16.3 coe at a composite",
+        "Appendices",
+        "The tests",
+        "Rows P5, P6 and P7 against both checkers",
+        "Differences found",
+        "What could not be tested"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/theory-universe.md"
+    },
+    {
+      "path": "antt/docs/kernel/theory.md",
+      "title": "The theory of AnTT, after Sterling's thesis",
+      "category": "antt",
+      "headings": [
+        "0. Before the tables",
+        "1. Three layers",
+        "2. The framework",
+        "3. The interval and the cofibrations",
+        "4. Locality: case splits and the empty system",
+        "5. Types, levels, universes",
+        "6. The judgment forms AnTT uses",
+        "7. The Kan operations",
+        "8. The type formers, and the declarations",
+        "9. How a raw term is read",
+        "9.1 The reading",
+        "9.2 Every raw form",
+        "9.3 The erasure, as a relation",
+        "9.4 What the kernel stores, recomputes, forgets",
+        "10. What the reading rests on",
+        "10.1 If AnTT is to change",
+        "11. What is proved, what is argued, what is tested",
+        "12. The departures from the thesis",
+        "Group A. The framework (4)",
+        "Group B. Levels (3)",
+        "Group C. The formers and their equations (10, D8 having been withdrawn)",
+        "Group D. Presentation, the algorithm, and what lies outside the theory (8)",
+        "13. Where the rest is"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/theory.md"
+    },
+    {
+      "path": "antt/docs/kernel/universe.md",
+      "title": "The universe: V types and formal composite types",
+      "category": "antt",
+      "headings": [
+        "What is covered by what, first",
+        "V types",
+        "Formal composite types",
+        "The equivalence structure",
+        "Notes for the evaluator"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/universe.md"
+    },
+    {
+      "path": "antt/docs/kernel/wire.md",
+      "title": "The wire between an elaborator and the kernel",
+      "category": "antt",
+      "headings": [
+        "The calls",
+        "Bytes"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/kernel/wire.md"
+    },
+    {
+      "path": "antt/docs/layout.md",
+      "title": "AnTT's folder, its gate and its commands",
+      "category": "antt",
+      "headings": [
+        "Layout",
+        "Build, test, try"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/layout.md"
+    },
+    {
+      "path": "antt/docs/listing.md",
+      "title": "The listing: what antt print X.oantt writes",
+      "category": "antt",
+      "headings": [
+        "The file",
+        "Names",
+        "What a name means in core text",
+        "Terms",
+        "What has no listing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/listing.md"
+    },
+    {
+      "path": "antt/docs/native-extensions.md",
+      "title": "Native extensions: the contract, and how to write one",
+      "category": "antt",
+      "headings": [
+        "1. What an extension is",
+        "2. The contract",
+        "3. What a breach of duties 6 to 8 costs",
+        "4. What AnTT checks, what it warns of, what it trusts",
+        "5. How it is switched on, and what a user sees",
+        "6. A toy: one bit",
+        "7. Writing one, step by step",
+        "8. How our three are held to it, and how to hold yours",
+        "9. What is not shown",
+        "Appendix A: the runs",
+        "Appendix B: what refuses to start",
+        "Appendix C: the interface, as crates/antt-terms/src/native.rs has it",
+        "Appendix D: what registering bit would change"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/native-extensions.md"
+    },
+    {
+      "path": "antt/docs/overview.md",
+      "title": "AnTT: the overview",
+      "category": "antt",
+      "headings": [
+        "What AnTT has",
+        "What a verdict rests on",
+        "How it has been attacked",
+        "Beside other systems",
+        "Where to go next"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/overview.md"
+    },
+    {
+      "path": "antt/docs/packaging.md",
+      "title": "Libraries, imports and the build",
+      "category": "antt",
+      "headings": [
+        "1. Imports",
+        "1.1 The grammar",
+        "1.2 Details the implementation takes as defaults",
+        "2. Libraries",
+        "2.1 The rules in brief",
+        "2.2 The shape that follows",
+        "2.3 A tool-owned antt.toml",
+        "3. The build: Bazel owns inter-file incrementality",
+        "3.1 The division of labor",
+        "3.2 Granularity",
+        "3.3 The generator and the project file",
+        "3.4 The rules",
+        "3.5 Should-fail fixtures and tests",
+        "4. The interface artifact",
+        "4.1 What it must contain",
+        "4.2 What it must not contain, or early cutoff never fires",
+        "4.3 How it relates to parallelism.md's signed, content-addressed records",
+        "4.3a As built: the checked-module artifact and antt check's cache",
+        "4.4 How much cutoff this buys — and the two levers (open)",
+        "5. Decided, proposed, open",
+        "6. What gets built when",
+        "7. Promises"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/packaging.md"
+    },
+    {
+      "path": "antt/docs/parallelism.md",
+      "title": "Parallelism and incrementality",
+      "category": "antt",
+      "headings": [
+        "The question",
+        "What Lean does (read in the v4.33.0-rc2 source)",
+        "The proposal",
+        "Where the two analyses behind this differ, and one hazard",
+        "The one open choice",
+        "Build order",
+        "Per-definition term blocks: stage one of two",
+        "Libraries in one session (as built)",
+        "Follow-ups",
+        "The design note's three letters, and the rulings",
+        "The session arena ((a) built)",
+        "Elaborating a module out of file order: the first step",
+        "The second step: a name is declared, then its row is filled",
+        "The third step, in parts: what the cache records of a group stops depending on the session",
+        "The fourth step, in parts: what a group leaves is gathered, then written in one place",
+        "The fifth step, in parts: the scope checker runs ahead of admission",
+        "Modules side by side",
+        "The contract for threads, and its test"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/parallelism.md"
+    },
+    {
+      "path": "antt/docs/primer-cubes.md",
+      "title": "AnTT: cubes. A page for an agent that proves with squares, dependent paths and higher inductive types",
+      "category": "antt",
+      "headings": [
+        "The forms",
+        "How to fill a square",
+        "Printed is not written",
+        "What a hole shows"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer-cubes.md"
+    },
+    {
+      "path": "antt/docs/primer-goals.md",
+      "title": "AnTT's primer, the fine print of §2 and §3: the loop, goals, printed terms, errors, finding things",
+      "category": "antt",
+      "headings": [
+        "2. The loop: antt check, holes ?, probes {! e !}, goals, errors, exit status",
+        "2.1 What to run: a file, a project, a scratch file",
+        "2.2 --allow-holes, the cache, holes ? and ?name, probes {! e !}, and _",
+        "2.3 How to read a goal: the context, ⊢, (computed: …), (unfolded: …), ?14",
+        "How terms are printed: operators, parentheses, implicit arguments, qualified names, levels, projections, paths, numbers",
+        "Metavariables, a path's boundary, holes that wait, holes in a function by clauses",
+        "2.4 Errors by kind: TypeMismatch, unsolved ?k, CannotInfer, Scope, Parse, ResourceLimit …",
+        "2.5 Keeping the output short; the exit status 0, 1, 2, 3",
+        "3. Finding a lemma, a name, a module: ripgrep, antt info, antt type, antt nf, antt report"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer-goals.md"
+    },
+    {
+      "path": "antt/docs/primer-language.md",
+      "title": "AnTT's primer, the fine print of §4: the language",
+      "category": "antt",
+      "headings": [
+        "4. The language",
+        "4.1 Names, spaces, Unicode, λ x. e, reserved words, comments, numerals, quoted text",
+        "4.1b How names are spelled: snake case, and what a dash joins",
+        "4.2 Declarations, signatures, universe levels {ℓ}, binders, no type ascription",
+        "4.3 Implicit arguments: {x : A}, f {x = e}, _, \"unsolved\", ImplicitNotDetermined",
+        "4.4 Tuples, pairs, Σ-types: × is flat, .0 .1 .2; ↔; records, open",
+        "4.5 data, clauses, pattern matching, elim, recursion, termination, mutual",
+        "4.6 where helpers, let, do",
+        "4.7 Sections: mod _ (params) where, assumptions, structures as parameters",
+        "4.8 Modules and imports: use, from, mod, pub, private names, the prelude Prim",
+        "4.11 \"does not unfold here\": unfolding, unfold … in, abbrev, unfoldable (opaque, abstract, sealed)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer-language.md"
+    },
+    {
+      "path": "antt/docs/primer-pitfalls.md",
+      "title": "AnTT's primer, the fine print of §6: pitfalls, with the measurements",
+      "category": "antt",
+      "headings": [
+        "6. Pitfalls",
+        "6.1 A λ or a tuple needs its type: ExpectedFunctionType, ExpectedRecord",
+        "6.2 \"stopped at the step limit\": ResourceLimit, --step-limit N, slow checks",
+        "6.3 and 6.4 Arithmetic: omega; no linarith, ring, decide; the laws of ℕ; native numbers",
+        "6.5 A goal does not compute: which argument a function splits on",
+        "6.6 Recursion on a value of an indexed type: match the value, leave its indices as variables",
+        "6.7 and 6.8 What is computed when: arguments, fields and lets wait",
+        "To rewrite one occurrence only",
+        "A slip by which a statement says something else"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer-pitfalls.md"
+    },
+    {
+      "path": "antt/docs/primer-tactics.md",
+      "title": "AnTT's primer, the fine print of §4.9 and §4.10: the tactics rw, simp, search, grw, cc, omega, grind, grind_qf, hlevel, assumption, reify, first_of",
+      "category": "antt",
+      "headings": [
+        "4.9 rw: rewrite the goal, or a hypothesis, by an equation (for rewrite, subst)",
+        "4.10 simp, ruleset, search, grw, cc, omega, grind, grind_qf, hlevel, assumption, reify, first_of",
+        "simp L t: rewrite by all the equations of a list, until none fits",
+        "simp and the native numbers: numerals, toward_suc, toward_numerals, unary_clauses",
+        "Which equations a simp used; ruleset, a named list",
+        "simp with a lemma that states A ↔ B",
+        "search L: prove the goal by applying lemmas backward",
+        "grw L t: rewrite by a relation such as ≤ or ⊢",
+        "cc L: congruence closure for an equation",
+        "omega L: linear arithmetic over the native numbers",
+        "grind L: arithmetic, equations, cases and lemmas in one search",
+        "grind_qf L: does it follow from the facts alone?",
+        "hlevel L: IsProp T, IsSet T and Discrete T by the structure of T",
+        "assumption L: each part of the goal from what is at hand",
+        "first_of (c₁, …, cₙ): the next call, if one is refused",
+        "reify c: the expressions for a proof by reflection",
+        "What a call tries before it refuses"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer-tactics.md"
+    },
+    {
+      "path": "antt/docs/primer.md",
+      "title": "AnTT: a primer for an agent that writes proofs",
+      "category": "antt",
+      "headings": [
+        "The five commands",
+        "Where each topic is",
+        "1. What AnTT is, and what it lacks (sorry, postulate, by, with, match, Prop)",
+        "2. The loop: antt check, holes ?, probes {! e !}, goals, errors, exit status",
+        "2.1 What to run: a file, a project, a scratch file",
+        "2.2 Holes ? and ?name, probes {! e !}, and _ (for sorry, admit)",
+        "2.3 How to read a goal: the context, ⊢, (computed: …), (unfolded: …), ?14",
+        "2.4 Errors by kind: TypeMismatch, unsolved ?k, CannotInfer, Scope, Parse, ResourceLimit …",
+        "2.5 Keeping the output short; the exit status 0, 1, 2, 3",
+        "3. Finding a lemma, a name, a module: ripgrep, antt info, antt type, antt nf",
+        "4. The language",
+        "4.1 Names, spaces, Unicode, λ x. e, reserved words, comments, numerals",
+        "4.2 Declarations, signatures, universe levels {ℓ}, binders, no type ascription",
+        "4.3 Implicit arguments: {x : A}, f {x = e}, _, \"unsolved\", ImplicitNotDetermined",
+        "4.4 Tuples, pairs, Σ-types (sigma, n-ary, telescope): × is flat, .0 .1 .2; ↔; records",
+        "4.5 data, clauses, pattern matching, elim, recursion, termination, mutual",
+        "4.6 where helpers, let, do",
+        "4.7 Sections: mod _ (params) where, assumptions, structures as parameters",
+        "4.8 Modules and imports: use, from, mod, pub, private names, the prelude Prim",
+        "4.9 rw: rewrite the goal, or a hypothesis, by an equation (for rewrite, subst)",
+        "4.10 simp, ruleset, search, grw, cc, omega, grind, grind_qf, hlevel, assumption, reify, first_of",
+        "4.11 \"does not unfold here\": unfolding, unfold … in, abbrev, unfoldable (opaque, abstract, sealed)",
+        "5. Paths, propositions, sets: ≡, refl, sym, ∙, ap, subst, fun_ext, IsProp, IsSet, ∥◌∥₁",
+        "6. Pitfalls",
+        "6.1 A λ or a tuple needs its type: ExpectedFunctionType, ExpectedRecord",
+        "6.2 \"stopped at the step limit\": ResourceLimit, --step-limit N, slow checks",
+        "6.3 Arithmetic: omega for what is linear; no linarith, ring, decide; where the laws of ℕ are; three recipes for ≤ and <",
+        "6.4 Native numbers: what computes (2 ^ 16), what is stuck (x + 1), simp unary_clauses, le_by_compare",
+        "6.5 A goal does not compute: which argument a function splits on",
+        "6.6 Recursion on a value of an indexed type: match the value, leave its indices as variables",
+        "6.7 and 6.8 What is computed when: arguments, fields and lets wait",
+        "6.9 Case splits by hand: ladders of cond, enums, Option; grind_qf makes them",
+        "6.10 Bits, bytes and native indices: bit_and, shifts, masks, take, drop, facts over all bytes, a text's bytes",
+        "7. How to work: small steps, named holes, let the checker tell you the type",
+        "8. The worked files: docs/primer/"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md"
+    },
+    {
+      "path": "antt/docs/printing-what-was-built.md",
+      "title": "Printing what was built",
+      "category": "antt",
+      "headings": [
+        "1. The call",
+        "2. What is promised of the bytes",
+        "3. Reading back: the goal, and where the print stands",
+        "4. Places",
+        "5. What is printed",
+        "6. Names",
+        "7. An author's words",
+        "8. Layout and tests",
+        "9. After it, a change of its own"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/printing-what-was-built.md"
+    },
+    {
+      "path": "antt/docs/slow-checks.md",
+      "title": "When an AnTT check is slow, or stops at a limit",
+      "category": "antt",
+      "headings": [
+        "When to stop",
+        "Words",
+        "Which limit?",
+        "One charge too large",
+        "Four looks",
+        "Which entry?"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/0-where.md",
+      "title": "0. A where block shares its function's task",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/0-where.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/1-lets.md",
+      "title": "1. Chains of lets",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/1-lets.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/2-clauses.md",
+      "title": "2. The cost is in compiling or confirming a match",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/2-clauses.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/3-siblings.md",
+      "title": "3. Sibling facts by refl each repeat one long closed computation",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/3-siblings.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/4-long-run.md",
+      "title": "4. One closed computation is too long or too big for one evaluation",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/4-long-run.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/5-order-known-limit.md",
+      "title": "A known limit: cost depends on the order of declarations",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/5-order-known-limit.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/5-order.md",
+      "title": "5. Two different definitions meet, and AnTT opens the costly one",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/5-order.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/6-attempts.md",
+      "title": "6. Two calls of one definition are unfolded instead of compared",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/6-attempts.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/7-function.md",
+      "title": "7. The function does more work than it has to",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/7-function.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/8-loading.md",
+      "title": "8. The time goes into loading, the cache or -j",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/8-loading.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/9-tactics.md",
+      "title": "9. A tactic's call is costly, or breaks off",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/9-tactics.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/none-of-the-signs.md",
+      "title": "None of the signs fits",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/none-of-the-signs.md"
+    },
+    {
+      "path": "antt/docs/slow-checks/toys/README.md",
+      "title": "The toys of docs/slow-checks.md",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks/toys/README.md"
+    },
+    {
+      "path": "antt/docs/soundness-ledger.md",
+      "title": "Soundness ledger",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/soundness-ledger.md"
+    },
+    {
+      "path": "antt/docs/soundness-record.md",
+      "title": "The record of attack: AnTT's, and the public record of other systems",
+      "category": "antt",
+      "headings": [
+        "1. The kernel's admissions, from text",
+        "1a. The new kernel, and the proved one",
+        "1b. The new elaborator",
+        "2. The other layers",
+        "The kernel through its Rust API",
+        "Native extensions",
+        "Reading of text",
+        "The cache and its records, with honest files",
+        "The elaborator",
+        "3. The nets",
+        "4. Argued, not proved",
+        "5. Rattle's audit",
+        "6. The public record of other systems"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/soundness-record.md"
+    },
+    {
+      "path": "antt/docs/sources.md",
+      "title": "Sources",
+      "category": "antt",
+      "headings": [
+        "Abbreviations used throughout",
+        "Sources read"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/sources.md"
+    },
+    {
+      "path": "antt/docs/surface-syntax.md",
+      "title": "AnTT surface syntax",
+      "category": "antt",
+      "headings": [
+        "1. The examples",
+        "1.1 Natural numbers — clauses, elim, a match on an intermediate value, a mutual pair",
+        "1.2 Lists",
+        "1.3 Vectors — the motive rule doing an auxiliary definition's work",
+        "1.4 Higher inductive types — the circle and the set quotient",
+        "1.5 Records (nominal), record types with no name, and Σ-types by ×",
+        "1.6 Cubical proofs, with the spelling crib",
+        "2. The rules that need words",
+        "2.1 Lexical structure, layout, files",
+        "2.2 Declarations",
+        "2.3 elim, clauses, and how the motive is found",
+        "2.4 Cubical spellings and the differences from cubical Agda",
+        "2.5 Tactics: rw, simp, search, grw, cc, omega, grind, grind_qf, hlevel, assumption, reify, first_of",
+        "3. Absent on purpose, and the settled questions"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/surface-syntax.md"
+    },
+    {
+      "path": "antt/docs/tooling.md",
+      "title": "Editor tooling and formatter",
+      "category": "antt",
+      "headings": [
+        "What exists",
+        "Checking a library (as built)",
+        "antt interface, for a build in steps",
+        "A project's check as JSON (as built)",
+        "A checked file as JSON (as built)",
+        "What an editor needs",
+        "The design",
+        "A stated requirement",
+        "The formatter",
+        "antt check --no-advice",
+        "antt check --allow-holes (as built)",
+        "--allow-axioms and the key \"axioms\" (as built)",
+        "--allow-native-ext (as built — the flag, the registry and the trait; nat)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/tooling.md"
+    },
+    {
+      "path": "antt/docs/what-accepted-says.md",
+      "title": "What \"accepted\" says, and what the cache adds",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/what-accepted-says.md"
+    },
+    {
+      "path": "antt/editors/tree-sitter/README.md",
+      "title": "AnTT for tree-sitter",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/editors/tree-sitter/README.md"
+    },
+    {
+      "path": "antt/fixtures/README.md",
+      "title": "fixtures/ — programs with pinned verdicts",
+      "category": "antt",
+      "headings": [
+        "Surface-language fixtures (surface/)",
+        "Two folders that are no trees of accept and reject"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/README.md"
+    },
+    {
+      "path": "antt/fixtures/calls/README.md",
+      "title": "Texts at the recursive call",
+      "category": "antt",
+      "headings": [
+        "Twins"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/calls/README.md"
+    },
+    {
+      "path": "antt/fixtures/matches/README.md",
+      "title": "Terms written by hand, and texts that the rules refuse",
+      "category": "antt",
+      "headings": [
+        "A folder",
+        "meta.json",
+        "The names",
+        "Beside them",
+        "When one fails"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/matches/README.md"
+    },
+    {
+      "path": "antt/fixtures/matches/SCHEMA.md",
+      "title": "What a refusal's meta.json holds",
+      "category": "antt",
+      "headings": [
+        "The fields"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/matches/SCHEMA.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-copies-labels/README.md",
+      "title": "agda2antt-copies-labels",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-copies-labels/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-copies/README.md",
+      "title": "agda2antt-copies",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-copies/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-cubical-slips/README.md",
+      "title": "agda2antt-cubical-slips",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-cubical-slips/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-modules/README.md",
+      "title": "agda2antt-modules",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-modules/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-passed/README.md",
+      "title": "agda2antt-passed",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-passed/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/agda2antt-slips/README.md",
+      "title": "agda2antt-slips",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/agda2antt-slips/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/incr/README.md",
+      "title": "Library fixture incr — known answers for incremental checking",
+      "category": "antt",
+      "headings": [
+        "The import graph",
+        "Expected answers, per edit"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/incr/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/opaque/README.md",
+      "title": "libraries/opaque: an abstract definition seen from another module",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/opaque/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/shared-names/README.md",
+      "title": "libraries/shared-names: a name and a module share a spelling",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/shared-names/README.md"
+    },
+    {
+      "path": "antt/fixtures/surface/libraries/unfolding/README.md",
+      "title": "Library fixture unfolding — texts written against rules for what conversion unfolds first",
+      "category": "antt",
+      "headings": [
+        "What each text guards",
+        "Modules that import one another"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/fixtures/surface/libraries/unfolding/README.md"
+    },
+    {
+      "path": "antt/lib/README.md",
+      "title": "lib/ — AnTT's surface library",
+      "category": "antt",
+      "headings": [
+        "native/: the bridge to the native ℕ",
+        "native-text/: texts",
+        "reals/ and reals-classical/: the real numbers",
+        "solver/: verified solvers for algebra and order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/README.md"
+    },
+    {
+      "path": "antt/mathlib/DETAILS.md",
+      "title": "Details",
+      "category": "antt",
+      "headings": [
+        "Run it",
+        "What was run",
+        "What a pass rests on",
+        "What we changed and added",
+        "What stops at a name"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/DETAILS.md"
+    },
+    {
+      "path": "antt/mathlib/GUIDE.md",
+      "title": "Mathlib in AnTT",
+      "category": "antt",
+      "headings": [
+        "Begin",
+        "Instances",
+        "How to read a statement",
+        "Names",
+        "Notation",
+        "How to prove",
+        "Logic, sets and cases",
+        "Rewriting",
+        "Arithmetic and algebra",
+        "Search by the shape of a term",
+        "New structures",
+        "What tactics see",
+        "Base",
+        "From Rattle"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/GUIDE.md"
+    },
+    {
+      "path": "antt/mathlib/NOTATION.md",
+      "title": "Notation",
+      "category": "antt",
+      "headings": [
+        "The language, and names that are symbols",
+        "Base",
+        "AnTT's std",
+        "Core",
+        "Algebra",
+        "AlgebraicGeometry",
+        "AlgebraicTopology",
+        "Analysis",
+        "Basic",
+        "Batteries",
+        "CategoryTheory",
+        "Combinatorics",
+        "Data",
+        "FieldTheory",
+        "Geometry",
+        "GroupTheory",
+        "LinearAlgebra",
+        "Logic",
+        "MeasureTheory",
+        "ModelTheory",
+        "NumberTheory",
+        "Order",
+        "Probability",
+        "RepresentationTheory",
+        "RingTheory",
+        "SetTheory",
+        "SolverAdapter and Rules",
+        "Topology"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/NOTATION.md"
+    },
+    {
+      "path": "antt/mathlib/NOTICE.md",
+      "title": "Third-party notices",
+      "category": "antt",
+      "headings": [
+        "What Mathlib's and Lean's files credit",
+        "Where each file comes from"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/NOTICE.md"
+    },
+    {
+      "path": "antt/mathlib/README.md",
+      "title": "Mathlib and the Generalized Riemann Hypothesis in AnTT",
+      "category": "antt",
+      "headings": [
+        "Running it",
+        "What is trusted"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/README.md"
+    },
+    {
+      "path": "antt/mathlib/TRUST.md",
+      "title": "What this library rests on",
+      "category": "antt",
+      "headings": [
+        "That the theorems hold",
+        "That they say what Mathlib's say",
+        "Where the translation differs from Lean",
+        "Definitions with another body than Lean's"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/TRUST.md"
+    },
+    {
+      "path": "antt/mathlib/names/README.md",
+      "title": "Lean's names",
+      "category": "antt",
+      "headings": [
+        "Names from AnTT's own libraries",
+        "Words in a lemma's name"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/names/README.md"
+    },
+    {
+      "path": "antt/mathlib/tools/port/README.md",
+      "title": "The translator that wrote the library",
+      "category": "antt",
+      "headings": [
+        "client",
+        "held",
+        "The files"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/port/README.md"
+    },
+    {
+      "path": "antt/mathlib/tools/translate/README.md",
+      "title": "The translator",
+      "category": "antt",
+      "headings": [
+        "The encoding",
+        "What AnTT must be told",
+        "What AnTT's kernel reads",
+        "The files"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/mathlib/tools/translate/README.md"
+    },
+    {
+      "path": "antt/port/collections/README.md",
+      "title": "port/collections: finite sets, multisets, orders and partial values",
+      "category": "antt",
+      "headings": [
+        "How Lean is rendered"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/port/collections/README.md"
+    },
+    {
+      "path": "antt/port/cubical/README.md",
+      "title": "port/cubical — Agda's cubical library, translated",
+      "category": "antt",
+      "headings": [
+        "Using it",
+        "Regenerating",
+        "Where it stands"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/port/cubical/README.md"
+    },
+    {
+      "path": "antt/port/seplogic/README.md",
+      "title": "port/seplogic",
+      "category": "antt",
+      "headings": [
+        "Proving on top of it"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/port/seplogic/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/README.md",
+      "title": "agda2antt — an Agda library, translated to AnTT",
+      "category": "antt",
+      "headings": [
+        "Commands",
+        "The name table and the value sampler",
+        "emit-names.tsv",
+        "agda2antt sample",
+        "The port tree",
+        "Translation rules (as built)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/cannot-tell/README.md",
+      "title": "Five helpers that only name a recursive call",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/cannot-tell/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/copies/README.md",
+      "title": "fixtures/copies: module applications",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/copies/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/cubical-slips/README.md",
+      "title": "fixtures/cubical-slips: shapes over the cubical library that the emitter once printed wrongly",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/cubical-slips/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/cycle-order/README.md",
+      "title": "fixtures/cycle-order: a helper whose type names a sibling that names a recursive call",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/cycle-order/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/glue-impostor/README.md",
+      "title": "A Glue the converter must refuse, not print as V",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/glue-impostor/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/left-out-cubical/README.md",
+      "title": "fixtures/left-out, continued, for cubical Agda",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/left-out-cubical/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/left-out/README.md",
+      "title": "What AnTT's text cannot say must be a hole, never left out",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/left-out/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/modules/README.md",
+      "title": "fixtures/modules: Agda's named modules as AnTT modules",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/modules/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/own-ctor-field/README.md",
+      "title": "An own name that a nearer name hides",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/own-ctor-field/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/ownership/README.md",
+      "title": "fixtures/ownership: a copy made for some constructors of a data type",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/ownership/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/passed/README.md",
+      "title": "fixtures/passed: helpers that call the function they belong to",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/passed/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/slips/README.md",
+      "title": "fixtures/slips: shapes the emitter once printed wrongly",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/slips/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/uncurry-left-alone/README.md",
+      "title": "Functions whose argument lists the uncurrying pass must leave alone",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/uncurry-left-alone/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/uncurry-with-k/README.md",
+      "title": "fixtures/uncurry-with-k: clauses the uncurrying pass must leave alone",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/uncurry-with-k/README.md"
+    },
+    {
+      "path": "antt/tools/agda2antt/fixtures/with-named-type/README.md",
+      "title": "With-functions that call their function back: matched in the clause, or given the calls, and one that stays a hole",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/agda2antt/fixtures/with-named-type/README.md"
+    },
+    {
+      "path": "antt/tools/call-twins/README.md",
+      "title": "call-twins",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/call-twins/README.md"
+    },
+    {
+      "path": "antt/tools/carry-nat/README.md",
+      "title": "carry-nat: the statements that lib/native carries from std's ℕ",
+      "category": "antt",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/carry-nat/README.md"
+    },
+    {
+      "path": "antt/tools/carry-text/README.md",
+      "title": "carry-text",
+      "category": "antt",
+      "headings": [
+        "What it reads",
+        "The vocabulary",
+        "What it changes in a statement"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/carry-text/README.md"
+    },
+    {
+      "path": "antt/tools/invisible-characters/README.md",
+      "title": "tools/invisible-characters",
+      "category": "antt",
+      "headings": [
+        "What is in the table",
+        "Where the data comes from",
+        "Moving to a later Unicode version",
+        "What the table does not do"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/invisible-characters/README.md"
+    },
+    {
+      "path": "antt/tools/limit-ladder/README.md",
+      "title": "limit-ladder",
+      "category": "antt",
+      "headings": [
+        "What it is for",
+        "When to run it",
+        "How to run it",
+        "What fixtures runs",
+        "What choices runs",
+        "What projects runs",
+        "When a run is clean",
+        "The controls",
+        "The last line and the exit status",
+        "What it does not do"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/limit-ladder/README.md"
+    },
+    {
+      "path": "antt/tools/long-mismatches/README.md",
+      "title": "long-mismatches",
+      "category": "antt",
+      "headings": [
+        "Why",
+        "How to run it",
+        "The slips",
+        "What is kept",
+        "The truth",
+        "The measure",
+        "What a run gave",
+        "What it does not reach"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/long-mismatches/README.md"
+    },
+    {
+      "path": "antt/tools/match-faults/README.md",
+      "title": "match-faults",
+      "category": "antt",
+      "headings": [
+        "How to run it",
+        "The guards",
+        "The texts",
+        "The cells",
+        "The last line and the exit status",
+        "What the table says",
+        "How to add a fault"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/match-faults/README.md"
+    },
+    {
+      "path": "antt/tools/match-laws/README.md",
+      "title": "match-laws: the two laws of the compiler of matches, tried on generated texts",
+      "category": "antt",
+      "headings": [
+        "To run",
+        "Law 1 (law1/)",
+        "Law 2 (law2/)",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/match-laws/README.md"
+    },
+    {
+      "path": "antt/tools/own-library-paths/README.md",
+      "title": "own-library-paths",
+      "category": "antt",
+      "headings": [
+        "Why",
+        "How to run it",
+        "What it writes",
+        "Lines that want package.",
+        "What it does not reach",
+        "What stays short on purpose"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/own-library-paths/README.md"
+    },
+    {
+      "path": "antt/tools/paste-back/README.md",
+      "title": "paste-back",
+      "category": "antt",
+      "headings": [
+        "Why",
+        "How to run it",
+        "What a check is",
+        "The verdicts",
+        "The harness's own faults, and how they are told",
+        "The rows",
+        "How a comparison is read",
+        "What it cannot reach",
+        "Its own cases, --cases",
+        "The made-up texts, toy/",
+        "The base, and the older counts"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/paste-back/README.md"
+    },
+    {
+      "path": "antt/tools/recursion-audit/README.md",
+      "title": "recursion-audit",
+      "category": "antt",
+      "headings": [
+        "What it does",
+        "If it reddens your change",
+        "What it cannot see",
+        "Running it"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/recursion-audit/README.md"
+    },
+    {
+      "path": "antt/tools/second-reading/README.md",
+      "title": "A second reading",
+      "category": "antt",
+      "headings": [
+        "The flips",
+        "The lines",
+        "For a host",
+        "What it does not see"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/second-reading/README.md"
+    },
+    {
+      "path": "antt/tools/sketch-sweep/README.md",
+      "title": "sketch-sweep",
+      "category": "antt",
+      "headings": [
+        "What it is for",
+        "When to run it",
+        "How to run it",
+        "Several holes at once",
+        "How a clause is found",
+        "The last line and the exit status",
+        "The controls",
+        "Reading a DIFFERS",
+        "What it does not see"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/sketch-sweep/README.md"
+    },
+    {
+      "path": "antt/tools/statement-faults/README.md",
+      "title": "statement-faults",
+      "category": "antt",
+      "headings": [
+        "How to run it",
+        "The last line and the exit status",
+        "How it tells who saw a fault",
+        "The table",
+        "Reading a RED or a LOUD",
+        "When a fault no longer fits",
+        "Adding a fault or a text"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/statement-faults/README.md"
+    },
+    {
+      "path": "rattle/README.md",
+      "title": "Rattle",
+      "category": "rattle",
+      "headings": [
+        "How it works",
+        "Bootstrapping",
+        "Limitations",
+        "Getting started",
+        "Building without proofs",
+        "Building from source",
+        "Testing",
+        "Layout"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md"
+    },
+    {
+      "path": "rattle/RELATED_WORK.md",
+      "title": "Related work",
+      "category": "rattle",
+      "headings": [
+        "compiler/base",
+        "compiler/encoding",
+        "compiler/syntax",
+        "compiler/syntax/expand",
+        "compiler/backend/passes/quick-specialize and compiler/backend/codegen/quick",
+        "compiler/backend/codegen/optimizing",
+        "compiler/pool",
+        "compiler/engine",
+        "logic/semantics",
+        "compiler/backend/refinement",
+        "compiler/body",
+        "logic/sep, logic/types and logic/contracts, and their definitions",
+        "compiler/interpreter",
+        "compiler/backend/abi/layout",
+        "compiler/borrowck",
+        "compiler/elaborate",
+        "compiler/backend/x86/assembler and compiler/backend/codegen/baseline",
+        "compiler/backend/link and compiler/backend/runtime",
+        "compiler/backend/abi/tables",
+        "compiler/proving/derivation",
+        "examples/ray_tracer",
+        "examples/rounding",
+        "Tests and benchmarks",
+        "compiler/traits",
+        "compiler/typeck",
+        "compiler/driver",
+        "tools/format",
+        "tools/tracer",
+        "tools/frames",
+        "library/core",
+        "library/os",
+        "library/heap",
+        "library/std"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/RELATED_WORK.md"
+    },
+    {
+      "path": "rattle/bootstrap/BACKEND.md",
+      "title": "Bootstrapping",
+      "category": "rattle",
+      "headings": [
+        "The theorem",
+        "How it stays small",
+        "What it leaves out",
+        "What is trusted"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bootstrap/BACKEND.md"
+    },
+    {
+      "path": "rattle/bootstrap/README.md",
+      "title": "Bootstrapping",
+      "category": "rattle",
+      "headings": [
+        "Stages",
+        "Rechecking proofs",
+        "What is trusted"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bootstrap/README.md"
+    },
+    {
+      "path": "rattle/bootstrap/mounts/README.md",
+      "title": "Mounts",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bootstrap/mounts/README.md"
+    },
+    {
+      "path": "rattle/bootstrap/notices.md",
+      "title": "Notices for the rattle executable",
+      "category": "rattle",
+      "headings": [
+        "Crates"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bootstrap/notices.md"
+    },
+    {
+      "path": "rattle/bootstrap/recheck/README.md",
+      "title": "Rechecking a verdict",
+      "category": "rattle",
+      "headings": [
+        "From source to a proved compiler",
+        "What is trusted",
+        "What a compiler's claim leaves out"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bootstrap/recheck/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/README.md",
+      "title": "The backend",
+      "category": "rattle",
+      "headings": [
+        "Choosing a preset",
+        "Steps",
+        "In one process",
+        "Stack",
+        "O3",
+        "Unproved tests"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/abi/ffi/README.md",
+      "title": "Calling C and Rust",
+      "category": "rattle",
+      "headings": [
+        "C",
+        "Callbacks and exports",
+        "Rust",
+        "Building",
+        "With a verdict",
+        "Writing an axiom",
+        "A library",
+        "Calls from foreign code",
+        "Rattle",
+        "What is proved"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/abi/ffi/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/abi/tables/README.md",
+      "title": "Tables at run time",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Why the runtime isn't in Rattle",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/abi/tables/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/build/README.md",
+      "title": "Building an executable",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/build/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/build/objects/README.md",
+      "title": "Objects",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "How it differs from specializing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/build/objects/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/baseline/README.md",
+      "title": "The baseline generator",
+      "category": "rattle",
+      "headings": [
+        "What is proved",
+        "What it refuses",
+        "What its code does as it starts"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/baseline/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/common/interface/README.md",
+      "title": "What O3 proves",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/common/interface/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/optimizing/README.md",
+      "title": "O3",
+      "category": "rattle",
+      "headings": [
+        "What is proved",
+        "What it leaves to the baseline generator",
+        "Speed",
+        "Origin"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/optimizing/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/optimizing/passes/README.md",
+      "title": "The optimizer's passes",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "The crates, roughly in the order in which they run",
+        "Words",
+        "Choices"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/optimizing/passes/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/optimizing/passes/simplify/README.md",
+      "title": "simplify",
+      "category": "rattle",
+      "headings": [
+        "The order",
+        "Passes with usual names",
+        "The walk's rules"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/optimizing/passes/simplify/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/optimizing/passes/vector/README.md",
+      "title": "The loop vectorizer",
+      "category": "rattle",
+      "headings": [
+        "Stages",
+        "What it leaves",
+        "Words"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/optimizing/passes/vector/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/codegen/quick/README.md",
+      "title": "The quick backend",
+      "category": "rattle",
+      "headings": [
+        "Vectors",
+        "What is proved"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/quick/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/atomics/README.md",
+      "title": "Plain accesses in a program with one thread",
+      "category": "rattle",
+      "headings": [
+        "What a pass has to ensure",
+        "The theorems",
+        "The proof"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/atomics/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/optimize/README.md",
+      "title": "The MIR optimizer",
+      "category": "rattle",
+      "headings": [
+        "Steps",
+        "Passes",
+        "Inlining under the compiler's theorem",
+        "What an inliner has to ensure",
+        "The theorems",
+        "Other passes"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/optimize/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/prune/README.md",
+      "title": "Dropping what main can't reach",
+      "category": "rattle",
+      "headings": [
+        "What goes",
+        "The theorems",
+        "The proof"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/prune/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/quick-specialize/README.md",
+      "title": "The specializer",
+      "category": "rattle",
+      "headings": [
+        "Fuel",
+        "What is proved"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/quick-specialize/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/recursion/README.md",
+      "title": "Recursion to a loop",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What to read",
+        "Limits",
+        "Origin"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/recursion/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/passes/statics/README.md",
+      "title": "Loads of read-only statics",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What to read",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/passes/statics/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/refinement/DETAILS.md",
+      "title": "What the compiler proves",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "What is assumed",
+        "Limits",
+        "From a contract to the process",
+        "The proof"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/DETAILS.md"
+    },
+    {
+      "path": "rattle/compiler/backend/refinement/README.md",
+      "title": "What the compiler proves",
+      "category": "rattle",
+      "headings": [
+        "The theorem",
+        "Limits",
+        "What is assumed",
+        "Reading order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/refinement/function/README.md",
+      "title": "What a backend proves",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "How each feature fits",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/function/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/refinement/model/README.md",
+      "title": "Lemmas about the x86 model",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/model/README.md"
+    },
+    {
+      "path": "rattle/compiler/backend/refinement/x86/README.md",
+      "title": "x86-64",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/x86/README.md"
+    },
+    {
+      "path": "rattle/compiler/body/README.md",
+      "title": "Typed bodies",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "How source is written",
+        "Not here yet"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/body/README.md"
+    },
+    {
+      "path": "rattle/compiler/borrowck/README.md",
+      "title": "The borrow checker",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Corner cases",
+        "Ids",
+        "Ill-formed input",
+        "Testing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/borrowck/README.md"
+    },
+    {
+      "path": "rattle/compiler/driver/tests/collisions/README.md",
+      "title": "Hash collisions",
+      "category": "rattle",
+      "headings": [
+        "The programs"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/driver/tests/collisions/README.md"
+    },
+    {
+      "path": "rattle/compiler/interpreter/README.md",
+      "title": "An interpreter for MIR",
+      "category": "rattle",
+      "headings": [
+        "Reading it beside the semantics",
+        "What it doesn't explore",
+        "Where it differs",
+        "Computing a constant",
+        "Its own limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/interpreter/README.md"
+    },
+    {
+      "path": "rattle/compiler/known/README.md",
+      "title": "What is known of a crate",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/known/README.md"
+    },
+    {
+      "path": "rattle/compiler/lemmas/README.md",
+      "title": "Lemmas",
+      "category": "rattle",
+      "headings": [
+        "Values",
+        "Processors",
+        "What mentions a crate"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/lemmas/README.md"
+    },
+    {
+      "path": "rattle/compiler/lower/README.md",
+      "title": "Lowering",
+      "category": "rattle",
+      "headings": [
+        "What the proofs don't show"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/lower/README.md"
+    },
+    {
+      "path": "rattle/compiler/proving/derivation/README.md",
+      "title": "Derivations",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Goals",
+        "Answers",
+        "What a goal knows",
+        "A closure's inferred contract",
+        "Macros",
+        "When you prove by hand"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/proving/derivation/README.md"
+    },
+    {
+      "path": "rattle/compiler/proving/levels/README.md",
+      "title": "Levels in bodies",
+      "category": "rattle",
+      "headings": [
+        "Rules"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/proving/levels/README.md"
+    },
+    {
+      "path": "rattle/compiler/proving/proof-terms/README.md",
+      "title": "Proof terms",
+      "category": "rattle",
+      "headings": [
+        "What it writes",
+        "Big ideas",
+        "Where things are",
+        "What is tested",
+        "Checked operators",
+        "A sum of lengths",
+        "A static that holds a cell",
+        "A struct of one integer",
+        "Specs that change the account",
+        "Where a lock can't have a level",
+        "What is unsupported",
+        "Bounds and closures",
+        "Constants and statics",
+        "Calling through a dyn",
+        "Making a dyn",
+        "Borrows",
+        "Function pointers",
+        "Types",
+        "Async functions",
+        "Thread locals",
+        "Locks",
+        "Invariants",
+        "Upcasts",
+        "Generic associated types",
+        "Pins",
+        "Starred clauses and proofs by hand",
+        "Picks",
+        "What gets \"compiler bug\""
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/proving/proof-terms/README.md"
+    },
+    {
+      "path": "rattle/compiler/proving/statements/README.md",
+      "title": "Contracts",
+      "category": "rattle",
+      "headings": [
+        "Naming the other clauses",
+        "What a call may do",
+        "A module's limit",
+        "The spec that each word means",
+        "A thread's account",
+        "Derived drops",
+        "Words that aren't a spec",
+        "A trait's methods",
+        "Bounds",
+        "What a dyn's trait may mention",
+        "Lifetimes",
+        "Total function pointers",
+        "Total calls through a dyn",
+        "A trait's generic members",
+        "A returned impl Trait",
+        "A method that returns impl Trait or is async",
+        "Levels",
+        "The order of fields",
+        "Clones",
+        "Defaults",
+        "Derived Debug",
+        "Members that an impl leaves out",
+        "Fields that take a part of a bound",
+        "Fields and methods whose types have ghost parameters",
+        "Derived comparisons and hashes",
+        "Invariants",
+        "A type's facts",
+        "Constants and statics",
+        "A trait's constants",
+        "Const parameters",
+        "A usize's width",
+        "Thread locals that are alive",
+        "main's lock limit",
+        "Recursive types",
+        "Cells and locks",
+        "Types and levels",
+        "A type that holds a modeled type",
+        "Hidden parts",
+        "A type and a variant with one name",
+        "The prelude",
+        "Imports",
+        "main",
+        "Closures",
+        "Unsupported items",
+        "Internal errors"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/proving/statements/README.md"
+    },
+    {
+      "path": "rattle/compiler/syntax/README.md",
+      "title": "Syntax",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/syntax/README.md"
+    },
+    {
+      "path": "rattle/compiler/types/README.md",
+      "title": "Types",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Limits of generic associated types",
+        "Limits of associated types under a for<..>",
+        "What is proved"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/types/README.md"
+    },
+    {
+      "path": "rattle/docs/BY_HAND.md",
+      "title": "A proof by hand",
+      "category": "rattle",
+      "headings": [
+        "Assertions and formulas",
+        "The goal",
+        "The script",
+        "Reading a goal",
+        "Arguments and clauses",
+        "Calling a function",
+        "Borrows",
+        "Reading through a &",
+        "Writing through a &mut",
+        "Returning a loan",
+        "One block",
+        "A type that owns raw memory",
+        "An atomic",
+        "Where the lemmas are",
+        "What has no tool yet"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/BY_HAND.md"
+    },
+    {
+      "path": "rattle/docs/GUIDE.md",
+      "title": "A guide to Rattle",
+      "category": "rattle",
+      "headings": [
+        "Setting up a crate",
+        "Starting without proofs",
+        "Contracts",
+        "Invariants and models",
+        "Proofs",
+        "Axioms",
+        "The language",
+        "Operators need proofs",
+        "Types are linear unless they implement Drop",
+        "Panics abort",
+        "Monomorphization is optional",
+        "Every type has a size",
+        "Threads",
+        "Pinning and async",
+        "SIMD",
+        "Other features",
+        "What is missing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+    },
+    {
+      "path": "rattle/docs/MACROS.md",
+      "title": "Contracts in macros",
+      "category": "rattle",
+      "headings": [
+        "What a $name means",
+        "What a macro can't do",
+        "Reading the result",
+        "A derive's helper attributes",
+        "Modules with files"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/MACROS.md"
+    },
+    {
+      "path": "rattle/docs/REFERENCE.md",
+      "title": "Rattle reference",
+      "category": "rattle",
+      "headings": [
+        "A crate",
+        "A rule's attributes",
+        "Starting with no proofs",
+        "Contracts",
+        "Imports",
+        "Each clause",
+        "Invariants and models",
+        "Empty slots and snapshots",
+        "Proofs",
+        "A loop",
+        "Axioms",
+        "The language",
+        "Operators need a proof",
+        "A type is linear unless it has Drop",
+        "A panic aborts",
+        "Generic code is compiled once",
+        "The compiler may give up",
+        "Every type has a size",
+        "Threads",
+        "Vectors",
+        "Other rules",
+        "What is missing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md"
+    },
+    {
+      "path": "rattle/docs/THREAT_MODEL.md",
+      "title": "Threat model",
+      "category": "rattle",
+      "headings": [
+        "What a verified build guarantees",
+        "What is trusted",
+        "The machine",
+        "With foreign code",
+        "With axioms in proofs",
+        "Known holes",
+        "Known bugs in the front end",
+        "Testing"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
+    },
+    {
+      "path": "rattle/docs/THREAT_MODEL_DETAILS.md",
+      "title": "Threat model",
+      "category": "rattle",
+      "headings": [
+        "What a proved build guarantees",
+        "What the compiler's own proofs say",
+        "With foreign code",
+        "With axioms in proofs",
+        "The adversary",
+        "Checking what a contract says",
+        "Contracts that mislead",
+        "What is trusted",
+        "The machine",
+        "What isn't claimed",
+        "Known holes",
+        "Known bugs in the front end",
+        "It silently runs other code than you would expect",
+        "Safe code can corrupt memory in an unproved build",
+        "Unsafe code can use freed memory where you wouldn't expect it",
+        "How it has been tested"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL_DETAILS.md"
+    },
+    {
+      "path": "rattle/examples/chunks/README.md",
+      "title": "Parallel work on chunks",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/chunks/README.md"
+    },
+    {
+      "path": "rattle/examples/exprc/README.md",
+      "title": "A Verified Compiler in Rattle",
+      "category": "rattle",
+      "headings": [
+        "The Top-Level Theorem",
+        "Connecting Rattle to AnTT",
+        "Connecting to the x86 Model",
+        "Structure of the Proof",
+        "What is Trusted"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/exprc/README.md"
+    },
+    {
+      "path": "rattle/examples/ray_tracer/README.md",
+      "title": "A Verified Ray Tracer",
+      "category": "rattle",
+      "headings": [
+        "The Top-Level Theorems",
+        "The Rendering Equation",
+        "The Specification",
+        "From the Rendering Equation to the Specification",
+        "Finding Bugs Through Formalization",
+        "From the Specification to the Implementations",
+        "Two Implementations",
+        "Verifying the Optimizations",
+        "Performance (preliminary)",
+        "Checking the Specification"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/ray_tracer/README.md"
+    },
+    {
+      "path": "rattle/examples/rounding/README.md",
+      "title": "Correctly rounded f32 functions",
+      "category": "rattle",
+      "headings": [
+        "The search"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/rounding/README.md"
+    },
+    {
+      "path": "rattle/examples/zlib/README.md",
+      "title": "A Verified zlib in Rattle",
+      "category": "rattle",
+      "headings": [
+        "The Top-Level Theorem",
+        "Three Implementations",
+        "The Algorithms",
+        "Inline Assembly",
+        "Performance (preliminary)",
+        "Connecting Rattle to AnTT",
+        "From Functions to Executables",
+        "What is Trusted",
+        "Origin"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/README.md"
+    },
+    {
+      "path": "rattle/examples/zlib/benchmark/README.md",
+      "title": "Benchmark",
+      "category": "rattle",
+      "headings": [
+        "Codecs",
+        "Method",
+        "Data",
+        "Results (preliminary)"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/benchmark/README.md"
+    },
+    {
+      "path": "rattle/library/alloc/README.md",
+      "title": "alloc",
+      "category": "rattle",
+      "headings": [
+        "Lemmas"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/alloc/README.md"
+    },
+    {
+      "path": "rattle/library/arena/README.md",
+      "title": "arena",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/arena/README.md"
+    },
+    {
+      "path": "rattle/library/bump/README.md",
+      "title": "bump",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/bump/README.md"
+    },
+    {
+      "path": "rattle/library/core/README.md",
+      "title": "core",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "It needs no operating system",
+        "Reading a contract",
+        "Arguments with no size",
+        "What isn't proved",
+        "Where things are",
+        "Rules and limits",
+        "Traits and types",
+        "Memory and atomics",
+        "Numbers",
+        "Slices and text",
+        "Iterators",
+        "Lemmas"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/core/README.md"
+    },
+    {
+      "path": "rattle/library/heap/README.md",
+      "title": "heap",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/heap/README.md"
+    },
+    {
+      "path": "rattle/library/os/README.md",
+      "title": "os",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What isn't proved"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/os/README.md"
+    },
+    {
+      "path": "rattle/library/std/README.md",
+      "title": "std",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What isn't proved",
+        "Rules and limits",
+        "Allocation and pointers",
+        "Formatting and text",
+        "IO, files and the process",
+        "Threads and locks",
+        "Collections",
+        "Lemmas"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/library/std/README.md"
+    },
+    {
+      "path": "rattle/logic/README.md",
+      "title": "Rattle's logic",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What to read",
+        "Tests",
+        "Limits",
+        "What would need a redesign",
+        "What IsCorrect doesn't say",
+        "Termination and deadlock",
+        "Crates and contracts",
+        "Types and the machine"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/README.md"
+    },
+    {
+      "path": "rattle/logic/assembly/README.md",
+      "title": "Assembly",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Writing one",
+        "Structs",
+        "AVX-512",
+        "The convention",
+        "Limits",
+        "Reading order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/assembly/README.md"
+    },
+    {
+      "path": "rattle/logic/checker/README.md",
+      "title": "The checker",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Drop flags",
+        "Proofs by hand",
+        "Lent fields",
+        "Elements",
+        "Locks and handles",
+        "Async functions",
+        "IO",
+        "Opening a dyn",
+        "Statics",
+        "Addresses",
+        "Two results",
+        "Checked operators",
+        "Boxes",
+        "Pins and receivers",
+        "Reading order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/checker/README.md"
+    },
+    {
+      "path": "rattle/logic/coroutines/README.md",
+      "title": "Coroutines",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/coroutines/README.md"
+    },
+    {
+      "path": "rattle/logic/foreign/README.md",
+      "title": "Foreign code",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/foreign/README.md"
+    },
+    {
+      "path": "rattle/logic/futures/README.md",
+      "title": "Futures",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/futures/README.md"
+    },
+    {
+      "path": "rattle/logic/guarantees/README.md",
+      "title": "What is proved of a program",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/guarantees/README.md"
+    },
+    {
+      "path": "rattle/logic/guarantees/typecheck/README.md",
+      "title": "MIR's type checker",
+      "category": "rattle",
+      "headings": [
+        "Not modeled"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/guarantees/typecheck/README.md"
+    },
+    {
+      "path": "rattle/logic/reordering/README.md",
+      "title": "Counting a close at its request",
+      "category": "rattle",
+      "headings": [
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/reordering/README.md"
+    },
+    {
+      "path": "rattle/logic/routines/README.md",
+      "title": "Routines",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/routines/README.md"
+    },
+    {
+      "path": "rattle/logic/semantics/README.md",
+      "title": "MIR's semantics",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order",
+        "Vectors",
+        "Details and limits",
+        "What no source lowers to yet",
+        "Not modeled"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/semantics/README.md"
+    },
+    {
+      "path": "rattle/logic/statements/README.md",
+      "title": "Statements",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "What to read",
+        "Words",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/statements/README.md"
+    },
+    {
+      "path": "rattle/logic/typing/README.md",
+      "title": "Typing rules",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Reading order"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/typing/README.md"
+    },
+    {
+      "path": "rattle/reference/README.md",
+      "title": "The front end's reference",
+      "category": "rattle",
+      "headings": [
+        "Reading it",
+        "AnTT for a Rattle programmer",
+        "What it doesn't check",
+        "Known faults",
+        "Programs with no verdict",
+        "Running it"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/README.md"
+    },
+    {
+      "path": "rattle/reference/RULES.md",
+      "title": "Some of Rattle's rules",
+      "category": "rattle",
+      "headings": [
+        "Drops",
+        "Types",
+        "Traits",
+        "Items",
+        "Operators"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/RULES.md"
+    },
+    {
+      "path": "rattle/reference/mounts/README.md",
+      "title": "Mounts",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/mounts/README.md"
+    },
+    {
+      "path": "rattle/reference/stage0/README.md",
+      "title": "Compiling from source with AnTT",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/stage0/README.md"
+    },
+    {
+      "path": "rattle/reference/tests/README.md",
+      "title": "The reference's tests",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/tests/README.md"
+    },
+    {
+      "path": "rattle/tests/dialect/README.md",
+      "title": "The Rust dialect",
+      "category": "rattle",
+      "headings": [
+        ".rs files",
+        "Conditions",
+        "Older editions",
+        "Settings",
+        "Comparisons",
+        "What has no size",
+        "Gotchas in lookup",
+        "Macros",
+        "What still needs a proof",
+        "Why operations are rewritten after type checking",
+        "Limits",
+        "The tests"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/dialect/README.md"
+    },
+    {
+      "path": "rattle/tests/first_programs/README.md",
+      "title": "First programs",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/first_programs/README.md"
+    },
+    {
+      "path": "rattle/tests/language/README.md",
+      "title": "Tests of the language",
+      "category": "rattle",
+      "headings": [
+        "A dyn's hidden type",
+        "Const parameters",
+        "Constants"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/language/README.md"
+    },
+    {
+      "path": "rattle/tests/programs/README.md",
+      "title": "The programs",
+      "category": "rattle",
+      "headings": [
+        "What main's contract claims",
+        "What is trusted",
+        "What the claims don't say"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/README.md"
+    },
+    {
+      "path": "rattle/tests/programs/orders/README.md",
+      "title": "Named impls",
+      "category": "rattle",
+      "headings": [
+        "Declaring",
+        "Using",
+        "Types",
+        "Not supported"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/orders/README.md"
+    },
+    {
+      "path": "rattle/tests/random/README.md",
+      "title": "Random programs",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/random/README.md"
+    },
+    {
+      "path": "rattle/tests/runner/README.md",
+      "title": "Running tests",
+      "category": "rattle",
+      "headings": [
+        "Tests are proved",
+        "Tests that do IO",
+        "Tests don't ship",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/runner/README.md"
+    },
+    {
+      "path": "rattle/third_party/bincode/LICENSE.md",
+      "title": "bincode LICENSE",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/bincode/LICENSE.md"
+    },
+    {
+      "path": "rattle/third_party/miniz_oxide/LICENSE-APACHE.md",
+      "title": "miniz_oxide LICENSE-APACHE",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/miniz_oxide/LICENSE-APACHE.md"
+    },
+    {
+      "path": "rattle/third_party/miniz_oxide/LICENSE-MIT.md",
+      "title": "miniz_oxide LICENSE-MIT",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/miniz_oxide/LICENSE-MIT.md"
+    },
+    {
+      "path": "rattle/third_party/miniz_oxide/LICENSE-ZLIB.md",
+      "title": "miniz_oxide LICENSE-ZLIB",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/miniz_oxide/LICENSE-ZLIB.md"
+    },
+    {
+      "path": "rattle/third_party/tinyvec/LICENSE-APACHE.md",
+      "title": "tinyvec LICENSE-APACHE",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/tinyvec/LICENSE-APACHE.md"
+    },
+    {
+      "path": "rattle/third_party/tinyvec/LICENSE-MIT.md",
+      "title": "tinyvec LICENSE-MIT",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/tinyvec/LICENSE-MIT.md"
+    },
+    {
+      "path": "rattle/third_party/tinyvec/LICENSE-ZLIB.md",
+      "title": "tinyvec LICENSE-ZLIB",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/tinyvec/LICENSE-ZLIB.md"
+    },
+    {
+      "path": "rattle/third_party/zlib-ng/LICENSE.md",
+      "title": "zlib-ng LICENSE",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/third_party/zlib-ng/LICENSE.md"
+    },
+    {
+      "path": "rattle/tools/float-constants/README.md",
+      "title": "Float constants",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/float-constants/README.md"
+    },
+    {
+      "path": "rattle/tools/format/README.md",
+      "title": "Format",
+      "category": "rattle",
+      "headings": [
+        "Big ideas",
+        "Known limits",
+        "What it leaves, and how it breaks lines"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/format/README.md"
+    },
+    {
+      "path": "rattle/tools/frames/README.md",
+      "title": "Inlined frames",
+      "category": "rattle",
+      "headings": [
+        "How it works",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/frames/README.md"
+    },
+    {
+      "path": "rattle/tools/profile/README.md",
+      "title": "Remaking the compiler's profile",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/profile/README.md"
+    },
+    {
+      "path": "rattle/tools/stack-depth/README.md",
+      "title": "Stack depth",
+      "category": "rattle",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/stack-depth/README.md"
+    },
+    {
+      "path": "rattle/tools/tracer/README.md",
+      "title": "The tracer",
+      "category": "rattle",
+      "headings": [
+        "The report",
+        "Probes",
+        "Costs",
+        "Limits"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tools/tracer/README.md"
+    },
+    {
+      "path": "skills/antt/SKILL.md",
+      "title": "AnTT",
+      "category": "skills",
+      "headings": [
+        "Project and loop",
+        "A worked file",
+        "Definitions are shut",
+        "Two kinds of ℕ",
+        "Habits to drop",
+        "Which tactic",
+        "Finding a lemma",
+        "Common errors",
+        "At a limit",
+        "Where to read more"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md"
+    },
+    {
+      "path": "skills/rattle/SKILL.md",
+      "title": "Writing and proving Rattle",
+      "category": "skills",
+      "headings": [
+        "The loop",
+        "A whole crate",
+        "How clauses see values",
+        "Invariants",
+        "Answering goals",
+        "Rust habits that fail",
+        "What to copy",
+        "Where to read more"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md"
+    },
+    {
+      "path": "skills/rattle/references/errors.md",
+      "title": "Messages and open goals",
+      "category": "skills",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/references/errors.md"
+    },
+    {
+      "path": "skills/rattle/references/large.md",
+      "title": "From a simple spec to a fast, proved program",
+      "category": "skills",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/references/large.md"
+    },
+    {
+      "path": "skills/rattle/references/lemmas.md",
+      "title": "Lemmas to import",
+      "category": "skills",
+      "headings": [
+        "native.List",
+        "Rattle.core.specs.Lemmas.Unsafe.Elements",
+        "Rattle.core.specs.Lemmas.Lists",
+        "std.List",
+        "Numbers and bits",
+        "Floats",
+        "The library's own"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/references/lemmas.md"
+    },
+    {
+      "path": "x86-model/README.md",
+      "title": "x86-model",
+      "category": "x86-model",
+      "headings": [
+        "Building",
+        "Demo",
+        "Validation"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/README.md"
+    },
+    {
+      "path": "x86-model/x86-demo/README.md",
+      "title": "A verified compiler",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-demo/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/README.md",
+      "title": "Examples",
+      "category": "x86-model",
+      "headings": [
+        "What runs on the model",
+        "What a run shows",
+        "What you need"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/doom/README.md",
+      "title": "Doom",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/doom/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/gcc/README.md",
+      "title": "GCC builds a ray tracer",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/gcc/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/java/README.md",
+      "title": "Java",
+      "category": "x86-model",
+      "headings": [
+        "What it exercises",
+        "Code that changes while it runs",
+        "Not on the model"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/java/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/kvm/README.md",
+      "title": "KVM",
+      "category": "x86-model",
+      "headings": [
+        "What it exercises",
+        "Not on the model"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/kvm/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/lean/README.md",
+      "title": "Lean",
+      "category": "x86-model",
+      "headings": [
+        "What it exercises",
+        "Not on the model"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/lean/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/linux/README.md",
+      "title": "Linux boots",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/linux/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/nginx/README.md",
+      "title": "nginx",
+      "category": "x86-model",
+      "headings": [
+        "What it exercises",
+        "Not on the model"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/nginx/README.md"
+    },
+    {
+      "path": "x86-model/x86-examples/python/README.md",
+      "title": "CPython and NumPy",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-examples/python/README.md"
+    },
+    {
+      "path": "x86-model/x86-run/README.md",
+      "title": "Running binaries on the model",
+      "category": "x86-model",
+      "headings": [
+        "What is proved",
+        "What is trusted",
+        "The host shim"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-run/README.md"
+    },
+    {
+      "path": "x86-model/x86-run/docs/BOOT.md",
+      "title": "Booting a kernel",
+      "category": "x86-model",
+      "headings": [
+        "The board",
+        "Engines",
+        "What is proved",
+        "What is trusted or assumed"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-run/docs/BOOT.md"
+    },
+    {
+      "path": "x86-model/x86-run/docs/DETAILS.md",
+      "title": "Details of a run",
+      "category": "x86-model",
+      "headings": [
+        "What the runner chooses",
+        "What the guest can reach",
+        "Main differences from a native run"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-run/docs/DETAILS.md"
+    },
+    {
+      "path": "x86-model/x86-user/README.md",
+      "title": "User programs on the x86 model",
+      "category": "x86-model",
+      "headings": [
+        "Reading order",
+        "The world and the allocator",
+        "Statements about a file",
+        "Several processes",
+        "What a system must match"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-user/README.md"
+    },
+    {
+      "path": "x86-model/x86-user/antt/README.md",
+      "title": "The antt version",
+      "category": "x86-model",
+      "headings": [],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-user/antt/README.md"
+    },
+    {
+      "path": "x86-model/x86-user/docs/CLAIM.md",
+      "title": "What a system must match",
+      "category": "x86-model",
+      "headings": [
+        "Details",
+        "Terms",
+        "Ends",
+        "What a real run shows",
+        "Choice and picks",
+        "Calls",
+        "Instructions",
+        "Samples",
+        "Signals and interruptions",
+        "Processes",
+        "Mapped files",
+        "Undefined acts",
+        "Assumptions",
+        "Fairness",
+        "Matching",
+        "Linux itself"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-user/docs/CLAIM.md"
+    },
+    {
+      "path": "x86-model/x86-user/docs/COVERAGE.md",
+      "title": "What is not covered",
+      "category": "x86-model",
+      "headings": [
+        "Files that are not loadable",
+        "Programs that are not Defined",
+        "Code",
+        "Calls",
+        "Arguments",
+        "Pinned buffers",
+        "Pages",
+        "Advice",
+        "The main stack",
+        "Mapped files",
+        "Signals",
+        "Threads and processes",
+        "Futexes",
+        "Seccomp filters",
+        "The vDSO",
+        "Covered, with weak promises",
+        "Memory",
+        "Processes",
+        "The world",
+        "Progress"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86-user/docs/COVERAGE.md"
+    },
+    {
+      "path": "x86-model/x86/README.md",
+      "title": "An x86 machine model",
+      "category": "x86-model",
+      "headings": [
+        "Theorems",
+        "Reading order",
+        "Build and use",
+        "Glossary",
+        "Related work",
+        "Sources"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/README.md"
+    },
+    {
+      "path": "x86-model/x86/antt/README.md",
+      "title": "The AnTT version",
+      "category": "x86-model",
+      "headings": [
+        "Logic",
+        "Names",
+        "Files"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/antt/README.md"
+    },
+    {
+      "path": "x86-model/x86/docs/CLAIM.md",
+      "title": "What the model claims",
+      "category": "x86-model",
+      "headings": [
+        "Main limits",
+        "Map",
+        "Details",
+        "Statement",
+        "Scope",
+        "Levels of evidence",
+        "What software relies on",
+        "Open results",
+        "Orders that measured chips keep",
+        "Narrowings",
+        "Linux",
+        "Assumptions",
+        "Accesses",
+        "Paging",
+        "Code",
+        "System registers",
+        "Start",
+        "Platform",
+        "Hypervisor",
+        "Stuck user code",
+        "Errata"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/CLAIM.md"
+    },
+    {
+      "path": "x86-model/x86/docs/COVERAGE.md",
+      "title": "What the model covers",
+      "category": "x86-model",
+      "headings": [
+        "Modelled",
+        "Stuck",
+        "Looser than a manual",
+        "Narrower than a manual",
+        "Encodings",
+        "Approximations and x87",
+        "Vector instructions",
+        "Operands and faults",
+        "Debug traps",
+        "Segments and tasks",
+        "Control-flow enforcement",
+        "The APIC",
+        "AVX10.2",
+        "APX",
+        "Other extensions, barely or not run on a processor",
+        "Kernel code"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/COVERAGE.md"
+    },
+    {
+      "path": "x86-model/x86/docs/ERRATA.md",
+      "title": "Errata that are left out",
+      "category": "x86-model",
+      "headings": [
+        "With a workaround",
+        "Without one",
+        "Sources"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/ERRATA.md"
+    },
+    {
+      "path": "x86-model/x86/docs/GUESTS.md",
+      "title": "Virtual machines",
+      "category": "x86-model",
+      "headings": [
+        "Assumptions",
+        "Not run on chips, or little",
+        "Beyond the manuals",
+        "Open results that software relies on",
+        "What a proof about KVM must still assume",
+        "Looser than a manual"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/GUESTS.md"
+    },
+    {
+      "path": "x86-model/x86/docs/MEMORY.md",
+      "title": "Where x86 departs from TSO",
+      "category": "x86-model",
+      "headings": [
+        "Plain x86-TSO",
+        "Conventions",
+        "Summary",
+        "A. One access may not be one event",
+        "1. Atomic accesses",
+        "2. Torn pieces",
+        "3. Elements and lanes",
+        "4. Partial forwarding",
+        "5. Repeated loads",
+        "6. Repeated stores",
+        "7. Store coalescing",
+        "B. One instruction, several accesses",
+        "8. Order inside an instruction",
+        "9. Overlapping scatter lanes",
+        "10. String stores",
+        "11. String loads",
+        "12. Optional accesses",
+        "13. Stores before a fault",
+        "C. Weakly ordered instructions",
+        "14. Non-temporal store order",
+        "15. Non-temporal store atomicity",
+        "16. Non-temporal store against a lock",
+        "17. Non-temporal loads",
+        "18. Direct stores",
+        "19. Cache flushes",
+        "20. One-vendor instructions",
+        "D. What empties the store buffer",
+        "21. SFENCE and LFENCE",
+        "22. MFENCE",
+        "23. Serializing instructions",
+        "24. WRPKRU",
+        "25. Control transfers that drain",
+        "26. MSR writes that do not serialize",
+        "27. Port input and output",
+        "28. Timestamps",
+        "29. Split locks",
+        "30. Transactions",
+        "31. Progress",
+        "E. Accesses the program did not write",
+        "32. Stale translations",
+        "33. Spurious page faults",
+        "34. Page walk order",
+        "35. Accessed and dirty flags",
+        "36. What invalidation clears",
+        "37. Self-modifying code",
+        "38. Cross-modifying code",
+        "39. System tables",
+        "F. Seen on hardware only",
+        "40. Aliased block copy",
+        "41. Instructions done in parts",
+        "42. Waking from MWAIT",
+        "G. Memory types (not modelled)",
+        "No difference in the manuals"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/MEMORY.md"
+    },
+    {
+      "path": "x86-model/x86/docs/THEOREMS.md",
+      "title": "Limits of the theorems",
+      "category": "x86-model",
+      "headings": [
+        "Memory order",
+        "The encoder",
+        "Statements about runs"
+      ],
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/x86/docs/THEOREMS.md"
+    }
+  ]
+}

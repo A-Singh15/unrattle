@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+.unrattle/
+.env
+.DS_Store
+
+.cache/
+release/
+unrattle.bundle

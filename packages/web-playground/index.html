@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Unrattle · Rattle playground</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Cpath d='M6 7v10q0 9 6 9t6-9v-6q0-5-3-5t-3 5v6q0 9 6 9t6-9V7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+  <!--CSS-->
+</head>
+<body class="home">
+<header class="mast">
+  <button class="brand" id="home" aria-label="Unrattle home"><span class="logo" aria-hidden="true"></span>Unrattle</button>
+  <nav aria-label="Main">
+    <button id="playground" class="pill active" aria-current="page">Playground</button>
+    <button id="guide" class="pill">Start here</button>
+    <button id="examples" class="pill">Examples</button>
+    <button id="docs" class="pill">Reference</button>
+  </nav>
+  <div class="links">
+    <button id="quick" class="quick primary">Playground <i data-icon="out"></i></button>
+    <button id="cli" class="pill"><i data-icon="terminal"></i>CLI setup</button>
+    <a href="https://github.com/anthropics/rattle" target="_blank" rel="noreferrer" class="link" aria-label="Rattle on GitHub" title="Rattle on GitHub"><i data-icon="github"></i><span>GitHub</span><i data-icon="out"></i></a>
+  </div>
+</header>
+<div id="landing"></div>
+<div class="mobile" role="group" aria-label="Workspace pane">
+  <button data-show="lesson">Lessons</button>
+  <button data-show="code" class="on">Editor</button>
+  <button data-show="output">Output &amp; guide</button>
+</div>
+<main data-pane="code">
+  <aside class="lesson pane">
+    <div class="bar">
+      <button class="heading" id="curriculum"><i data-icon="book"></i>Lessons<i data-icon="down"></i></button>
+      <button id="progress" title="View course progress" aria-label="View course progress"><span></span><b></b><b></b><b></b></button>
+    </div>
+    <div class="reading scroll">
+      <div class="plate" aria-hidden="true"></div>
+      <div class="kicker" id="lesson-no"></div>
+      <h1 id="lesson-title"></h1>
+      <p id="body"></p>
+      <h2>Your task</h2>
+      <p id="task"></p>
+      <button id="load" class="secondary wide"><span>Load into editor</span><i data-icon="arrow"></i></button>
+      <details id="hint"><summary><i data-icon="bulb"></i><span>Show hint</span><i data-icon="down"></i></summary><p></p></details>
+    </div>
+    <div class="lesson-nav"><button id="prev"><i data-icon="left"></i>Previous</button><button id="next">Next lesson<i data-icon="right"></i></button></div>
+  </aside>
+  <section class="code pane" aria-label="Rattle editor">
+    <div class="bar">
+      <div class="file"><i data-icon="file"></i>main.rt</div>
+      <div class="tools">
+        <button id="reset" title="Restore original code" aria-label="Restore original code"><i data-icon="reset"></i></button>
+        <button id="copy" title="Copy code" aria-label="Copy code"><i data-icon="copy"></i></button>
+        <button id="download" title="Download main.rt" aria-label="Download main.rt"><i data-icon="download"></i></button>
+        <button id="run" class="primary"><i data-icon="play"></i>Run<kbd>⌘ ↵</kbd></button>
+      </div>
+    </div>
+    <div id="editor"></div>
+    <div class="code-foot">
+      <div class="symbols" aria-label="Insert AnTT symbols"><span>AnTT</span></div>
+      <span id="cursor">Ln 1, Col 1</span>
+    </div>
+  </section>
+  <aside class="output pane">
+    <section id="console" aria-label="Program output">
+      <div class="bar">
+        <h2 class="heading"><i data-icon="square"></i>Output</h2>
+        <button id="clear" title="Clear output" aria-label="Clear output"><i data-icon="trash"></i></button>
+      </div>
+      <div class="scroll" id="log" role="status" aria-live="polite"></div>
+    </section>
+    <section class="guide" aria-label="Unrattle Guide">
+      <div class="bar">
+        <h2 class="heading"><span class="sun" aria-hidden="true"></span>Unrattle Guide</h2>
+        <button id="newchat" title="Reset conversation" aria-label="Reset conversation"><i data-icon="renew"></i></button>
+      </div>
+      <div id="chat" class="scroll" role="log" aria-live="polite"></div>
+      <form id="ask">
+        <textarea rows="2" placeholder="Ask about your code…" aria-label="Ask the guide" maxlength="2048"></textarea>
+        <button type="submit" aria-label="Send question" disabled><i data-icon="up"></i></button>
+      </form>
+    </section>
+  </aside>
+</main>
+<footer>
+  <button id="mode"><i data-icon="monitor"></i>Local preview<i data-icon="info"></i></button>
+  <span id="save"></span>
+  <button id="keys"><i data-icon="keys"></i>Keyboard shortcuts</button>
+  <span class="version">Unrattle v0.1.0</span>
+</footer>
+<dialog aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<!--ARCHIVE-->
+<!--JS-->
+</body>
+</html>

@@ -1,0 +1,5 @@
+#[unconfined]
+fn main() {
+    let count: u8 = 255;
+    println!("{}", count);
+}

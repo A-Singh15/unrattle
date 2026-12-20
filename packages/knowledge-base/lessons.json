@@ -1,0 +1,32 @@
+[
+  {
+    "id": "01_hello_world",
+    "title": "Hello, Rattle!",
+    "summary": "Print your first line of text.",
+    "body": "Execution begins in `main`. The attribute `#[unconfined]` lets this function write to the console. The `println!` macro prints a line and adds a newline.\n\nRepair the missing punctuation in the macro call. Keep the greeting exactly as written, then run the program to see `Hello, Rattle!`.",
+    "hint": "Find the opening parenthesis after `println!`. Its matching `)` belongs between the closing quote and the semicolon.",
+    "starter": "#[unconfined]\nfn main() {\n    println!(\"Hello, Rattle!\";\n}\n",
+    "solution": "#[unconfined]\nfn main() {\n    println!(\"Hello, Rattle!\");\n}\n",
+    "expected": "Hello, Rattle!"
+  },
+  {
+    "id": "02_byte_limits",
+    "title": "The byte limit",
+    "summary": "Choose a value that fits in eight bits.",
+    "body": "A `let` binding gives a value a name. Here `count` has type `u8`, an unsigned integer with eight bits. Its 256 possible values start at zero.\n\nChange only the number so that `count` holds the largest possible byte. The `{}` in the format string prints its value.",
+    "hint": "Counting 256 values from zero ends at 255. Keep the `u8` annotation.",
+    "starter": "#[unconfined]\nfn main() {\n    let count: u8 = 256;\n    println!(\"{}\", count);\n}\n",
+    "solution": "#[unconfined]\nfn main() {\n    let count: u8 = 255;\n    println!(\"{}\", count);\n}\n",
+    "expected": "255"
+  },
+  {
+    "id": "03_contracts",
+    "title": "A safe increment",
+    "summary": "Meet a precondition at the call site.",
+    "body": "The caller must prove `requires { n < 255 }`. That leaves room for one more in a `u8`. The function promises `ensures { result ≡ n + 1 }` when it returns.\n\nEdit the argument to `next` so the program prints `255`. Keep both clauses intact. The preview checks this call. A native proof must cover every allowed input.",
+    "hint": "Work backward from the result. Which number plus one gives 255 and satisfies `n < 255`?",
+    "starter": "#[total]\npub fn next(n: u8) -> u8\n    requires { n < 255 }\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = next(255);\n    println!(\"{}\", answer);\n}\n",
+    "solution": "#[total]\npub fn next(n: u8) -> u8\n    requires { n < 255 }\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}\n\n#[unconfined]\nfn main() {\n    let answer: u8 = next(254);\n    println!(\"{}\", answer);\n}\n",
+    "expected": "255"
+  }
+]

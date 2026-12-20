@@ -1,0 +1,546 @@
+[
+  {
+    "id": "syntax-and-semantics",
+    "title": "Reading Rattle",
+    "path": "syntax-and-semantics.md",
+    "concepts": [
+      "syntax",
+      "types",
+      "ownership",
+      "borrowing",
+      "contracts",
+      "proofs",
+      "effects"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "AnTT",
+      "grammar",
+      "parameters",
+      "declaration",
+      "fn",
+      "let",
+      "struct",
+      "enum",
+      "reference",
+      "mutable",
+      "lifetime",
+      "Drop",
+      "Copy",
+      "linear",
+      "memory",
+      "requires",
+      "ensures",
+      "result",
+      "total",
+      "never_panics",
+      "unconfined",
+      "ghost",
+      "invariant",
+      "semantics"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md",
+    "preview": false
+  },
+  {
+    "id": "idioms-and-patterns",
+    "title": "Working through a Rattle goal",
+    "path": "idioms-and-patterns.md",
+    "concepts": [
+      "diagnostics",
+      "proof setup",
+      "verification",
+      "idioms",
+      "troubleshooting"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "errors",
+      "compiler",
+      "failed",
+      "goals",
+      "fixes",
+      "bazel",
+      "build",
+      "overflow_add",
+      "nonzero_div",
+      "in_bounds",
+      "returns",
+      "invariant_of",
+      "loan",
+      "borrowed",
+      "panic",
+      "requires",
+      "ensures",
+      "proof",
+      "tactics",
+      "default_tactic",
+      "Lib.antt"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/proving/derivation/README.md",
+    "preview": false
+  },
+  {
+    "id": "01_hello_world",
+    "title": "Hello, Rattle!",
+    "path": "examples/01_hello_world.rt",
+    "concepts": [
+      "entry point",
+      "console output",
+      "macros"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "hello",
+      "world",
+      "start",
+      "syntax",
+      "main",
+      "greeting",
+      "string",
+      "print",
+      "println",
+      "unconfined",
+      "IO",
+      "parentheses",
+      "punctuation"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
+    "preview": true
+  },
+  {
+    "id": "02_byte_limits",
+    "title": "The byte limit",
+    "path": "examples/02_byte_limits.rt",
+    "concepts": [
+      "bindings",
+      "unsigned integers",
+      "formatting"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "types",
+      "byte",
+      "unsigned",
+      "let",
+      "u8",
+      "range",
+      "literal",
+      "255",
+      "256",
+      "count",
+      "print",
+      "println",
+      "format"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#operators-need-proofs",
+    "preview": true
+  },
+  {
+    "id": "03_contracts",
+    "title": "A safe increment",
+    "path": "examples/03_contracts.rt",
+    "concepts": [
+      "preconditions",
+      "postconditions",
+      "arithmetic"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "contract",
+      "contracts",
+      "requires",
+      "ensures",
+      "result",
+      "total",
+      "next",
+      "add",
+      "increment",
+      "u8",
+      "overflow",
+      "caller",
+      "boundary",
+      "254",
+      "255",
+      "equality"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
+    "preview": true
+  },
+  {
+    "id": "04_local_proof",
+    "title": "Proving a sum fits",
+    "path": "examples/04_local_proof.rt",
+    "concepts": [
+      "local proofs",
+      "arithmetic",
+      "range bounds"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "prove",
+      "proof",
+      "lemma",
+      "obligation",
+      "double",
+      "addition",
+      "arithmetic",
+      "bound",
+      "u8",
+      "overflow",
+      "total",
+      "requires",
+      "ensures",
+      "127",
+      "128"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#proofs",
+    "preview": true
+  },
+  {
+    "id": "05_percentage",
+    "title": "A percentage with an invariant",
+    "path": "examples/05_percentage.rt",
+    "concepts": [
+      "data structures",
+      "models",
+      "invariants",
+      "borrowing"
+    ],
+    "difficulty": "advanced",
+    "keywords": [
+      "ghost",
+      "Drop",
+      "derive",
+      "struct",
+      "Percentage",
+      "Model",
+      "impl",
+      "constructor",
+      "accessor",
+      "self",
+      "now",
+      "reference",
+      "invariant",
+      "read",
+      "bound",
+      "proof",
+      "AnTT"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#invariants-and-models",
+    "preview": false
+  },
+  {
+    "id": "guide-01",
+    "title": "What Rattle checks",
+    "path": "guide/01-orientation.md",
+    "concepts": [
+      "orientation",
+      "workflow",
+      "specifications"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "intro",
+      "start",
+      "automation",
+      "Rattle",
+      "Unrattle",
+      "proof",
+      "preview",
+      "init",
+      "CLI",
+      "native"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
+    "preview": false
+  },
+  {
+    "id": "guide-02",
+    "title": "Print your first line",
+    "path": "guide/02-first-program.md",
+    "concepts": [
+      "first program",
+      "syntax",
+      "diagnostics"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "lesson",
+      "greeting",
+      "console",
+      "macro",
+      "println",
+      "parentheses",
+      "semicolon",
+      "main",
+      "unconfined"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md",
+    "preview": false
+  },
+  {
+    "id": "guide-03",
+    "title": "A byte and its owner",
+    "path": "guide/03-ownership.md",
+    "concepts": [
+      "types",
+      "ownership",
+      "borrowing"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "byte",
+      "u8",
+      "let",
+      "assignment",
+      "Copy",
+      "move",
+      "borrow",
+      "linear",
+      "Drop",
+      "shared",
+      "exclusive"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md",
+    "preview": false
+  },
+  {
+    "id": "guide-04",
+    "title": "Specify a safe increment",
+    "path": "guide/04-contracts.md",
+    "concepts": [
+      "precondition",
+      "postcondition",
+      "proof obligations"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "contracts",
+      "requires",
+      "ensures",
+      "increment",
+      "next",
+      "total",
+      "AnTT",
+      "equality",
+      "caller",
+      "overflow",
+      "boundary"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md",
+    "preview": false
+  },
+  {
+    "id": "guide-05",
+    "title": "From a local proof to a data invariant",
+    "path": "guide/05-proof-lab.md",
+    "concepts": [
+      "local proofs",
+      "AnTT",
+      "data invariants",
+      "models"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "prove",
+      "ghost",
+      "Percentage",
+      "double",
+      "constructor",
+      "default_tactic",
+      "overflow",
+      "goal",
+      "ℕ",
+      "in_range"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md",
+    "preview": false
+  },
+  {
+    "id": "guide-06",
+    "title": "Build and test with native Rattle",
+    "path": "guide/06-native.md",
+    "concepts": [
+      "toolchain setup",
+      "native verification",
+      "testing"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "install",
+      "Linux",
+      "AVX2",
+      "RATTLE_ROOT",
+      "Bazelisk",
+      "bootstrap",
+      "test",
+      "doctor",
+      "x86",
+      "requirements",
+      "build"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md",
+    "preview": false
+  },
+  {
+    "id": "guide-07",
+    "title": "Script a repeatable check",
+    "path": "guide/07-automation.md",
+    "concepts": [
+      "shell scripting",
+      "regression testing",
+      "automation"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "script",
+      "sh",
+      "exit status",
+      "CI",
+      "preview",
+      "verified-lib",
+      "standard output",
+      "example",
+      "native"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md",
+    "preview": false
+  },
+  {
+    "id": "guide-08",
+    "title": "Build two small regression tests",
+    "path": "guide/08-projects.md",
+    "concepts": [
+      "input and output",
+      "loop invariants",
+      "regression testing",
+      "error handling"
+    ],
+    "difficulty": "advanced",
+    "keywords": [
+      "project",
+      "cat",
+      "stream",
+      "buffer",
+      "partial write",
+      "bank",
+      "Rust dialect",
+      "transfer",
+      "balance",
+      "ledger",
+      "cmp",
+      "diff"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/cat/src/main.rt",
+    "preview": false
+  },
+  {
+    "id": "06_rack_budget",
+    "title": "Estimate a server rack’s power draw",
+    "path": "examples/06_rack_budget.rt",
+    "concepts": [
+      "power budget",
+      "integer multiplication",
+      "boundary tests"
+    ],
+    "difficulty": "beginner",
+    "keywords": [
+      "project",
+      "rack",
+      "servers",
+      "watts",
+      "load",
+      "budget",
+      "u16",
+      "overflow",
+      "comparison",
+      "requires",
+      "ensures",
+      "assert_eq",
+      "test"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#operators-need-proofs",
+    "preview": true
+  },
+  {
+    "id": "07_batches",
+    "title": "Group queued jobs into batches",
+    "path": "examples/07_batches.rt",
+    "concepts": [
+      "integer division",
+      "rounding up",
+      "compound postconditions"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "project",
+      "automation",
+      "workload",
+      "jobs",
+      "capacity",
+      "batches",
+      "queue",
+      "rounding",
+      "ceiling",
+      "division",
+      "u16",
+      "requires",
+      "ensures",
+      "boundary",
+      "test"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
+    "preview": true
+  },
+  {
+    "id": "guide-09",
+    "title": "Plan a rack and a test queue",
+    "path": "guide/09-capstone.md",
+    "concepts": [
+      "automation",
+      "projects",
+      "capacity planning",
+      "boundary tests"
+    ],
+    "difficulty": "intermediate",
+    "keywords": [
+      "batch",
+      "jobs",
+      "rack",
+      "budget",
+      "load",
+      "servers",
+      "example",
+      "practical"
+    ],
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts",
+    "preview": false
+  },
+  {
+    "id": "rattle-in-depth",
+    "title": "Rattle from source to executable",
+    "path": "rattle-in-depth.md",
+    "concepts": [
+      "compiler",
+      "verification",
+      "trust",
+      "proofs"
+    ],
+    "keywords": [
+      "bootstrap",
+      "MIR",
+      "Rust",
+      "backend",
+      "borrowing",
+      "axioms",
+      "concurrency",
+      "research",
+      "machine",
+      "architecture"
+    ],
+    "difficulty": "advanced",
+    "source": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
+    "preview": false
+  }
+]

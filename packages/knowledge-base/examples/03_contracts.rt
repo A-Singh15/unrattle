@@ -1,0 +1,13 @@
+#[total]
+pub fn next(n: u8) -> u8
+    requires { n < 255 }
+    ensures { result ≡ n + 1 }
+{
+    n + 1
+}
+
+#[unconfined]
+fn main() {
+    let answer: u8 = next(254);
+    println!("{}", answer);
+}

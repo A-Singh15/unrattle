@@ -1,0 +1,27 @@
+// Estimate one rack of identical servers. All powers are in watts.
+// The contract uses mathematical numbers. The product in the body must fit u16.
+#[total]
+pub fn rack_watts(servers: u16, watts_each: u16) -> u16
+    requires { servers * watts_each ≤ 65535 }
+    ensures { result ≡ servers * watts_each }
+{
+    servers * watts_each
+}
+
+#[unconfined]
+fn main() {
+    let budget: u16 = 6000;
+    let load: u16 = rack_watts(12, 450);
+    // Equality counts as within budget. Try changing 12 to 14.
+    println!("{} W of {} W", load, budget);
+    println!("Within budget? {}", load <= budget);
+}
+
+#[test]
+fn rack_boundaries() {
+    assert_eq!(rack_watts(0, 450), 0);
+    assert_eq!(rack_watts(12, 500), 6000);
+    assert!(rack_watts(13, 500) > 6000);
+    // This product reaches the largest u16 exactly.
+    assert_eq!(rack_watts(255, 257), 65535);
+}

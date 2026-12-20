@@ -1,0 +1,44 @@
+{
+  "name": "unrattle",
+  "version": "0.1.0",
+  "description": "An offline learning workbench and Bazel companion for the Rattle research language",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "unrattle": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "scripts/verify-container.sh",
+    "scripts/VERIFIER.md",
+    "packages/agent/README.md",
+    "packages/knowledge-base/*.md",
+    "packages/knowledge-base/examples",
+    "packages/knowledge-base/guide",
+    "packages/knowledge-base/*.json",
+    "REACT-BITS-LICENSE.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "start": "node dist/cli.mjs web",
+    "dev": "npm run build && npm start",
+    "cli": "node dist/cli.mjs",
+    "prepack": "npm run typecheck && npm run build",
+    "test:browser": "node tests/browser.cjs",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "esbuild": "^0.27.0",
+    "typescript": "5.9.3"
+  },
+  "private": true
+}

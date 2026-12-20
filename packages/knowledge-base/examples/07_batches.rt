@@ -1,0 +1,26 @@
+// Each test run handles up to eight jobs. A partial run still takes one batch.
+// Require space for the rounding adjustment of seven before integer division.
+#[total]
+pub fn batches(jobs: u16) -> u16
+    requires { jobs ≤ 65528 }
+    ensures { (jobs ≤ result * 8) × (result * 8 < jobs + 8) }
+{
+    // The contract says every job fits and fewer than eight slots go unused.
+    (jobs + 7) / 8
+}
+
+#[unconfined]
+fn main() {
+    let jobs: u16 = 19;
+    let runs: u16 = batches(jobs);
+    println!("{} jobs need {} batches", jobs, runs);
+}
+
+#[test]
+fn batch_boundaries() {
+    assert_eq!(batches(0), 0);
+    assert_eq!(batches(1), 1);
+    assert_eq!(batches(8), 1);
+    assert_eq!(batches(9), 2);
+    assert_eq!(batches(65528), 8191);
+}

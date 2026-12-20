@@ -1,0 +1,14 @@
+#[total]
+pub fn double(n: u8) -> u8
+    requires { n < 128 }
+    ensures { result ≡ n + n }
+{
+    prove! { n + n < 256 };
+    n + n
+}
+
+#[unconfined]
+fn main() {
+    let answer: u8 = double(127);
+    println!("{}", answer);
+}

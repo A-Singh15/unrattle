@@ -1,0 +1,39 @@
+// Native Rattle. Enable the default tactic in proofs/Lib.antt.
+// The model exposes the percentage while keeping its representation private.
+use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Percentage {
+    value: u8,
+    ghost in_range: { value < 101 },
+}
+
+impl Model for Percentage {
+    ghost Value = { ℕ };
+    ghost Percentage = { λ value. value };
+}
+
+impl Percentage {
+    #[total]
+    pub fn new(value: u8) -> Percentage
+        requires { value < 101 }
+        ensures { result ≡ value }
+    {
+        Percentage { value }
+    }
+
+    #[total]
+    pub fn read(&self) -> u8
+        ensures { result ≡ self.now }
+    {
+        self.value
+    }
+}
+
+#[unconfined]
+fn main() {
+    let level = Percentage::new(90);
+    let reading = level.read();
+    prove! { reading ≡ 90 };
+    println!("{}%", reading);
+}
