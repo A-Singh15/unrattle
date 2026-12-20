@@ -129,6 +129,14 @@ From the extracted source release or a clean Git checkout, run `sh scripts/publi
 
 The test suite covers the practice runner, exercise grading, template generation, CLI behavior, lookup, stdio, and adapter errors. It uses substitutes for Bazel and the model/verifier pair. A native Rattle build, real isolation checks and model quality need the compatible external setup.
 
+### About
+
+Unrattle is built and maintained by **Aaron S**.
+
+- **GitHub:** [A-Singh15](https://github.com/A-Singh15)
+- **X:** [@itsaaronsi](https://x.com/itsaaronsi)
+- **Language & upstream reference:** [Anthropic’s Rattle](https://github.com/anthropics/rattle) (pinned at `3237c1496bb7566637d2bacf51c67d8c984d4e56`)
+
 ### Credits
 
 The app uses Inter, Source Serif 4, JetBrains Mono, CodeMirror, Lucide, React and the [React Bits](https://reactbits.dev/) GradientASCII and NeonLogo effects. The [React Bits license](REACT-BITS-LICENSE.md) applies to those components. Third-party notices are in the generated HTML and `dist/THIRD_PARTY.txt`. The original visual brief is in `DESIGN.md`. The landing page also draws layout inspiration from [Arclight](https://rbp-arclight-template.vercel.app/). This free toolkit is independent of Anthropic.
