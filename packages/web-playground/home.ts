@@ -1,13 +1,11 @@
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import GradientASCII from '../../.cache/react-bits/GradientASCII.jsx'
-import NeonLogo from '../../.cache/react-bits/NeonLogo.jsx'
 import { $, button, icon } from './ui.ts'
 import { plate, logo } from './art.ts'
 import { catalog, chapters, examples, lessons } from '../knowledge-base/index.ts'
 import inventory from '../knowledge-base/source-stats.json' with { type: 'json' }
 
-const palette = ['#ffc9f4', '#ea6fe0', '#d351b6', '#a6f3fa', '#40ffaa']
 function motion() {
   const stage = $('#screen')
   const player = createRoot($('#film'))
@@ -39,38 +37,23 @@ function motion() {
         createElement(GradientASCII, {
           shape: 'horizon',
           fontFamily: 'Jet',
-          cellSize: 14,
-          colors: ['#5948b2', '#e179d2', '#b3f4fe', '#68eab1'],
-          density: 0.85,
+          cellSize: 15,
+          colors: ['#2b2824', '#6b5e4c', '#c8b38a', '#7c9082'],
+          density: 0.72,
           scale: 1.04,
-          gradientOpacity: 0.47,
-          flow: 0.55,
-          speed: 0.65,
-          glow: 0.24,
-          glyphOpacity: 1,
+          gradientOpacity: 0.42,
+          flow: 0.35,
+          speed: 0.42,
+          glow: 0.14,
+          glyphOpacity: 0.52,
           dpr: 1.25,
-          intro: false,
-        }),
-        createElement(NeonLogo, {
-          text: 'Unrattle',
-          fontFamily: 'Inter',
-          fontWeight: 650,
-          colors: palette,
-          baseColor: '#faf9f5',
-          scale: 0.93,
-          heat: 0.6,
-          idle: 'lit',
-          speed: 1.4,
-          radius: 1.3,
-          softness: 0.15,
-          dpr: 1.35,
           intro: false,
         }),
       ),
     )
     const check = () => {
       if (!mounted) return
-      const canvas = stage.querySelector<HTMLCanvasElement>('.neon-logo-canvas')
+      const canvas = stage.querySelector<HTMLCanvasElement>('.gradient-ascii-canvas')
       if (canvas?.hasAttribute('width')) stage.classList.add('lit')
       else requestAnimationFrame(check)
     }
@@ -122,8 +105,15 @@ export function home(guide: () => void, technical: () => void, builder: () => vo
         <div class="launch"><button id="begin" class="primary">Start learning ${icon('arrow')}</button><button id="open-builder" class="secondary">${icon('bulb')}No-code Builder</button><button id="open-cli" class="secondary">${icon('terminal')}Get the CLI</button></div>
       </section>
       <section id="screen" aria-label="Unrattle interactive title">
-        <div class="still" aria-hidden="true"><div class="matrix"></div><b>Unrattle</b></div>
+        <div class="still" aria-hidden="true"><div class="matrix"></div></div>
         <div id="film" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-wordmark" aria-hidden="true">
+          <span class="hero-eyebrow">Anthropic’s Rattle · Interactive Studio &amp; CLI</span>
+          <b class="hero-title">Unrattle</b>
+          <span class="hero-rule"></span>
+          <span class="hero-sub">Write contracts. Step through proofs. Build without memorizing syntax.</span>
+        </div>
         <button id="pause" aria-label="Pause animation"></button>
       </section>
       <section class="path">
