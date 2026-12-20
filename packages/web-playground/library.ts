@@ -64,6 +64,18 @@ const questions = [
     1,
     'Boundary tests exercise a particular case while native proofs cover the declared input domain.',
   ],
+  [
+    'Which rule should you give Claude Code when working on a Rattle proof?',
+    ['Weaken ensures until it passes', 'Never weaken contracts or pass --unproved', 'Avoid writing loop invariants'],
+    1,
+    'Keep contracts locked and repair the body, add prove! checkpoints, or write a lemma in proofs/.',
+  ],
+  [
+    'How can you explore Rattle constructs before memorizing syntax?',
+    ['Run unrattle intent or open Build', 'Disable type checking', 'Remove all requires clauses'],
+    0,
+    'The offline intent advisor and composer map plain-English goals directly to valid Rattle code.',
+  ],
 ] as const
 
 type Handlers = {
@@ -239,8 +251,12 @@ export function library(actions: Handlers) {
         lessons
           .map(
             (lesson, i) =>
-              ([0, 3, 6].includes(i)
-                ? '<h3>' + ['First steps', 'Contracts and branches', 'Automation projects'][i / 3] + '</h3>'
+              ([0, 3, 6, 9].includes(i)
+                ? '<h3>' +
+                  ['First steps', 'Contracts and branches', 'Automation projects', 'Boundaries and guards'][
+                    i / 3
+                  ] +
+                  '</h3>'
                 : '') +
               '<button class="row" id="practice-' +
               i +
@@ -275,7 +291,7 @@ export function library(actions: Handlers) {
     last = i
     const entry = chapters[i]
     const [question, answers, correct, explain] = questions[i]
-    const targets = [[1], [1], [2], [3, 4], [5], [], [6], [7], [8, 9]][i]
+    const targets = [[1], [1], [2], [3, 4], [5], [], [6], [7], [8, 9], [10, 11], [12]][i] ?? []
     const link =
       targets
         .map(
@@ -384,7 +400,7 @@ export function library(actions: Handlers) {
   button('cli').onclick = () => {
     modal(
       'CLI setup',
-      '<p>Install Node.js 22.18 or later. In the folder containing your downloaded npm archive, run these commands.</p><pre>npm install -g ./unrattle-0.2.0.tgz\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle trace\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
+      '<p>Install Node.js 22.18 or later. In the folder containing your downloaded npm archive, run these commands.</p><pre>npm install -g ./unrattle-0.3.0.tgz\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Ask in plain English &amp; compose without syntax</h3><pre>unrattle intent "cap a percentage at 100" --demo\nunrattle compose clamp --name clamp_percent --max 100 --demo</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle trace\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
         icon('arrow') +
         '</button>',
     )

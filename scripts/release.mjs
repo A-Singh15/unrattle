@@ -27,13 +27,16 @@ const course = readdirSync(kb + 'guide')
 const practice = JSON.parse(read(kb + 'lessons.json'))
 const handbook = [
   '# Unrattle · A practical guide to Rattle',
-  'A free course for developers. Start with the playground or install the local npm archive with Node.js 22.18 or later. Run `npm install -g ./unrattle-0.2.0.tgz`, then `unrattle web` or `unrattle learn`. The browser and CLI preview cover sample inputs. Chapter 6 explains native proof checking.',
+  'A free course for developers—maintained by **AaronS (`A-Singh15`)** as an independent learning platform and CLI for [Anthropic’s Rattle](https://github.com/anthropics/rattle). Start with the playground or install the local npm archive with Node.js 22.18 or later. Run `npm install -g ./unrattle-' +
+    reg.version +
+    '.tgz`, then `unrattle web`, `unrattle learn`, or `unrattle intent "I want to cap a percentage at 100" --demo`. The browser and CLI preview cover sample inputs. Chapter 6 explains native proof checking.',
   '## Contents',
   course.map((c, i) => i + 1 + '. ' + c.split('\n')[0].slice(2)).join('\n'),
   ...course.map((c, i) => c.replace(/^# /, '# ' + String(i + 1).padStart(2, '0') + ' · ')),
   read(kb + 'syntax-and-semantics.md'),
   read(kb + 'idioms-and-patterns.md'),
   read(kb + 'rattle-in-depth.md'),
+  read(kb + 'rattle-tips-and-claude-code.md'),
   '# Practice workbook',
   'Run `unrattle learn --list` to see progress or open Lessons in the playground. Keep your own solution, then run it against the supplied cases. The examples section contains worked programs.',
   ...practice.map((l, i) =>

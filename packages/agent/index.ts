@@ -1,6 +1,9 @@
 import { trace } from '../core/preview.ts'
 import { guide, buildPrompt } from './guide.ts'
+import { adviseIntent, composeRattle, COMPOSE_PRESETS, formatIntentReport } from './advisor.ts'
 import { verify, verifierPath, type Verdict } from './verify.ts'
+
+export { adviseIntent, composeRattle, COMPOSE_PRESETS, formatIntentReport }
 
 type Messages = ReturnType<typeof buildPrompt>
 type Model = (messages: Messages) => Promise<string>

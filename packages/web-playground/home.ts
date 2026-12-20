@@ -4,7 +4,7 @@ import GradientASCII from '../../.cache/react-bits/GradientASCII.jsx'
 import NeonLogo from '../../.cache/react-bits/NeonLogo.jsx'
 import { $, button, icon } from './ui.ts'
 import { plate, logo } from './art.ts'
-import { catalog } from '../knowledge-base/index.ts'
+import { catalog, chapters, examples, lessons } from '../knowledge-base/index.ts'
 import inventory from '../knowledge-base/source-stats.json' with { type: 'json' }
 
 const palette = ['#ffc9f4', '#ea6fe0', '#d351b6', '#a6f3fa', '#40ffaa']
@@ -93,33 +93,33 @@ function motion() {
   return render
 }
 
-export function home(guide: () => void, technical: () => void) {
+export function home(guide: () => void, technical: () => void, builder: () => void, tips: () => void) {
   const cards = [
     [
       '01',
       'Learn the language',
-      'Read nine short chapters, then test your understanding with a question in each one.',
+      `Read ${chapters.length} short chapters covering contracts, AnTT tactics, and Claude Code workflows.`,
       'Read the guide',
     ],
     [
       '02',
       'Try the playground',
-      'Solve nine coding exercises. Step through each call and see exactly where a contract fails.',
+      `Solve ${lessons.length} coding exercises. Step through each call and see exactly where a contract fails.`,
       'Open playground',
     ],
     [
       '03',
-      'Build a project',
-      'Run a helper on CSV data, plan a queue and download your work as a project ZIP.',
-      'Browse examples',
+      'Build without syntax',
+      `Describe a goal in plain English, generate contracts, or explore ${examples.length} worked examples.`,
+      'Open Builder',
     ],
   ]
   $('#landing').innerHTML = `
     <div class="sheet">
       <section class="lead">
-        <div><h1><strong>Learn Rattle</strong> by writing it.</h1>
-        <p>Unrattle is a free playground, step-by-step guide and CLI for Anthropic’s Rattle programming language.</p></div>
-        <div class="launch"><button id="begin" class="primary">Start learning ${icon('arrow')}</button><button id="open-cli" class="secondary">${icon('terminal')}Get the CLI</button></div>
+        <div><h1><strong>Learn Rattle</strong> by building with it.</h1>
+        <p>Unrattle is a free learning platform, interactive studio and CLI for <strong>Anthropic’s Rattle</strong> language—maintained by AaronS (<code>A-Singh15</code>).</p></div>
+        <div class="launch"><button id="begin" class="primary">Start learning ${icon('arrow')}</button><button id="open-builder" class="secondary">${icon('bulb')}No-code Builder</button><button id="open-cli" class="secondary">${icon('terminal')}Get the CLI</button></div>
       </section>
       <section id="screen" aria-label="Unrattle interactive title">
         <div class="still" aria-hidden="true"><div class="matrix"></div><b>Unrattle</b></div>
@@ -141,7 +141,7 @@ export function home(guide: () => void, technical: () => void) {
       </section>
       <section class="inside">
         <div><h2><strong>Inside Rattle.</strong> Follow a program from source code to machine instructions.</h2>
-          <button id="technical" class="secondary">Read the analysis ${icon('arrow')}</button></div>
+          <div class="launch"><button id="technical" class="secondary">Read the analysis ${icon('arrow')}</button><button id="open-tips" class="secondary">Tips &amp; Claude Code ${icon('arrow')}</button></div></div>
         <div class="facts">
           <button id="find-docs"><span>Search Anthropic’s documentation</span><b>${catalog.documents.length} files</b>${icon('arrow')}</button>
           <a target="_blank" rel="noreferrer" href="${inventory.totals.source}/rattle"><span>Rattle source files</span><b>${inventory.totals.rtFiles.toLocaleString('en-US')}</b>${icon('out')}</a>
@@ -157,8 +157,8 @@ export function home(guide: () => void, technical: () => void) {
         <details><summary>What is free?</summary><p>The entire toolkit, CLI and learning material are free. The local guide works offline. If you connect an external model for generation, that provider’s own terms may apply.</p></details>
         <details><summary>Can I use it on my Mac?</summary><p>Yes. Learn, edit, scaffold projects and run supported examples on macOS. For native Rattle proofs, use the x86-64 Linux toolchain described in chapter 6.</p></details>
         <details><summary>Does the playground verify my code?</summary><p>The playground checks types and evaluates examples on specific inputs. Proving a contract for every permitted input requires a proof-enabled native build.</p></details>
-        <details><summary>Is this an Anthropic product?</summary><p>Unrattle is an independent toolkit. Its guides and examples link to Anthropic’s original Rattle repository.</p></details>
-        <small>Unrattle v0.2.0 · Free developer tools</small>
+        <details><summary>Is this an Anthropic product?</summary><p>No. Rattle, AnTT, and the linked upstream reference docs are created by Anthropic (<a href="https://github.com/anthropics/rattle" target="_blank" rel="noreferrer">anthropics/rattle</a>). Unrattle is an independent learning platform and CLI maintained by AaronS (A-Singh15).</p></details>
+        <small>Unrattle v0.3.0 · Maintained by AaronS (A-Singh15) · Reference language by Anthropic</small>
       </div>
     </div></section>`
   const matrix = $('.matrix')
@@ -188,10 +188,11 @@ export function home(guide: () => void, technical: () => void) {
   }
   button('tile-0').onclick = button('begin').onclick = guide
   button('quick').onclick = button('tile-1').onclick = enter
-  button('tile-2').onclick = () => button('examples').click()
+  button('tile-2').onclick = button('open-builder').onclick = builder
   button('find-docs').onclick = () => button('docs').click()
   button('open-cli').onclick = () => button('cli').click()
   button('technical').onclick = technical
+  button('open-tips').onclick = tips
   screen(location.hash !== '#playground')
   return enter
 }

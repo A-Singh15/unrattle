@@ -1,5 +1,6 @@
 import type { Recording } from '../core/preview.ts'
 import { entries, search } from '../knowledge-base/index.ts'
+import { adviseIntent } from './advisor.ts'
 
 const syntax = 'syntax-and-semantics.md'
 const idioms = 'idioms-and-patterns.md'
@@ -98,6 +99,21 @@ export function guide(question: string, code = '', diagnostics = '', recording?:
       )
     }
   }
+  if (/(?:if i |i )(?:want|wanna|need|would like) to\b/.test(ask)) {
+    const intent = adviseIntent(question, 1).matches[0]
+    if (intent && intent.score >= 8) {
+      return explain(
+        [
+          `Recommended pattern: ${intent.title}`,
+          `Use: ${intent.constructs.join(' · ')}`,
+          intent.why,
+          `Proof tip: ${intent.proofNote}`,
+          `Try: ${intent.cliCommand}`,
+        ].join('\n'),
+        intent.composePreset ? 'guide/11-no-code-builder.md' : 'rattle-tips-and-claude-code.md',
+      )
+    }
+  }
   if (/ghost|invariant|model of|percentage/.test(ask)) {
     return explain(
       'A ghost field records an invariant for proofs. Constructors must establish the fact and updates must preserve it. In the Percentage example, every value must be below 101. The Model implementation lets contracts refer to its numeric value.',
@@ -169,6 +185,27 @@ export function guide(question: string, code = '', diagnostics = '', recording?:
         context,
       example('01_hello_world'),
     )
+  }
+  if (/claude code|tactic|\bomega\b|\bgrind\b|const_eval|prompt.*rattle|inference/.test(ask)) {
+    return explain(
+      'In AnTT, tactics are terms placed directly where a proof is expected—export auto as default_tactic in proofs/Lib.antt, then use omega for linear arithmetic and grind for mixed equality/logic goals. When prompting Claude Code, lock requires/ensures before generating code, add explicit loop invariants, forbid --unproved or weakened contracts, and connect unrattle mcp.',
+      'rattle-tips-and-claude-code.md',
+    )
+  }
+  if (/(if i |i )?(want|wanna|need|would like) to\b|how (do i|can i|would i|should i)|what (language |rattle )?(feature|construct|pattern|should i use)/.test(ask)) {
+    const intent = adviseIntent(question, 1).matches[0]
+    if (intent && intent.score >= 8) {
+      return explain(
+        [
+          `Recommended pattern: ${intent.title}`,
+          `Use: ${intent.constructs.join(' · ')}`,
+          intent.why,
+          `Proof tip: ${intent.proofNote}`,
+          `Try: ${intent.cliCommand}`,
+        ].join('\n'),
+        intent.composePreset ? 'guide/11-no-code-builder.md' : 'rattle-tips-and-claude-code.md',
+      )
+    }
   }
   const match = search(ask, 4).find((e) => e.path.endsWith('.md'))
   if (match) {

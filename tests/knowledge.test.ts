@@ -34,8 +34,9 @@ test('the whole pinned repository has a linked documentation catalog', () => {
 })
 
 test('all learning entries and their cited Markdown sources are indexed', () => {
-  assert.equal(chapters.length, 9)
+  assert.equal(chapters.length, 11)
   assert.ok(search('automation').length > 0)
+  assert.ok(search('claude').length > 0)
   assert.equal(new Set(entries.map((x) => x.id)).size, entries.length)
   for (const e of entries) {
     assert.ok(e.keywords.length && e.concepts.length && e.difficulty && e.source.includes(catalog.commit))
@@ -54,8 +55,8 @@ test('all learning entries and their cited Markdown sources are indexed', () => 
   }
 })
 
-test('all nine exercises require real edits, input checks and the expected output', () => {
-  assert.equal(lessons.length, 9)
+test('all twelve exercises require real edits, input checks and the expected output', () => {
+  assert.equal(lessons.length, 12)
   for (const lesson of lessons) {
     assert.equal(assess(lesson, lesson.starter, preview(lesson.starter)).passed, false)
     const result = preview(lesson.solution)
@@ -74,6 +75,8 @@ test('all examples honor their stated preview support and sample output', () => 
     null,
     '5400 W of 6000 W\nWithin budget? true',
     '19 jobs need 3 batches',
+    'Clamped 135% -> 100%',
+    '25 tasks across 4 nodes: 6 each',
   ]
   assert.equal(examples.length, expected.length)
   examples.forEach((e, i) => {

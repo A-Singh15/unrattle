@@ -72,6 +72,7 @@ test('MCP lifecycle, discovery, docs, diagnostics and malformed arguments', asyn
     JSON.stringify(await send('tools/call', { name, arguments: args }))
   assert.match(await tool('rattle_references', { query: 'borrow' }), /borrowck/)
   assert.match(await tool('rattle_search', { query: 'ensures' }), /github.com/)
+  assert.match(await tool('rattle_intent', { query: 'cap a percentage at 100' }), /clamp_percent/)
   assert.match(await tool('rattle_preview', { code: lessons[0].solution }), /Hello, Rattle!/)
   assert.match(await tool('rattle_preview', { code: lessons[1].starter }), /"isError":true/)
   assert.match(await tool('rattle_trace', { code: lessons[2].starter }), /requires failed/)
@@ -162,6 +163,7 @@ test('stdio rejects oversized lines, recovers at boundaries and keeps stdout cle
   assert.equal(replies[0].error.code, -32600)
   assert.equal(replies[1].result.protocolVersion, '2025-11-25')
   assert.deepEqual(replies[2].result.tools.map((t: { name: string }) => t.name).sort(), [
+    'rattle_intent',
     'rattle_preview',
     'rattle_references',
     'rattle_search',
