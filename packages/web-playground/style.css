@@ -2272,6 +2272,9 @@ pre {
   }
 }
 /* Course completion certificate */
+dialog.reader #dialog-body:not(:has(.book)) {
+  padding: 22px 26px 26px;
+}
 .cert-controls {
   display: flex;
   align-items: flex-end;
