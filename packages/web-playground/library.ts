@@ -404,7 +404,7 @@ export function library(actions: Handlers) {
   button('cli').onclick = () => {
     modal(
       'CLI setup',
-      '<p>Install Node.js 22.18 or later. In the folder containing your downloaded npm archive, run these commands.</p><pre>npm install -g ./unrattle-0.3.0.tgz\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Ask in plain English &amp; compose without syntax</h3><pre>unrattle intent "cap a percentage at 100" --demo\nunrattle compose clamp --name clamp_percent --max 100 --demo</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle trace\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
+      '<p>Install Node.js 22.18 or later, then install the CLI directly from npm:</p><pre>npm install -g unrattle\nunrattle guide 1\nunrattle learn\nunrattle web</pre><h3>Ask in plain English &amp; compose without syntax</h3><pre>unrattle intent "cap a percentage at 100" --demo\nunrattle compose clamp --name clamp_percent --max 100 --demo</pre><h3>Start a project</h3><pre>unrattle example 06 rack\ncd rack\nunrattle run --preview\nunrattle trace\nunrattle ask "Explain requires"</pre><p>Practice mode works on macOS. Native proof builds need a bootstrapped x86-64 Linux toolchain.</p><button class="secondary" id="native">Read the setup guide ' +
         icon('arrow') +
         '</button>',
     )
