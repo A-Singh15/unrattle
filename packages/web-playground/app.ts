@@ -1,7 +1,13 @@
+import { inject } from '@vercel/analytics'
 import { home } from './home.ts'
 import { openBuilder } from './builder.ts'
 import { openCertificate } from './certificate.ts'
 import { guide } from '../agent/guide.ts'
+
+// Enable Vercel Web Analytics only when served over HTTPS (never for offline HTML or loopback dev).
+if (location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+  inject({ mode: 'production' })
+}
 import type { Assessment } from '../core/lessons.ts'
 import type { Request } from './worker.ts'
 import { playback, dataDialog } from './inspect.ts'
