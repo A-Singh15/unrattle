@@ -43,7 +43,7 @@ pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 ## Write contracts before implementations
 
-When working with Claude Code, Antigravity, or any LLM, **order matters more than prompt length**:
+When working with Claude Code or any AI coding agent, **order matters more than prompt length**:
 
 1. **Describe the goal in plain English first.** Use `unrattle intent "I want to..."` or `unrattle compose` to pick the right Rattle pattern before writing syntax.
 2. **Lock the contract signature.** State `requires`, `ensures`, `#[total]` / `#[never_panics]`, and boundary cases *before* asking the model to write the body.

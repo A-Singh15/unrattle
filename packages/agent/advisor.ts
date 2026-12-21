@@ -791,7 +791,7 @@ const INTENT_CATALOG: IntentEntry[] = [
     phrases: ['claude code', 'proof fail', 'stubborn proof', 'how to prove', 'ai agent', 'better prompt', 'save tokens', 'use llm', 'which tactic', 'loop invariant'],
     keywords: ['claude', 'agent', 'ai', 'llm', 'inference', 'token', 'prompt', 'tactic', 'tactics', 'omega', 'grind', 'simp', 'rw', 'cc', 'antt', 'hole', 'mcp', 'skill', 'loop'],
     constructs: ['default_tactic', 'omega', 'grind', 'rw / simp / cc', 'prove!', 'unrattle mcp'],
-    whenToUse: 'Use when a contract is right but the prover needs help, or when pairing with Claude Code / Antigravity.',
+    whenToUse: 'Use when a contract is right but the prover needs help, or when pairing with Claude Code or other coding agents.',
     why: 'AnTT tactics are terms, not imperative scripts. Automated solvers close most arithmetic once contracts and loop invariants are clear.',
     proofNote: 'Export auto as default_tactic in proofs/Lib.antt, put loop invariants in proofs/Invariants.antt, and never weaken ensures.',
     claudeTip: 'Connect `unrattle mcp` and add a no-cheating rule to CLAUDE.md/AGENTS.md forbidding --unproved and weakened contracts.',
