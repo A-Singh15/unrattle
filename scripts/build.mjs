@@ -66,6 +66,7 @@ const deps = [
   'react',
   'react-dom',
   'scheduler',
+  '@vercel/analytics',
   '@fontsource-variable/inter',
   '@fontsource-variable/source-serif-4',
   '@fontsource/jetbrains-mono',
