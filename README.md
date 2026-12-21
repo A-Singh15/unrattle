@@ -12,12 +12,12 @@ Open the standalone release HTML in a modern browser, or open `dist/index.html` 
 
 Try the introduction, arithmetic and contracts before advancing to a percentage invariant, server rack estimate or job batching. The web guide reads the editor and sample diagnostics. **Reference** searches 379 upstream Markdown documents by title, path or heading. Follow a result to read its complete source on GitHub.
 
-## Install from the release
+## Install from npm
 
-Use Node.js 22.18 or later and npm. From the folder containing the npm archive, run the following.
+Use Node.js 22.18 or later and npm:
 
 ```sh
-npm install -g ./unrattle-0.3.0.tgz
+npm install -g unrattle
 unrattle --help
 unrattle intent "I want to cap a percentage at 100" --demo
 unrattle compose clamp --name clamp_percent --type u16 --max 100 --demo
@@ -26,7 +26,7 @@ unrattle learn
 unrattle web
 ```
 
-The local web server serves only the app on loopback. Open the printed URL and use Ctrl+C to stop. If port 4173 is occupied, use `unrattle web --port 0` to choose a free port. The installed CLI has no runtime npm dependencies. The package is distributed as a local archive. Registry publication is disabled.
+Or install offline from a release tarball with `npm install -g ./unrattle-0.3.0.tgz`. The local web server serves only the app on loopback. Open the printed URL and use Ctrl+C to stop. If port 4173 is occupied, use `unrattle web --port 0` to choose a free port. The installed CLI has no runtime npm dependencies.
 
 The release ZIP also includes the compiled CLI. You can run `node dist/cli.mjs --help` without installing anything besides Node.
 
