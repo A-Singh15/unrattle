@@ -39,7 +39,7 @@ async function check() {
       const archive = page.waitForEvent('download')
       await page.click('#get-cli')
       const pkg = await archive
-      assert.equal(pkg.suggestedFilename(), 'unrattle-0.3.0.tgz')
+      assert.equal(pkg.suggestedFilename(), 'unrattle-0.3.1.tgz')
       assert.deepEqual(
         readFileSync(await pkg.path()),
         readFileSync(join(__dirname, '../release', pkg.suggestedFilename())),

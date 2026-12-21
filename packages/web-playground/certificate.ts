@@ -186,7 +186,7 @@ function renderCanvasPng(
   ctx.fillStyle = '#87867f'
   ctx.font = '400 18px Inter, -apple-system, sans-serif'
   ctx.fillText(
-    'Unrattle v0.3.0 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.',
+    'Unrattle v0.3.1 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.',
     W / 2,
     1146,
   )
@@ -281,7 +281,7 @@ export function openCertificate(completedIds: string[], quizIds: string[]) {
         `<div><strong>Unrattle</strong><span>Self-paced Rattle course</span></div>` +
         `<div><strong>${esc(dateLabel)}</strong><span id="cert-id">ID: ${esc(id)}</span></div>` +
         `</div>` +
-        `<p class="cert-disclaimer">Unrattle v0.3.0 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.</p>` +
+        `<p class="cert-disclaimer">Unrattle v0.3.1 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.</p>` +
         `</div></div>` +
         `<div class="actions cert-actions">` +
         `<button type="button" class="secondary" id="cert-copy">${icon('copy')}Copy congrats post</button>` +

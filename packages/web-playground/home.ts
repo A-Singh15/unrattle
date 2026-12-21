@@ -149,7 +149,7 @@ export function home(guide: () => void, technical: () => void, builder: () => vo
         <details><summary>Does the playground verify my code?</summary><p>The playground checks types and evaluates examples on specific inputs. Proving a contract for every permitted input requires a proof-enabled native build.</p></details>
         <details><summary>About &amp; maintainer</summary><p>Unrattle is maintained by <strong>Aaron S</strong> as a free learning platform, interactive studio, and CLI for Anthropic’s Rattle language.<br><br>GitHub: <a href="https://github.com/A-Singh15" target="_blank" rel="noreferrer">A-Singh15</a> · X: <a href="https://x.com/itsaaronsi" target="_blank" rel="noreferrer">@itsaaronsi</a></p></details>
         <details><summary>Is this an Anthropic product?</summary><p>No. Rattle, AnTT, and the linked upstream reference docs are created by Anthropic (<a href="https://github.com/anthropics/rattle" target="_blank" rel="noreferrer">anthropics/rattle</a>). Unrattle is an independent learning platform and CLI maintained by Aaron S (<a href="https://github.com/A-Singh15" target="_blank" rel="noreferrer">A-Singh15</a>).</p></details>
-        <small>Unrattle v0.3.0 · Maintained by Aaron S (<a href="https://github.com/A-Singh15" target="_blank" rel="noreferrer">A-Singh15</a> · <a href="https://x.com/itsaaronsi" target="_blank" rel="noreferrer">@itsaaronsi</a>) · Reference language by Anthropic</small>
+        <small>Unrattle v0.3.1 · Maintained by Aaron S (<a href="https://github.com/A-Singh15" target="_blank" rel="noreferrer">A-Singh15</a> · <a href="https://x.com/itsaaronsi" target="_blank" rel="noreferrer">@itsaaronsi</a>) · Reference language by Anthropic</small>
       </div>
     </div></section>`
   const matrix = $('.matrix')

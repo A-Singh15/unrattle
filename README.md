@@ -2,7 +2,9 @@
 
 Unrattle is a free, independent learning platform, interactive playground, no-code builder, and CLI toolkit for **[Anthropic’s Rattle](https://github.com/anthropics/rattle)** programming language—maintained by **AaronS (`A-Singh15`)**.
 
-> **Attribution:** Rattle, AnTT, the compiler, and all linked upstream reference documentation are created by **Anthropic** (pinned at commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`). Unrattle is an independent project by **AaronS (`A-Singh15`)** focused on hands-on learning, plain-English tooling, Claude Code workflows, and project scaffolding.
+> **Live web app:** https://unrattle-henna.vercel.app/ · **npm:** https://www.npmjs.com/package/unrattle
+>
+> **Attribution:** Rattle, AnTT, the compiler, and all linked upstream reference documentation are created by **Anthropic** (pinned at commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`). Unrattle is an independent project by **Aaron S (`A-Singh15`)** focused on hands-on learning, plain-English tooling, Claude Code workflows, and project scaffolding.
 
 Learn the language, ask what construct fits your goal in plain English, compose contract-bearing `.rt` programs without memorizing syntax, edit code in a browser, scaffold a crate, and automate checks from your terminal. The editor, lessons, intent advisor, composer, documentation index, local tutor, and command-line tools work offline after installation. No account is required.
 
@@ -26,7 +28,7 @@ unrattle learn
 unrattle web
 ```
 
-Or install offline from a release tarball with `npm install -g ./unrattle-0.3.0.tgz`. The local web server serves only the app on loopback. Open the printed URL and use Ctrl+C to stop. If port 4173 is occupied, use `unrattle web --port 0` to choose a free port. The installed CLI has no runtime npm dependencies.
+Or install offline from a release tarball with `npm install -g ./unrattle-0.3.1.tgz`. The local web server serves only the app on loopback. Open the printed URL and use Ctrl+C to stop. If port 4173 is occupied, use `unrattle web --port 0` to choose a free port. The installed CLI has no runtime npm dependencies.
 
 The release ZIP also includes the compiled CLI. You can run `node dist/cli.mjs --help` without installing anything besides Node.
 
@@ -119,21 +121,6 @@ Use `npm run release` to generate an installable npm package, a standalone web a
 
 The [technical analysis](packages/knowledge-base/rattle-in-depth.md) follows the software from source through MIR to the verified backend. To refresh the index, use `node scripts/index-upstream.mjs --checkout /path/to/anthropics/rattle`. To reproduce the corpus counts, use `python3 scripts/analyze-source.py /path/to/rattle.tar.gz` with the [pinned source archive](https://codeload.github.com/anthropics/rattle/tar.gz/3237c1496bb7566637d2bacf51c67d8c984d4e56). The indexed metadata and original learning material ship with Unrattle. Upstream source code remains in Anthropic’s repository.
 
-### Deploy to Vercel
-
-The repository includes a ready-to-use [`vercel.json`](vercel.json). Connect `A-Singh15/unrattle` in Vercel and deploy with default settings:
-
-- **Install Command:** `npm ci`
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Node.js Version:** `22.x`
-
-### Publishing privately
-
-Use `sh scripts/source-release.sh` on a clean main checkout with Git, tar, zip and unzip to recreate the source ZIP with its offline app, npm archive, workbook and Git bundle.
-
-From the extracted source release or a clean Git checkout, run `sh scripts/publish-private.sh` with Git and GitHub CLI installed. The script signs you in when needed, creates a new private repository named unrattle under your authenticated personal account, checks visibility before pushing and verifies the remote commit. It stops if creation fails. It never changes an existing repository. The bundled Git history contains source code, while built downloads are distributed separately.
-
 ### Validation scope
 
 The test suite covers the practice runner, exercise grading, template generation, CLI behavior, lookup, stdio, and adapter errors. It uses substitutes for Bazel and the model/verifier pair. A native Rattle build, real isolation checks and model quality need the compatible external setup.
@@ -148,4 +135,4 @@ Unrattle is built and maintained by **Aaron S**.
 
 ### Credits
 
-The app uses Inter, Source Serif 4, JetBrains Mono, CodeMirror, Lucide, React and the [React Bits](https://reactbits.dev/) GradientASCII and NeonLogo effects. The [React Bits license](REACT-BITS-LICENSE.md) applies to those components. Third-party notices are in the generated HTML and `dist/THIRD_PARTY.txt`. The original visual brief is in `DESIGN.md`. The landing page also draws layout inspiration from [Arclight](https://rbp-arclight-template.vercel.app/). This free toolkit is independent of Anthropic.
+The app uses Inter, Source Serif 4, JetBrains Mono, CodeMirror, Lucide, React, and the [React Bits](https://reactbits.dev/) GradientASCII effect. The [React Bits license](REACT-BITS-LICENSE.md) applies to that component. Third-party notices are in the generated HTML and `dist/THIRD_PARTY.txt`. The original visual brief is in `DESIGN.md`. The landing page also draws layout inspiration from [Arclight](https://rbp-arclight-template.vercel.app/). This free toolkit is independent of Anthropic.
