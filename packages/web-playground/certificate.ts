@@ -4,6 +4,7 @@ import { download } from './files.ts'
 import { $, button, esc, icon, modal, notify } from './ui.ts'
 
 const nameKey = 'unrattle-learner-name'
+const DEMO_NAME = 'Dario Amodei'
 
 function readName(): string {
   try {
@@ -45,7 +46,6 @@ function renderCanvasPng(
   quizTotal: number,
   dateLabel: string,
   id: string,
-  isPreview: boolean,
 ): Promise<Blob> {
   const W = 1800
   const H = 1260
@@ -88,7 +88,7 @@ function renderCanvasPng(
     ctx.stroke()
   }
 
-  // Brand header mark (scaled ribbon path)
+  // Brand mark (scaled ribbon path)
   ctx.save()
   ctx.translate(W / 2 - 42, 138)
   ctx.scale(2.35, 2.35)
@@ -114,11 +114,7 @@ function renderCanvasPng(
   ctx.textAlign = 'center'
   ctx.fillStyle = '#5e5d59'
   ctx.font = '500 22px "JetBrains Mono", monospace'
-  ctx.fillText(
-    isPreview ? 'UNRATTLE  ·  PREVIEW CERTIFICATE' : 'UNRATTLE  ·  CERTIFICATE OF COMPLETION',
-    W / 2,
-    262,
-  )
+  ctx.fillText('UNRATTLE  ·  CERTIFICATE OF COMPLETION', W / 2, 262)
 
   ctx.fillStyle = '#141413'
   ctx.font = '500 66px "Source Serif 4", Georgia, serif'
@@ -161,7 +157,7 @@ function renderCanvasPng(
     825,
   )
 
-  // Footer signatures
+  // Footer signatures — consistent Unrattle branding only
   ctx.strokeStyle = '#c2c0b6'
   ctx.lineWidth = 1.5
   ctx.beginPath()
@@ -174,10 +170,10 @@ function renderCanvasPng(
   ctx.textAlign = 'center'
   ctx.fillStyle = '#141413'
   ctx.font = '600 28px "Source Serif 4", Georgia, serif'
-  ctx.fillText('Aaron S (A-Singh15)', 440, 1000)
+  ctx.fillText('Unrattle', 440, 1000)
   ctx.fillStyle = '#5e5d59'
   ctx.font = '500 18px "JetBrains Mono", monospace'
-  ctx.fillText('MAINTAINER  ·  @ITSAARONSI', 440, 1054)
+  ctx.fillText('SELF-PACED RATTLE COURSE', 440, 1054)
 
   ctx.fillStyle = '#141413'
   ctx.font = '600 28px "Source Serif 4", Georgia, serif'
@@ -186,7 +182,7 @@ function renderCanvasPng(
   ctx.font = '500 18px "JetBrains Mono", monospace'
   ctx.fillText(`ID: ${id}`, W - 440, 1054)
 
-  // Honest attribution disclaimer
+  // Honest disclaimer
   ctx.fillStyle = '#87867f'
   ctx.font = '400 18px Inter, -apple-system, sans-serif'
   ctx.fillText(
@@ -205,9 +201,11 @@ export function openCertificate(completedIds: string[], quizIds: string[]) {
   const exTotal = lessons.length
   const quizDone = quizIds.length
   const quizTotal = chapters.length
+  const exLeft = Math.max(0, exTotal - exDone)
+  const quizLeft = Math.max(0, quizTotal - quizDone)
   const allDone = exDone >= exTotal && quizDone >= quizTotal
   let learner = readName()
-  let previewMode = allDone
+  let showDemo = false
 
   const dateStr = new Date().toISOString().slice(0, 10)
   const dateLabel = new Date().toLocaleDateString('en-US', {
@@ -217,43 +215,79 @@ export function openCertificate(completedIds: string[], quizIds: string[]) {
   })
 
   function render() {
-    const displayName = learner.trim() || 'Your Name'
-    const id = certId(displayName, exDone, quizDone, dateStr)
-    const statusLine = allDone
-      ? `<p class="notice cert-congrats">Congratulations! You completed all ${exTotal} exercises and all ${quizTotal} chapter quizzes. Enter your name below to personalize, download, or print your certificate.</p>`
-      : `<p class="notice">Progress: <strong>${exDone} / ${exTotal} exercises</strong> and <strong>${quizDone} / ${quizTotal} quizzes</strong> complete. Finish the rest to earn your full certificate—or preview it now below.</p>`
-
-    modal(
-      allDone ? 'Certificate of Completion' : 'Course Certificate',
-      statusLine +
-        `<div class="cert-controls">` +
-        `<label>Your name on certificate<input id="cert-name" type="text" placeholder="Enter your full name" value="${esc(learner)}" maxlength="80"></label>` +
-        (!allDone
-          ? `<button type="button" class="secondary" id="cert-toggle">${previewMode ? 'Hide preview' : 'Preview certificate'}</button>`
-          : '') +
+    if (!allDone) {
+      const demoId = 'UNR-DEMO-LOCK'
+      const body =
+        `<div class="notice cert-locked-note">` +
+        `<strong>Locked until you finish every exercise and quiz.</strong><br>` +
+        `Progress: <strong>${exDone} / ${exTotal} exercises</strong> (${exLeft} left) · <strong>${quizDone} / ${quizTotal} quizzes</strong> (${quizLeft} left).<br>` +
+        `<span class="cert-motivate">Skip the AI shortcuts — work through each problem yourself. You got this!</span>` +
         `</div>` +
-        (previewMode
-          ? `<div class="certificate-sheet" id="certificate-sheet">` +
+        `<div class="actions cert-locked-actions">` +
+        `<button type="button" class="secondary" id="cert-demo-toggle">${showDemo ? 'Hide sample' : 'View sample certificate'}</button>` +
+        `</div>` +
+        (showDemo
+          ? `<div class="certificate-sheet cert-sample" id="certificate-sheet" aria-label="Locked sample certificate">` +
+            `<div class="cert-watermark" aria-hidden="true"><span>SAMPLE ONLY · COMPLETE ALL LESSONS &amp; QUIZZES</span></div>` +
             `<div class="cert-inner">` +
             `<div class="cert-mark">${logo()}</div>` +
-            `<div class="cert-kicker">${allDone ? 'Unrattle · Certificate of Completion' : 'Unrattle · Preview Certificate'}</div>` +
+            `<div class="cert-kicker">Unrattle · Sample Preview</div>` +
             `<h3 class="cert-heading">Congratulations!</h3>` +
             `<p class="cert-lead">This certifies that</p>` +
-            `<div class="cert-recipient" id="cert-recipient">${esc(displayName)}</div>` +
+            `<div class="cert-recipient">${esc(DEMO_NAME)}</div>` +
             `<p class="cert-body">has completed the Unrattle self-paced course for <strong>Anthropic’s Rattle</strong> programming language, contracts, AnTT tactics, and CLI workflow.</p>` +
-            `<div class="cert-stats">${exDone} / ${exTotal} exercises · ${quizDone} / ${quizTotal} quizzes · No-code builder &amp; CLI</div>` +
+            `<div class="cert-stats">${exTotal} / ${exTotal} exercises · ${quizTotal} / ${quizTotal} quizzes · No-code builder &amp; CLI</div>` +
             `<div class="cert-meta">` +
-            `<div><strong>Aaron S (A-Singh15)</strong><span>Maintainer · @itsaaronsi</span></div>` +
-            `<div><strong>${esc(dateLabel)}</strong><span id="cert-id">ID: ${esc(id)}</span></div>` +
+            `<div><strong>Unrattle</strong><span>Self-paced Rattle course</span></div>` +
+            `<div><strong>${esc(dateLabel)}</strong><span>ID: ${demoId}</span></div>` +
             `</div>` +
-            `<p class="cert-disclaimer">Unrattle v0.3.0 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.</p>` +
-            `</div></div>` +
-            `<div class="actions cert-actions">` +
-            `<button type="button" class="secondary" id="cert-copy">${icon('copy')}Copy congrats post</button>` +
-            `<button type="button" class="secondary" id="cert-print">Print / PDF</button>` +
-            `<button type="button" class="primary" id="cert-download">${icon('download')}Download PNG</button>` +
-            `</div>`
-          : ''),
+            `<p class="cert-disclaimer">Sample preview only · Downloads, printing, and copying unlock once all ${exTotal} exercises and ${quizTotal} quizzes are complete.</p>` +
+            `</div></div>`
+          : '')
+
+      modal('Course Certificate · Locked', body, true)
+      const sheet = document.querySelector<HTMLElement>('#certificate-sheet')
+      if (sheet) {
+        sheet.oncontextmenu = (e) => e.preventDefault()
+        sheet.oncopy = (e) => e.preventDefault()
+        sheet.oncut = (e) => e.preventDefault()
+        sheet.ondragstart = (e) => e.preventDefault()
+      }
+      button('cert-demo-toggle').onclick = () => {
+        showDemo = !showDemo
+        render()
+      }
+      return
+    }
+
+    const displayName = learner.trim() || DEMO_NAME
+    const id = certId(displayName, exDone, quizDone, dateStr)
+    modal(
+      'Certificate of Completion',
+      `<p class="notice cert-congrats"><strong>Congratulations!</strong> You finished all ${exTotal} exercises and all ${quizTotal} chapter quizzes on your own. Enter your name below to personalize, download, or print your Unrattle certificate.</p>` +
+        `<div class="cert-controls">` +
+        `<label>Your name on certificate<input id="cert-name" type="text" placeholder="e.g. ${DEMO_NAME}" value="${esc(learner)}" maxlength="80"></label>` +
+        `</div>` +
+        `<div class="certificate-sheet" id="certificate-sheet">` +
+        `<div class="cert-inner">` +
+        `<div class="cert-mark">${logo()}</div>` +
+        `<div class="cert-kicker">Unrattle · Certificate of Completion</div>` +
+        `<h3 class="cert-heading">Congratulations!</h3>` +
+        `<p class="cert-lead">This certifies that</p>` +
+        `<div class="cert-recipient" id="cert-recipient">${esc(displayName)}</div>` +
+        `<p class="cert-body">has completed the Unrattle self-paced course for <strong>Anthropic’s Rattle</strong> programming language, contracts, AnTT tactics, and CLI workflow.</p>` +
+        `<div class="cert-stats">${exDone} / ${exTotal} exercises · ${quizDone} / ${quizTotal} quizzes · No-code builder &amp; CLI</div>` +
+        `<div class="cert-meta">` +
+        `<div><strong>Unrattle</strong><span>Self-paced Rattle course</span></div>` +
+        `<div><strong>${esc(dateLabel)}</strong><span id="cert-id">ID: ${esc(id)}</span></div>` +
+        `</div>` +
+        `<p class="cert-disclaimer">Unrattle v0.3.0 · Self-paced learning record · Not an official Anthropic credential or formal proof verdict.</p>` +
+        `</div></div>` +
+        `<div class="actions cert-actions">` +
+        `<button type="button" class="secondary" id="cert-copy">${icon('copy')}Copy congrats post</button>` +
+        `<button type="button" class="secondary" id="cert-print">Print / PDF</button>` +
+        `<button type="button" class="primary" id="cert-download">${icon('download')}Download PNG</button>` +
+        `</div>`,
       true,
     )
 
@@ -261,62 +295,56 @@ export function openCertificate(completedIds: string[], quizIds: string[]) {
     input.oninput = () => {
       learner = input.value
       saveName(learner)
-      const shown = learner.trim() || 'Your Name'
+      const shown = learner.trim() || DEMO_NAME
       const rec = document.querySelector('#cert-recipient')
       if (rec) rec.textContent = shown
       const cid = document.querySelector('#cert-id')
       if (cid) cid.textContent = 'ID: ' + certId(shown, exDone, quizDone, dateStr)
     }
 
-    if (!allDone) {
-      button('cert-toggle').onclick = () => {
-        previewMode = !previewMode
-        render()
+    button('cert-download').onclick = async () => {
+      if (completedIds.length < exTotal || quizIds.length < quizTotal) return
+      const nameToUse = learner.trim()
+      if (!nameToUse) {
+        input.focus()
+        return notify('Enter your name first to download your certificate')
+      }
+      const finalId = certId(nameToUse, exDone, quizDone, dateStr)
+      try {
+        const blob = await renderCanvasPng(nameToUse, exDone, exTotal, quizDone, quizTotal, dateLabel, finalId)
+        download(`unrattle-certificate-${finalId.toLowerCase()}.png`, blob)
+        notify('Downloaded certificate PNG')
+      } catch {
+        notify('Could not export PNG. Try Print / PDF instead.')
       }
     }
 
-    if (previewMode) {
-      button('cert-download').onclick = async () => {
-        const nameToUse = learner.trim() || 'Unrattle Learner'
-        const finalId = certId(nameToUse, exDone, quizDone, dateStr)
-        try {
-          const blob = await renderCanvasPng(
-            nameToUse,
-            exDone,
-            exTotal,
-            quizDone,
-            quizTotal,
-            dateLabel,
-            finalId,
-            !allDone,
-          )
-          download(`unrattle-certificate-${finalId.toLowerCase()}.png`, blob)
-          notify('Downloaded certificate PNG')
-        } catch {
-          notify('Could not export PNG. Try Print / PDF instead.')
-        }
+    button('cert-print').onclick = () => {
+      if (completedIds.length < exTotal || quizIds.length < quizTotal) return
+      if (!learner.trim()) {
+        input.focus()
+        return notify('Enter your name first to print your certificate')
       }
-      button('cert-print').onclick = () => {
-        document.body.classList.add('printing-cert')
-        const cleanup = () => {
-          document.body.classList.remove('printing-cert')
-          window.removeEventListener('afterprint', cleanup)
-        }
-        window.addEventListener('afterprint', cleanup)
-        window.print()
+      document.body.classList.add('printing-cert')
+      const cleanup = () => {
+        document.body.classList.remove('printing-cert')
+        window.removeEventListener('afterprint', cleanup)
       }
-      button('cert-copy').onclick = async () => {
-        const nameToUse = learner.trim() || 'I'
-        const text =
-          nameToUse === 'I'
-            ? `I just completed the Unrattle course (${exDone}/${exTotal} exercises, ${quizDone}/${quizTotal} quizzes) for Anthropic’s Rattle language! Built by @itsaaronsi (A-Singh15).`
-            : `${nameToUse} completed the Unrattle course (${exDone}/${exTotal} exercises, ${quizDone}/${quizTotal} quizzes) for Anthropic’s Rattle language! Built by @itsaaronsi (A-Singh15).`
-        try {
-          await navigator.clipboard.writeText(text)
-          notify('Copied congrats post')
-        } catch {
-          notify('Could not copy automatically')
-        }
+      window.addEventListener('afterprint', cleanup)
+      window.print()
+    }
+
+    button('cert-copy').onclick = async () => {
+      if (completedIds.length < exTotal || quizIds.length < quizTotal) return
+      const nameToUse = learner.trim()
+      const text = nameToUse
+        ? `${nameToUse} completed all ${exTotal} exercises and ${quizTotal} quizzes in Unrattle for Anthropic’s Rattle language!`
+        : `I just completed all ${exTotal} exercises and ${quizTotal} quizzes in Unrattle for Anthropic’s Rattle language!`
+      try {
+        await navigator.clipboard.writeText(text)
+        notify('Copied congrats post')
+      } catch {
+        notify('Could not copy automatically')
       }
     }
   }
