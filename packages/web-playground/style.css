@@ -2301,17 +2301,61 @@ dialog.reader #dialog-body:not(:has(.book)) {
   color: var(--ink);
   font: 14px Inter, sans-serif;
 }
-.cert-congrats {
+.cert-congrats,
+.cert-locked-note {
   background: var(--oat);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 14px 16px;
+  line-height: 1.6;
+}
+.cert-motivate {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.cert-locked-actions {
+  margin: 12px 0 14px;
+  justify-content: flex-start;
 }
 .certificate-sheet {
+  position: relative;
   background: #faf9f5;
   border: 2px solid #141413;
   padding: 10px;
   margin-top: 8px;
+}
+.cert-sample {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cert-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.cert-watermark span {
+  transform: rotate(-18deg);
+  font: 600 clamp(14px, 2.2vw, 22px)/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.18);
+  border: 2px dashed rgba(20, 20, 19, 0.18);
+  padding: 10px 20px;
+  background: rgba(250, 249, 245, 0.45);
+  white-space: nowrap;
+}
+@media print {
+  .cert-sample {
+    display: none !important;
+  }
 }
 .cert-inner {
   background: #f5f4ed;
